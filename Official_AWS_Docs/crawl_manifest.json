@@ -1,0 +1,1214 @@
+{
+  "crawled_at": "2026-12-03T01:01:37.460192",
+  "sections": {
+    "01_Exam_Guide_MLA-C02": {
+      "discovery": "toc-contents.json HTTP 200 (9 entries) + landing scrape -> 9 MLA-C02 Exam Guide pages",
+      "merged_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\01_Exam_Guide_MLA-C02\\MLA-C02_Official_Exam_Guide_Full.md",
+      "pdf_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\01_Exam_Guide_MLA-C02\\MLA-C02_Official_Exam_Guide.pdf",
+      "items": [
+        {
+          "index": 1,
+          "title": "AWS Certified Machine Learning Engineer - Associate (MLA-C02)",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\01_Exam_Guide_MLA-C02\\01_machine-learning-engineer-associate-02.md",
+          "filename": "01_machine-learning-engineer-associate-02.md",
+          "bytes": 9362,
+          "words": 1106
+        },
+        {
+          "index": 2,
+          "title": "Content Domain 1: Data Preparation for ML and AI",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain1.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\01_Exam_Guide_MLA-C02\\02_machine-learning-engineer-associate-02-domain1.md",
+          "filename": "02_machine-learning-engineer-associate-02-domain1.md",
+          "bytes": 3546,
+          "words": 476
+        },
+        {
+          "index": 3,
+          "title": "Content Domain 2: ML Model and Foundation Model (FM) Development",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain2.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\01_Exam_Guide_MLA-C02\\03_machine-learning-engineer-associate-02-domain2.md",
+          "filename": "03_machine-learning-engineer-associate-02-domain2.md",
+          "bytes": 3830,
+          "words": 483
+        },
+        {
+          "index": 4,
+          "title": "Content Domain 3: Deployment and Orchestration of ML and AI Workflows",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain3.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\01_Exam_Guide_MLA-C02\\04_machine-learning-engineer-associate-02-domain3.md",
+          "filename": "04_machine-learning-engineer-associate-02-domain3.md",
+          "bytes": 3998,
+          "words": 509
+        },
+        {
+          "index": 5,
+          "title": "Content Domain 4: Operating, Monitoring, and Securing ML and AI Solutions",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02-domain4.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\01_Exam_Guide_MLA-C02\\05_machine-learning-engineer-associate-02-domain4.md",
+          "filename": "05_machine-learning-engineer-associate-02-domain4.md",
+          "bytes": 3568,
+          "words": 478
+        },
+        {
+          "index": 6,
+          "title": "Mentions of AWS services on the exam",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-service-mentions.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\01_Exam_Guide_MLA-C02\\06_mla-02-service-mentions.md",
+          "filename": "06_mla-02-service-mentions.md",
+          "bytes": 1341,
+          "words": 176
+        },
+        {
+          "index": 7,
+          "title": "In-scope AWS services and features",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-in-scope-services.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\01_Exam_Guide_MLA-C02\\07_mla-02-in-scope-services.md",
+          "filename": "07_mla-02-in-scope-services.md",
+          "bytes": 2820,
+          "words": 415
+        },
+        {
+          "index": 8,
+          "title": "Out-of-scope AWS services and features",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-out-of-scope-services.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\01_Exam_Guide_MLA-C02\\08_mla-02-out-of-scope-services.md",
+          "filename": "08_mla-02-out-of-scope-services.md",
+          "bytes": 3788,
+          "words": 563
+        },
+        {
+          "index": 9,
+          "title": "Comparison of MLA-C01 and MLA-C02",
+          "url": "https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-comparison.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\01_Exam_Guide_MLA-C02\\09_mla-02-comparison.md",
+          "filename": "09_mla-02-comparison.md",
+          "bytes": 9586,
+          "words": 1341
+        }
+      ]
+    },
+    "02_Amazon_Bedrock": {
+      "root_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/",
+      "discovery": "toc-contents.json HTTP 200 (1186 entries)",
+      "items": [
+        {
+          "index": 1,
+          "title": "Overview - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\02_Amazon_Bedrock\\01_what-is-bedrock.md",
+          "filename": "01_what-is-bedrock.md",
+          "bytes": 7484,
+          "words": 698
+        },
+        {
+          "index": 2,
+          "title": "Retrieve data and generate AI responses with Amazon Bedrock Knowledge Bases - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\02_Amazon_Bedrock\\02_knowledge-base.md",
+          "filename": "02_knowledge-base.md",
+          "bytes": 6193,
+          "words": 682
+        },
+        {
+          "index": 3,
+          "title": "How Amazon Bedrock knowledge bases work - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-how-it-works.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\02_Amazon_Bedrock\\03_kb-how-it-works.md",
+          "filename": "03_kb-how-it-works.md",
+          "bytes": 4344,
+          "words": 613
+        },
+        {
+          "index": 4,
+          "title": "How content chunking works for knowledge bases - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\02_Amazon_Bedrock\\04_kb-chunking.md",
+          "filename": "04_kb-chunking.md",
+          "bytes": 8811,
+          "words": 1306
+        },
+        {
+          "index": 5,
+          "title": "Sync your data with your Amazon Bedrock knowledge base - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\02_Amazon_Bedrock\\05_kb-data-source-sync-ingest.md",
+          "filename": "05_kb-data-source-sync-ingest.md",
+          "bytes": 9732,
+          "words": 1270
+        },
+        {
+          "index": 6,
+          "title": "Detect and filter harmful content by using Amazon Bedrock Guardrails - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\02_Amazon_Bedrock\\06_guardrails.md",
+          "filename": "06_guardrails.md",
+          "bytes": 7944,
+          "words": 917
+        },
+        {
+          "index": 7,
+          "title": "Use contextual grounding check to filter hallucinations in responses - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\02_Amazon_Bedrock\\07_guardrails-contextual-grounding-check.md",
+          "filename": "07_guardrails-contextual-grounding-check.md",
+          "bytes": 22201,
+          "words": 2961
+        },
+        {
+          "index": 8,
+          "title": "Remove PII from conversations by using sensitive information filters - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\02_Amazon_Bedrock\\08_guardrails-sensitive-filters.md",
+          "filename": "08_guardrails-sensitive-filters.md",
+          "bytes": 19361,
+          "words": 2652
+        },
+        {
+          "index": 9,
+          "title": "Block harmful words and conversations with content filters - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-content-filters.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\02_Amazon_Bedrock\\09_guardrails-content-filters.md",
+          "filename": "09_guardrails-content-filters.md",
+          "bytes": 9103,
+          "words": 1099
+        },
+        {
+          "index": 10,
+          "title": "Construct and store reusable prompts with Prompt management in Amazon Bedrock - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\02_Amazon_Bedrock\\10_prompt-management.md",
+          "filename": "10_prompt-management.md",
+          "bytes": 4125,
+          "words": 468
+        },
+        {
+          "index": 11,
+          "title": "Required service role permissions for creating a model evaluation job that uses a judge model - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/judge-service-roles.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\02_Amazon_Bedrock\\11_judge-service-roles.md",
+          "filename": "11_judge-service-roles.md",
+          "bytes": 3419,
+          "words": 359
+        },
+        {
+          "index": 12,
+          "title": "Evaluate the performance of RAG sources using Amazon Bedrock evaluations - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\02_Amazon_Bedrock\\12_evaluation-kb.md",
+          "filename": "12_evaluation-kb.md",
+          "bytes": 6775,
+          "words": 714
+        },
+        {
+          "index": 13,
+          "title": "Required steps before creating your first automatic model evaluation job - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-type-automatic.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\02_Amazon_Bedrock\\13_model-evaluation-type-automatic.md",
+          "filename": "13_model-evaluation-type-automatic.md",
+          "bytes": 5292,
+          "words": 477
+        },
+        {
+          "index": 14,
+          "title": "Model evaluation task types in Amazon Bedrock - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-tasks.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\02_Amazon_Bedrock\\14_model-evaluation-tasks.md",
+          "filename": "14_model-evaluation-tasks.md",
+          "bytes": 3330,
+          "words": 307
+        },
+        {
+          "index": 15,
+          "title": "Customize your model to improve its performance for your use case - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\02_Amazon_Bedrock\\15_custom-models.md",
+          "filename": "15_custom-models.md",
+          "bytes": 3538,
+          "words": 429
+        },
+        {
+          "index": 16,
+          "title": "Customize a model with distillation in Amazon Bedrock - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\02_Amazon_Bedrock\\16_model-distillation.md",
+          "filename": "16_model-distillation.md",
+          "bytes": 7999,
+          "words": 1056
+        },
+        {
+          "index": 17,
+          "title": "Rerank 3.5 - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-cohere-rerank-3-5.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\02_Amazon_Bedrock\\17_model-card-cohere-rerank-3-5.md",
+          "filename": "17_model-card-cohere-rerank-3-5.md",
+          "bytes": 7299,
+          "words": 825
+        },
+        {
+          "index": 18,
+          "title": "Understanding intelligent prompt routing in Amazon Bedrock - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\02_Amazon_Bedrock\\18_prompt-routing.md",
+          "filename": "18_prompt-routing.md",
+          "bytes": 11813,
+          "words": 1620
+        },
+        {
+          "index": 19,
+          "title": "Increase model invocation capacity with Provisioned Throughput in Amazon Bedrock - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\02_Amazon_Bedrock\\19_prov-throughput.md",
+          "filename": "19_prov-throughput.md",
+          "bytes": 3690,
+          "words": 432
+        },
+        {
+          "index": 20,
+          "title": "Use Custom model import to import a customized open-source model into Amazon Bedrock - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-customization-import-model.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\02_Amazon_Bedrock\\20_model-customization-import-model.md",
+          "filename": "20_model-customization-import-model.md",
+          "bytes": 9790,
+          "words": 1044
+        },
+        {
+          "index": 21,
+          "title": "API keys - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\02_Amazon_Bedrock\\21_api-keys.md",
+          "filename": "21_api-keys.md",
+          "bytes": 10896,
+          "words": 1123
+        },
+        {
+          "index": 22,
+          "title": "Monitor model invocation using CloudWatch Logs and Amazon S3 - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\02_Amazon_Bedrock\\22_model-invocation-logging.md",
+          "filename": "22_model-invocation-logging.md",
+          "bytes": 13245,
+          "words": 1558
+        },
+        {
+          "index": 23,
+          "title": "Quotas for Amazon Bedrock - Amazon Bedrock",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\02_Amazon_Bedrock\\23_quotas.md",
+          "filename": "23_quotas.md",
+          "bytes": 3469,
+          "words": 346
+        }
+      ]
+    },
+    "03_Bedrock_AgentCore": {
+      "root_url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/",
+      "discovery": "toc-contents.json HTTP 200 (701 entries)",
+      "items": [
+        {
+          "index": 1,
+          "title": "Overview - Amazon Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\03_Bedrock_AgentCore\\01_what-is-bedrock-agentcore.md",
+          "filename": "01_what-is-bedrock-agentcore.md",
+          "bytes": 11136,
+          "words": 1355
+        },
+        {
+          "index": 2,
+          "title": "Host agent or tools with Amazon Bedrock AgentCore Runtime - Amazon Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\03_Bedrock_AgentCore\\02_agents-tools-runtime.md",
+          "filename": "02_agents-tools-runtime.md",
+          "bytes": 9341,
+          "words": 849
+        },
+        {
+          "index": 3,
+          "title": "microVMs - Amazon Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\03_Bedrock_AgentCore\\03_runtime-how-it-works.md",
+          "filename": "03_runtime-how-it-works.md",
+          "bytes": 29825,
+          "words": 3655
+        },
+        {
+          "index": 4,
+          "title": "Memory - Amazon Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-memory.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\03_Bedrock_AgentCore\\04_harness-memory.md",
+          "filename": "04_harness-memory.md",
+          "bytes": 15028,
+          "words": 1643
+        },
+        {
+          "index": 5,
+          "title": "Add memory to your Amazon Bedrock AgentCore agent - Amazon Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\03_Bedrock_AgentCore\\05_memory.md",
+          "filename": "05_memory.md",
+          "bytes": 5044,
+          "words": 526
+        },
+        {
+          "index": 6,
+          "title": "Compare long-term memory with Retrieval-Augmented Generation - Amazon Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-ltm-rag.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\03_Bedrock_AgentCore\\06_memory-ltm-rag.md",
+          "filename": "06_memory-ltm-rag.md",
+          "bytes": 2457,
+          "words": 277
+        },
+        {
+          "index": 7,
+          "title": "Access AgentCore Memory through a gateway - Amazon Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-gateway-connector.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\03_Bedrock_AgentCore\\07_memory-gateway-connector.md",
+          "filename": "07_memory-gateway-connector.md",
+          "bytes": 14179,
+          "words": 1752
+        },
+        {
+          "index": 8,
+          "title": "Amazon Bedrock AgentCore Gateway: A secure AI gateway for agents, tools, and models - Amazon Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\03_Bedrock_AgentCore\\08_gateway.md",
+          "filename": "08_gateway.md",
+          "bytes": 6315,
+          "words": 677
+        },
+        {
+          "index": 9,
+          "title": "Agent and workload identity for AgentCore Runtime (preview) - Amazon Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-agent-workload-identity.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\03_Bedrock_AgentCore\\09_runtime-agent-workload-identity.md",
+          "filename": "09_runtime-agent-workload-identity.md",
+          "bytes": 36295,
+          "words": 4298
+        },
+        {
+          "index": 10,
+          "title": "Set up workload identity - Amazon Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-setup-workload-identity.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\03_Bedrock_AgentCore\\10_gateway-setup-workload-identity.md",
+          "filename": "10_gateway-setup-workload-identity.md",
+          "bytes": 10167,
+          "words": 1230
+        },
+        {
+          "index": 11,
+          "title": "Policy examples for Memory - Amazon Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-gateway-fgac-policy-examples.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\03_Bedrock_AgentCore\\11_memory-gateway-fgac-policy-examples.md",
+          "filename": "11_memory-gateway-fgac-policy-examples.md",
+          "bytes": 4378,
+          "words": 459
+        },
+        {
+          "index": 12,
+          "title": "Policy in Amazon Bedrock AgentCore: Control Agent Interactions - Amazon Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\03_Bedrock_AgentCore\\12_policy.md",
+          "filename": "12_policy.md",
+          "bytes": 7662,
+          "words": 884
+        },
+        {
+          "index": 13,
+          "title": "Policy enforcement modes - Amazon Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-enforcement-modes.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\03_Bedrock_AgentCore\\13_policy-enforcement-modes.md",
+          "filename": "13_policy-enforcement-modes.md",
+          "bytes": 1212,
+          "words": 136
+        },
+        {
+          "index": 14,
+          "title": "Evaluate agent performance with Amazon Bedrock AgentCore Evaluations - Amazon Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\03_Bedrock_AgentCore\\14_evaluations.md",
+          "filename": "14_evaluations.md",
+          "bytes": 3656,
+          "words": 272
+        },
+        {
+          "index": 15,
+          "title": "Diagnose AgentCore Evaluation issues with an AI coding assistant - Amazon Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/diagnose-evaluation-issues.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\03_Bedrock_AgentCore\\15_diagnose-evaluation-issues.md",
+          "filename": "15_diagnose-evaluation-issues.md",
+          "bytes": 8742,
+          "words": 1092
+        },
+        {
+          "index": 16,
+          "title": "Execute code and analyze data using Amazon Bedrock AgentCore Code Interpreter - Amazon Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-tool.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\03_Bedrock_AgentCore\\16_code-interpreter-tool.md",
+          "filename": "16_code-interpreter-tool.md",
+          "bytes": 6109,
+          "words": 663
+        },
+        {
+          "index": 17,
+          "title": "Pre-installed libraries - Amazon Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/code-interpreter-preinstalled-libraries.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\03_Bedrock_AgentCore\\17_code-interpreter-preinstalled-libraries.md",
+          "filename": "17_code-interpreter-preinstalled-libraries.md",
+          "bytes": 13279,
+          "words": 2128
+        },
+        {
+          "index": 18,
+          "title": "Observability and cost controls - Amazon Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-operations.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\03_Bedrock_AgentCore\\18_harness-operations.md",
+          "filename": "18_harness-operations.md",
+          "bytes": 11890,
+          "words": 1402
+        },
+        {
+          "index": 19,
+          "title": "Observability, audit logging, and tracing for your agents - Amazon Bedrock AgentCore",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\03_Bedrock_AgentCore\\19_observability.md",
+          "filename": "19_observability.md",
+          "bytes": 4941,
+          "words": 462
+        }
+      ]
+    },
+    "04_Amazon_S3_Vectors": {
+      "root_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/",
+      "discovery": "toc-contents.json HTTP 200 (875 entries)",
+      "items": [
+        {
+          "index": 1,
+          "title": "Working with S3 Vectors and vector buckets - Amazon Simple Storage Service",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\04_Amazon_S3_Vectors\\01_s3-vectors.md",
+          "filename": "01_s3-vectors.md",
+          "bytes": 8935,
+          "words": 1216
+        },
+        {
+          "index": 2,
+          "title": "Vector buckets - Amazon Simple Storage Service",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-buckets.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\04_Amazon_S3_Vectors\\02_s3-vectors-buckets.md",
+          "filename": "02_s3-vectors-buckets.md",
+          "bytes": 2972,
+          "words": 299
+        },
+        {
+          "index": 3,
+          "title": "Vector indexes - Amazon Simple Storage Service",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-indexes.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\04_Amazon_S3_Vectors\\03_s3-vectors-indexes.md",
+          "filename": "03_s3-vectors-indexes.md",
+          "bytes": 7870,
+          "words": 949
+        },
+        {
+          "index": 4,
+          "title": "Querying vectors - Amazon Simple Storage Service",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-query.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\04_Amazon_S3_Vectors\\04_s3-vectors-query.md",
+          "filename": "04_s3-vectors-query.md",
+          "bytes": 8190,
+          "words": 947
+        },
+        {
+          "index": 5,
+          "title": "Metadata filtering - Amazon Simple Storage Service",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-metadata-filtering.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\04_Amazon_S3_Vectors\\05_s3-vectors-metadata-filtering.md",
+          "filename": "05_s3-vectors-metadata-filtering.md",
+          "bytes": 10048,
+          "words": 1343
+        },
+        {
+          "index": 6,
+          "title": "Adding full-text searchable content to your vectors - Amazon Simple Storage Service",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-ingesting-full-text-data.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\04_Amazon_S3_Vectors\\06_s3-vectors-ingesting-full-text-data.md",
+          "filename": "06_s3-vectors-ingesting-full-text-data.md",
+          "bytes": 4601,
+          "words": 507
+        },
+        {
+          "index": 7,
+          "title": "Limitations and restrictions - Amazon Simple Storage Service",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-limitations.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\04_Amazon_S3_Vectors\\07_s3-vectors-limitations.md",
+          "filename": "07_s3-vectors-limitations.md",
+          "bytes": 3187,
+          "words": 355
+        },
+        {
+          "index": 8,
+          "title": "AWS Regions, endpoints, and quotas for S3 Vectors - Amazon Simple Storage Service",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-regions-quotas.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\04_Amazon_S3_Vectors\\08_s3-vectors-regions-quotas.md",
+          "filename": "08_s3-vectors-regions-quotas.md",
+          "bytes": 5170,
+          "words": 692
+        },
+        {
+          "index": 9,
+          "title": "Managing vector bucket policies - Amazon Simple Storage Service",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-bucket-policy.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\04_Amazon_S3_Vectors\\09_s3-vectors-bucket-policy.md",
+          "filename": "09_s3-vectors-bucket-policy.md",
+          "bytes": 3792,
+          "words": 401
+        },
+        {
+          "index": 10,
+          "title": "Security in S3 Vectors - Amazon Simple Storage Service",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-security.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\04_Amazon_S3_Vectors\\10_s3-vectors-security.md",
+          "filename": "10_s3-vectors-security.md",
+          "bytes": 1150,
+          "words": 102
+        },
+        {
+          "index": 11,
+          "title": "Using S3 Vectors with OpenSearch Service - Amazon Simple Storage Service",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-opensearch.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\04_Amazon_S3_Vectors\\11_s3-vectors-opensearch.md",
+          "filename": "11_s3-vectors-opensearch.md",
+          "bytes": 6123,
+          "words": 762
+        },
+        {
+          "index": 12,
+          "title": "Using S3 Vectors with Amazon Bedrock Knowledge Bases - Amazon Simple Storage Service",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-bedrock-kb.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\04_Amazon_S3_Vectors\\12_s3-vectors-bedrock-kb.md",
+          "filename": "12_s3-vectors-bedrock-kb.md",
+          "bytes": 10416,
+          "words": 1309
+        }
+      ]
+    },
+    "05_Amazon_SageMaker_AI": {
+      "root_url": "https://docs.aws.amazon.com/sagemaker/latest/dg/",
+      "discovery": "toc-contents.json HTTP 200 (2524 entries)",
+      "items": [
+        {
+          "index": 1,
+          "title": "Deploy models for inference - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\05_Amazon_SageMaker_AI\\01_deploy-model.md",
+          "filename": "01_deploy-model.md",
+          "bytes": 6621,
+          "words": 862
+        },
+        {
+          "index": 2,
+          "title": "Real-time inference - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/realtime-endpoints.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\05_Amazon_SageMaker_AI\\02_realtime-endpoints.md",
+          "filename": "02_realtime-endpoints.md",
+          "bytes": 2571,
+          "words": 156
+        },
+        {
+          "index": 3,
+          "title": "Deploy models with Amazon SageMaker Serverless Inference - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\05_Amazon_SageMaker_AI\\03_serverless-endpoints.md",
+          "filename": "03_serverless-endpoints.md",
+          "bytes": 13308,
+          "words": 1729
+        },
+        {
+          "index": 4,
+          "title": "Asynchronous inference - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\05_Amazon_SageMaker_AI\\04_async-inference.md",
+          "filename": "04_async-inference.md",
+          "bytes": 2828,
+          "words": 321
+        },
+        {
+          "index": 5,
+          "title": "Batch transform for inference with Amazon SageMaker AI - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\05_Amazon_SageMaker_AI\\05_batch-transform.md",
+          "filename": "05_batch-transform.md",
+          "bytes": 10379,
+          "words": 1049
+        },
+        {
+          "index": 6,
+          "title": "Multi-model endpoints - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/multi-model-endpoints.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\05_Amazon_SageMaker_AI\\06_multi-model-endpoints.md",
+          "filename": "06_multi-model-endpoints.md",
+          "bytes": 9166,
+          "words": 1068
+        },
+        {
+          "index": 7,
+          "title": "Using GPU partitions on SageMaker AI real-time endpoints - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-components-accelerator-partitioning.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\05_Amazon_SageMaker_AI\\07_inference-components-accelerator-partitioning.md",
+          "filename": "07_inference-components-accelerator-partitioning.md",
+          "bytes": 7133,
+          "words": 999
+        },
+        {
+          "index": 8,
+          "title": "Deployment guardrails for updating models in production - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/deployment-guardrails.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\05_Amazon_SageMaker_AI\\08_deployment-guardrails.md",
+          "filename": "08_deployment-guardrails.md",
+          "bytes": 6242,
+          "words": 707
+        },
+        {
+          "index": 9,
+          "title": "Shadow tests - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/shadow-tests.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\05_Amazon_SageMaker_AI\\09_shadow-tests.md",
+          "filename": "09_shadow-tests.md",
+          "bytes": 2897,
+          "words": 401
+        },
+        {
+          "index": 10,
+          "title": "Amazon SageMaker Inference Recommender - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/inference-recommender.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\05_Amazon_SageMaker_AI\\10_inference-recommender.md",
+          "filename": "10_inference-recommender.md",
+          "bytes": 3782,
+          "words": 376
+        },
+        {
+          "index": 11,
+          "title": "Create, store, and share features with Feature Store - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\05_Amazon_SageMaker_AI\\11_feature-store.md",
+          "filename": "11_feature-store.md",
+          "bytes": 8779,
+          "words": 1350
+        },
+        {
+          "index": 12,
+          "title": "Accelerate generative AI development using managed MLflow on Amazon SageMaker AI - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\05_Amazon_SageMaker_AI\\12_mlflow.md",
+          "filename": "12_mlflow.md",
+          "bytes": 18844,
+          "words": 2227
+        },
+        {
+          "index": 13,
+          "title": "Pipelines - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\05_Amazon_SageMaker_AI\\13_pipelines.md",
+          "filename": "13_pipelines.md",
+          "bytes": 2439,
+          "words": 282
+        },
+        {
+          "index": 14,
+          "title": "Model Registration Deployment with Model Registry - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\05_Amazon_SageMaker_AI\\14_model-registry.md",
+          "filename": "14_model-registry.md",
+          "bytes": 2179,
+          "words": 280
+        },
+        {
+          "index": 15,
+          "title": "Distributed training in Amazon SageMaker AI - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/distributed-training.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\05_Amazon_SageMaker_AI\\15_distributed-training.md",
+          "filename": "15_distributed-training.md",
+          "bytes": 9605,
+          "words": 1375
+        },
+        {
+          "index": 16,
+          "title": "Automatic model tuning with SageMaker AI - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\05_Amazon_SageMaker_AI\\16_automatic-model-tuning.md",
+          "filename": "16_automatic-model-tuning.md",
+          "bytes": 4037,
+          "words": 398
+        },
+        {
+          "index": 17,
+          "title": "Managed Spot Training in Amazon SageMaker AI - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-managed-spot-training.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\05_Amazon_SageMaker_AI\\17_model-managed-spot-training.md",
+          "filename": "17_model-managed-spot-training.md",
+          "bytes": 5702,
+          "words": 680
+        },
+        {
+          "index": 18,
+          "title": "Setting up training jobs to access datasets - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-access-training-data.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\05_Amazon_SageMaker_AI\\18_model-access-training-data.md",
+          "filename": "18_model-access-training-data.md",
+          "bytes": 7567,
+          "words": 1145
+        },
+        {
+          "index": 19,
+          "title": "Data and model quality monitoring with Amazon SageMaker Model Monitor - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\05_Amazon_SageMaker_AI\\19_model-monitor.md",
+          "filename": "19_model-monitor.md",
+          "bytes": 9156,
+          "words": 1005
+        },
+        {
+          "index": 20,
+          "title": "Online explainability with SageMaker Clarify - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-online-explainability.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\05_Amazon_SageMaker_AI\\20_clarify-online-explainability.md",
+          "filename": "20_clarify-online-explainability.md",
+          "bytes": 2908,
+          "words": 300
+        },
+        {
+          "index": 21,
+          "title": "Give SageMaker AI Training Jobs Access to Resources in Your Amazon VPC - Amazon SageMaker AI",
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/train-vpc.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\05_Amazon_SageMaker_AI\\21_train-vpc.md",
+          "filename": "21_train-vpc.md",
+          "bytes": 10042,
+          "words": 1267
+        }
+      ]
+    },
+    "06_Data_Vector_Analytics": {
+      "root_url": "multi-root",
+      "discovery": "https://docs.aws.amazon.com/glue/latest/dg/ (3/3); https://docs.aws.amazon.com/databrew/latest/dg/ (2/2); https://docs.aws.amazon.com/opensearch-service/latest/developerguide/ (2/2); https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/ (1/1); https://docs.aws.amazon.com/lake-formation/latest/dg/ (2/2); https://docs.aws.amazon.com/streams/latest/dev/ (2/2)",
+      "items": [
+        {
+          "index": 1,
+          "title": "What is AWS Glue?",
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\06_Data_Vector_Analytics\\01_what-is-glue.md",
+          "filename": "01_what-is-glue.md",
+          "bytes": 8497,
+          "words": 1169
+        },
+        {
+          "index": 2,
+          "title": "AWS Glue Data Quality",
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\06_Data_Vector_Analytics\\02_glue-data-quality.md",
+          "filename": "02_glue-data-quality.md",
+          "bytes": 17002,
+          "words": 2313
+        },
+        {
+          "index": 3,
+          "title": "Tracking processed data using job bookmarks",
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\06_Data_Vector_Analytics\\03_monitor-continuations.md",
+          "filename": "03_monitor-continuations.md",
+          "bytes": 10411,
+          "words": 1564
+        },
+        {
+          "index": 4,
+          "title": "What is AWS Glue DataBrew?",
+          "url": "https://docs.aws.amazon.com/databrew/latest/dg/what-is.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\06_Data_Vector_Analytics\\04_what-is.md",
+          "filename": "04_what-is.md",
+          "bytes": 2547,
+          "words": 375
+        },
+        {
+          "index": 5,
+          "title": "Identifying and handling personally identifiable information (PII)",
+          "url": "https://docs.aws.amazon.com/databrew/latest/dg/personal-information-protection.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\06_Data_Vector_Analytics\\05_personal-information-protection.md",
+          "filename": "05_personal-information-protection.md",
+          "bytes": 2707,
+          "words": 335
+        },
+        {
+          "index": 6,
+          "title": "What is Amazon OpenSearch Serverless? - Amazon OpenSearch Service",
+          "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-overview.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\06_Data_Vector_Analytics\\06_serverless-overview.md",
+          "filename": "06_serverless-overview.md",
+          "bytes": 9350,
+          "words": 1153
+        },
+        {
+          "index": 7,
+          "title": "Working with vector search collections - Amazon OpenSearch Service",
+          "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vector-search.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\06_Data_Vector_Analytics\\07_serverless-vector-search.md",
+          "filename": "07_serverless-vector-search.md",
+          "bytes": 21425,
+          "words": 2410
+        },
+        {
+          "index": 8,
+          "title": "Using Aurora PostgreSQL as a Knowledge Base for Amazon Bedrock - Amazon Aurora",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\06_Data_Vector_Analytics\\08_AuroraPostgreSQL.VectorDB.md",
+          "filename": "08_AuroraPostgreSQL.VectorDB.md",
+          "bytes": 12031,
+          "words": 1538
+        },
+        {
+          "index": 9,
+          "title": "What is AWS Lake Formation?",
+          "url": "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\06_Data_Vector_Analytics\\09_what-is-lake-formation.md",
+          "filename": "09_what-is-lake-formation.md",
+          "bytes": 14590,
+          "words": 1866
+        },
+        {
+          "index": 10,
+          "title": "Data filtering and cell-level security in Lake Formation",
+          "url": "https://docs.aws.amazon.com/lake-formation/latest/dg/data-filtering.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\06_Data_Vector_Analytics\\10_data-filtering.md",
+          "filename": "10_data-filtering.md",
+          "bytes": 9184,
+          "words": 1225
+        },
+        {
+          "index": 11,
+          "title": "What is Amazon Kinesis Data Streams? - Amazon Kinesis Data Streams",
+          "url": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\06_Data_Vector_Analytics\\11_introduction.md",
+          "filename": "11_introduction.md",
+          "bytes": 8220,
+          "words": 1165
+        },
+        {
+          "index": 12,
+          "title": "Develop enhanced fan-out consumers with dedicated throughput - Amazon Kinesis Data Streams",
+          "url": "https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\06_Data_Vector_Analytics\\12_enhanced-consumers.md",
+          "filename": "12_enhanced-consumers.md",
+          "bytes": 6975,
+          "words": 1072
+        }
+      ]
+    },
+    "07_SecOps_Observability_CICD": {
+      "root_url": "multi-root",
+      "discovery": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ (3/3); https://docs.aws.amazon.com/codeguru/latest/security-ug/ (0/2); https://docs.aws.amazon.com/inspector/latest/user/ (2/2); https://docs.aws.amazon.com/step-functions/latest/dg/ (1/1); https://docs.aws.amazon.com/mwaa/latest/userguide/ (1/1); https://docs.aws.amazon.com/macie/latest/user/ (1/1); https://docs.aws.amazon.com/kms/latest/developerguide/ (2/2)",
+      "items": [
+        {
+          "index": 1,
+          "title": "Example: Use Application Signals to troubleshoot generative AI applications interacting with Amazon Bedrock models - Amazon CloudWatch",
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Services-example-scenario-GenerativeAI.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\07_SecOps_Observability_CICD\\01_Services-example-scenario-GenerativeAI.md",
+          "filename": "01_Services-example-scenario-GenerativeAI.md",
+          "bytes": 2882,
+          "words": 294
+        },
+        {
+          "index": 2,
+          "title": "Generative AI observability - Amazon CloudWatch",
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/GenAI-observability.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\07_SecOps_Observability_CICD\\02_GenAI-observability.md",
+          "filename": "02_GenAI-observability.md",
+          "bytes": 4246,
+          "words": 399
+        },
+        {
+          "index": 3,
+          "title": "What is Amazon CloudWatch? - Amazon CloudWatch",
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\07_SecOps_Observability_CICD\\03_WhatIsCloudWatch.md",
+          "filename": "03_WhatIsCloudWatch.md",
+          "bytes": 15169,
+          "words": 1605
+        },
+        {
+          "index": 4,
+          "title": "What is Amazon Inspector? - Amazon Inspector",
+          "url": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\07_SecOps_Observability_CICD\\04_what-is-inspector.md",
+          "filename": "04_what-is-inspector.md",
+          "bytes": 9666,
+          "words": 1211
+        },
+        {
+          "index": 5,
+          "title": "Scanning Amazon Elastic Container Registry container images with Amazon Inspector - Amazon Inspector",
+          "url": "https://docs.aws.amazon.com/inspector/latest/user/scanning-ecr.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\07_SecOps_Observability_CICD\\05_scanning-ecr.md",
+          "filename": "05_scanning-ecr.md",
+          "bytes": 9909,
+          "words": 1177
+        },
+        {
+          "index": 6,
+          "title": "What is Step Functions?",
+          "url": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\07_SecOps_Observability_CICD\\06_welcome.md",
+          "filename": "06_welcome.md",
+          "bytes": 13958,
+          "words": 1652
+        },
+        {
+          "index": 7,
+          "title": "What Is Amazon Managed Workflows for Apache Airflow? - Amazon Managed Workflows for Apache Airflow",
+          "url": "https://docs.aws.amazon.com/mwaa/latest/userguide/what-is-mwaa.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\07_SecOps_Observability_CICD\\07_what-is-mwaa.md",
+          "filename": "07_what-is-mwaa.md",
+          "bytes": 8262,
+          "words": 1056
+        },
+        {
+          "index": 8,
+          "title": "What is Amazon Macie? - Amazon Macie",
+          "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\07_SecOps_Observability_CICD\\08_what-is-macie.md",
+          "filename": "08_what-is-macie.md",
+          "bytes": 17265,
+          "words": 2381
+        },
+        {
+          "index": 9,
+          "title": "AWS Key Management Service",
+          "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\07_SecOps_Observability_CICD\\09_overview.md",
+          "filename": "09_overview.md",
+          "bytes": 2161,
+          "words": 294
+        },
+        {
+          "index": 10,
+          "title": "Key policies in AWS KMS",
+          "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html",
+          "status": 200,
+          "error": "",
+          "saved_file": "e:\\Learning\\AWS_MLA_C002\\Official_AWS_Docs\\07_SecOps_Observability_CICD\\10_key-policies.md",
+          "filename": "10_key-policies.md",
+          "bytes": 2578,
+          "words": 304
+        }
+      ]
+    }
+  }
+}

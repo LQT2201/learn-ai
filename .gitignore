@@ -1,0 +1,10 @@
+# Copyrighted paid course binaries (excluded from Git)
+Data_source/*.pdf
+Data_source/*.zip
+
+# Python & OS artifacts
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db

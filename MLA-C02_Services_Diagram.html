@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS MLA-C02 — Bản đồ toàn bộ AWS Services & Mối tương quan (100% In-Scope)</title>
+<style>
+  :root {
+    --bg: #f8fafc; --surface: #ffffff; --surface2: #f1f5f9;
+    --text: #0f172a; --muted: #475569; --border: #e2e8f0;
+    --d1: #0284c7; --d1-bg: #e0f2fe; --d1-bd: #7dd3fc;
+    --d2: #7c3aed; --d2-bg: #ede9fe; --d2-bd: #c4b5fd;
+    --d3: #059669; --d3-bg: #d1fae5; --d3-bd: #6ee7b7;
+    --d4: #d97706; --d4-bg: #fef3c7; --d4-bd: #fcd34d;
+    --warn-bg: #fef2f2; --warn-bd: #fecaca; --warn-tx: #991b1b;
+    --accent: #2563eb;
+    --shadow: 0 2px 10px rgba(15,23,42,0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120; --surface: #111827; --surface2: #1e293b;
+    --text: #f1f5f9; --muted: #94a3b8; --border: #334155;
+    --d1: #38bdf8; --d1-bg: #0c4a6e; --d1-bd: #0284c7;
+    --d2: #a78bfa; --d2-bg: #2e1065; --d2-bd: #7c3aed;
+    --d3: #34d399; --d3-bg: #064e3b; --d3-bd: #059669;
+    --d4: #fbbf24; --d4-bg: #451a03; --d4-bd: #d97706;
+    --warn-bg: #3b0d11; --warn-bd: #7f1d1d; --warn-tx: #fca5a5;
+    --accent: #60a5fa;
+    --shadow: 0 4px 16px rgba(0,0,0,0.45);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 12px; box-shadow: var(--shadow);
+  }
+  .brand h1 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+  .brand p { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn, .nav-link {
+    border: 1px solid var(--border); background: var(--surface2); color: var(--text);
+    padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    cursor: pointer; text-decoration: none; transition: all .15s;
+  }
+  .btn:hover, .nav-link:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .container { max-width: 1280px; margin: 0 auto; padding: 20px 24px 60px; }
+
+  .filter-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    margin-bottom: 14px; background: var(--surface); padding: 12px 16px;
+    border: 1px solid var(--border); border-radius: 12px;
+  }
+  .filter-label { font-size: 0.85rem; font-weight: 700; color: var(--muted); margin-right: 4px; }
+  .hint { margin-left: auto; font-size: 0.8rem; color: var(--muted); }
+
+  .diagram-wrap {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; box-shadow: var(--shadow); overflow-x: auto;
+  }
+  svg { width: 100%; min-width: 880px; height: auto; display: block; }
+  .dom-box { fill: var(--surface2); stroke: var(--border); stroke-width: 1.2; rx: 12; }
+  .dom-title { font-size: 11px; font-weight: 800; letter-spacing: 0.3px; }
+  .node { cursor: pointer; transition: opacity .2s, transform .15s; }
+  .node rect { stroke-width: 1.6; rx: 8; transition: stroke-width .15s, filter .15s; }
+  .node:hover rect { stroke-width: 2.5; filter: brightness(0.97); }
+  .node.selected rect { stroke-width: 3; stroke: var(--accent) !important; }
+  .node.dimmed { opacity: 0.22; }
+  .nt { font-size: 11px; font-weight: 700; fill: var(--text); pointer-events: none; }
+  .ns { font-size: 9.2px; fill: var(--muted); pointer-events: none; }
+  .arrow { fill: none; stroke: var(--muted); stroke-width: 1.4; opacity: 0.55; transition: opacity .2s, stroke .2s; }
+  .arrow.hi { opacity: 0.95; stroke: var(--accent); stroke-width: 2.2; }
+  .arrow.dimmed { opacity: 0.1; }
+  .alabel { font-size: 8.5px; font-weight: 600; fill: var(--muted); }
+
+  .n-d1 rect { fill: var(--d1-bg); stroke: var(--d1-bd); }
+  .n-d2 rect { fill: var(--d2-bg); stroke: var(--d2-bd); }
+  .n-d3 rect { fill: var(--d3-bg); stroke: var(--d3-bd); }
+  .n-d4 rect { fill: var(--d4-bg); stroke: var(--d4-bd); }
+
+  .section-head {
+    margin: 28px 0 14px; display: flex; align-items: baseline; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px; border-bottom: 2px solid var(--border); padding-bottom: 6px;
+  }
+  .section-head h2 { margin: 0; font-size: 1.15rem; }
+  .section-head span { font-size: 0.84rem; color: var(--muted); }
+
+  .flow-summary {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;
+  }
+  .flow-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .flow-card h3 { margin: 0 0 6px; font-size: 0.96rem; }
+  .flow-card p { margin: 0; font-size: 0.87rem; color: var(--muted); }
+
+  .domain-group-title {
+    margin: 22px 0 10px; font-size: 0.95rem; font-weight: 800;
+    padding: 6px 12px; border-radius: 8px; display: inline-block;
+  }
+  .dg1 { background: var(--d1-bg); color: var(--d1); }
+  .dg2 { background: var(--d2-bg); color: var(--d2); }
+  .dg3 { background: var(--d3-bg); color: var(--d3); }
+  .dg4 { background: var(--d4-bg); color: var(--d4); }
+
+  .notes-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px;
+  }
+  .note-card {
+    background: var(--surface); border: 1px solid var(--border); border-left-width: 4px;
+    border-radius: 10px; padding: 14px 16px; box-shadow: var(--shadow);
+    transition: transform .15s, box-shadow .15s, border-color .15s; cursor: pointer;
+  }
+  .note-card:hover { transform: translateY(-2px); }
+  .note-card.active-card {
+    outline: 2.5px solid var(--accent); box-shadow: 0 0 0 4px rgba(37,99,235,0.16);
+  }
+  .nc-d1 { border-left-color: var(--d1); }
+  .nc-d2 { border-left-color: var(--d2); }
+  .nc-d3 { border-left-color: var(--d3); }
+  .nc-d4 { border-left-color: var(--d4); }
+  .note-card h4 { margin: 0 0 6px; font-size: 0.96rem; display: flex; justify-content: space-between; gap: 8px; }
+  .tag {
+    font-size: 0.71rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+    background: var(--surface2); color: var(--muted); white-space: nowrap; height: fit-content;
+  }
+  .note-card p { margin: 4px 0; font-size: 0.86rem; }
+  .trap {
+    margin-top: 8px !important; padding: 7px 10px; border-radius: 6px;
+    background: var(--warn-bg); border: 1px solid var(--warn-bd); color: var(--warn-tx);
+    font-size: 0.82rem !important;
+  }
+  code {
+    background: var(--surface2); padding: 1px 5px; border-radius: 4px;
+    font-size: 0.82em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .glossary-controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    margin-bottom: 12px; background: var(--surface); padding: 12px 16px;
+    border: 1px solid var(--border); border-radius: 12px;
+  }
+  .search-input {
+    flex: 1 1 280px; padding: 8px 12px; border: 1px solid var(--border);
+    border-radius: 8px; background: var(--bg); color: var(--text); font-size: 0.88rem;
+  }
+  .cat-select {
+    padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text); font-size: 0.85rem; font-weight: 600;
+  }
+  .glossary-count { font-size: 0.83rem; font-weight: 700; color: var(--muted); }
+  .table-wrap {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    overflow-x: auto; box-shadow: var(--shadow);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--surface2); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.3px; color: var(--muted); }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--surface2); }
+  .pill-group {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem;
+    font-weight: 700; background: var(--surface2); color: var(--accent); text-decoration: none;
+    white-space: nowrap; border: 1px solid var(--border);
+  }
+  .pill-group:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .oos-box {
+    margin-top: 22px; background: var(--warn-bg); border: 1px solid var(--warn-bd);
+    border-radius: 12px; padding: 16px 18px; color: var(--warn-tx);
+  }
+  .oos-box h3 { margin: 0 0 8px; font-size: 0.98rem; }
+  .oos-box p { margin: 6px 0; font-size: 0.85rem; }
+  .oos-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 10px; margin-top: 10px; font-size: 0.83rem;
+  }
+  .oos-item {
+    background: rgba(255,255,255,0.45); padding: 8px 10px; border-radius: 8px;
+    border: 1px solid var(--warn-bd);
+  }
+  [data-theme="dark"] .oos-item { background: rgba(0,0,0,0.22); }
+
+  /* High-Yield Tiers & Comparison Tables */
+  .tier-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 14px; margin-bottom: 16px;
+  }
+  .tier-card {
+    background: var(--surface); border: 1px solid var(--border); border-top-width: 4px;
+    border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .tier-card.tier-s { border-top-color: #dc2626; }
+  .tier-card.tier-a { border-top-color: #d97706; }
+  .tier-card.tier-b { border-top-color: #2563eb; }
+  .tier-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .tier-head h3 { margin: 0; font-size: 0.96rem; }
+  .tier-badge {
+    font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    white-space: nowrap; color: #fff;
+  }
+  .tier-s .tier-badge { background: #dc2626; }
+  .tier-a .tier-badge { background: #d97706; }
+  .tier-b .tier-badge { background: #2563eb; }
+  .tier-card ul { margin: 0; padding-left: 18px; font-size: 0.85rem; }
+  .tier-card li { margin-bottom: 7px; }
+  .tier-card li:last-child { margin-bottom: 0; }
+
+  .kw-badge {
+    display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.76rem;
+    font-weight: 700; background: var(--d1-bg); color: var(--d1); border: 1px solid var(--d1-bd);
+  }
+  .kw-row { margin: 6px 0 2px !important; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; font-size: 0.8rem !important; }
+  .cmp-filter {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    margin-bottom: 14px; background: var(--surface); padding: 12px 16px;
+    border: 1px solid var(--border); border-radius: 12px;
+  }
+  .cmp-grid { display: flex; flex-direction: column; gap: 18px; }
+  .cmp-card, .kw-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 16px; box-shadow: var(--shadow);
+  }
+  .cmp-card.hidden { display: none; }
+  .cmp-card h3, .kw-card h3 {
+    margin: 0 0 10px; font-size: 0.98rem; display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+
+  /* Sub-route Switcher & Algorithms View */
+  .route-tabs {
+    display: inline-flex; gap: 4px; background: var(--surface2);
+    border: 1px solid var(--border); padding: 3px; border-radius: 10px;
+  }
+  .route-tab {
+    padding: 5px 11px; border-radius: 7px; font-size: 0.82rem; font-weight: 700;
+    color: var(--muted); text-decoration: none; transition: all .15s; white-space: nowrap;
+  }
+  .route-tab:hover { color: var(--text); }
+  .route-tab.active { background: var(--accent); color: #fff; }
+  .route-view.hidden { display: none; }
+
+  .algo-hero {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 18px; margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .algo-hero h2 { margin: 0; font-size: 1.12rem; }
+  .algo-hero p { margin: 3px 0 0; font-size: 0.84rem; color: var(--muted); }
+  .algo-controls {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    margin-bottom: 16px; background: var(--surface); padding: 12px 16px;
+    border: 1px solid var(--border); border-radius: 12px;
+  }
+  .algo-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 14px;
+  }
+  .algo-card {
+    background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--d2);
+    border-radius: 10px; padding: 14px 16px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .algo-card.hidden { display: none; }
+  .algo-card[data-cat="supervised"] { border-left-color: var(--d1); }
+  .algo-card[data-cat="unsupervised"] { border-left-color: var(--d4); }
+  .algo-card[data-cat="ts_rec"] { border-left-color: var(--d3); }
+  .algo-card[data-cat="dl_genai"] { border-left-color: var(--d2); }
+  .algo-card[data-cat="metrics"] { border-left-color: #dc2626; }
+  .algo-card h4 {
+    margin: 0; font-size: 0.96rem; display: flex; justify-content: space-between;
+    align-items: flex-start; gap: 8px;
+  }
+  .algo-def, .algo-use { margin: 0; font-size: 0.85rem; }
+  .algo-formula {
+    background: var(--surface2); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 11px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.81rem; color: var(--text); line-height: 1.5; white-space: pre-wrap;
+  }
+
+  /* Hierarchical Page Shell & Sticky Left TOC */
+  .section-head, .sub-head, .kw-card[id], .domain-group-title[id] { scroll-margin-top: 78px; }
+  .page-shell {
+    display: grid; grid-template-columns: 265px minmax(0, 1fr);
+    gap: 20px; max-width: 1500px; margin: 0 auto; padding: 18px 22px 60px; align-items: start;
+  }
+  .page-main { min-width: 0; }
+  .page-shell .container { max-width: none; margin: 0; padding: 0; }
+
+  .toc-sidebar {
+    position: sticky; top: 74px; max-height: calc(100vh - 90px); overflow-y: auto;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 12px 14px; box-shadow: var(--shadow); font-size: 0.81rem;
+  }
+  .toc-part-title {
+    font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.45px;
+    color: var(--muted); margin: 10px 4px 6px; padding-bottom: 4px; border-bottom: 1px solid var(--border);
+  }
+  .toc-part-title:first-child { margin-top: 0; }
+  .toc-link {
+    display: block; padding: 5px 8px; border-radius: 7px; color: var(--text);
+    text-decoration: none; line-height: 1.35; transition: background .12s, color .12s;
+  }
+  .toc-link:hover { background: var(--surface2); color: var(--accent); }
+  .toc-link.toc-sec { font-weight: 700; margin-top: 3px; }
+  .toc-link.toc-sub {
+    margin-left: 10px; padding-left: 10px; font-size: 0.77rem; color: var(--muted);
+    border-left: 2px solid var(--border); border-radius: 0 6px 6px 0;
+  }
+  .toc-link.toc-sub:hover { border-left-color: var(--accent); color: var(--accent); }
+  .toc-link.active {
+    background: var(--d1-bg); color: var(--d1) !important; font-weight: 700;
+  }
+  .toc-link.toc-sub.active { border-left-color: var(--d1); }
+
+  .sub-head {
+    margin: 20px 0 10px; font-size: 0.99rem; font-weight: 800; color: var(--text);
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .sub-num {
+    display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.76rem;
+    font-weight: 800; background: var(--accent); color: #fff;
+  }
+  .toc-toggle-btn { display: none; }
+
+  @media (max-width: 1040px) {
+    .page-shell { grid-template-columns: 1fr; padding: 14px 16px 50px; }
+    .toc-toggle-btn { display: inline-block; }
+    .toc-sidebar {
+      display: none; position: fixed; left: 14px; right: 14px; top: 68px; z-index: 90;
+      max-height: 75vh; box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+    }
+    .toc-sidebar.open { display: block; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>AWS MLA-C02 — Bản đồ Kiến trúc &amp; Cẩm nang Ôn thi Toàn diện</h1>
+    <p>100% In-Scope Services &middot; Trọng tâm thi &middot; So sánh dễ nhầm &middot; Thuật toán, Metrics &amp; Clarify</p>
+  </div>
+  <div class="actions">
+    <div class="route-tabs" role="tablist">
+      <a class="route-tab active" data-route="arch" href="#/">Phần A: Kiến trúc AWS</a>
+      <a class="route-tab" data-route="algorithms" href="#/algorithms">Phần B: Thuật toán &amp; Metrics</a>
+    </div>
+    <a class="nav-link" href="MLA-C02_Study_Hub.html">Study Hub</a>
+    <a class="nav-link" href="Udemy_Diagrams_Gallery.html">Ảnh AWS Udemy</a>
+    <a class="nav-link" href="Official_Docs_Part1_ExamGuide_GenAI.html">Docs Part 1</a>
+    <a class="nav-link" href="Official_Docs_Part2_SageMaker_Data_SecOps.html">Docs Part 2</a>
+    <button class="btn toc-toggle-btn" id="tocToggleBtn" type="button">Mục lục</button>
+    <button class="btn" id="themeBtn" type="button">Dark Mode</button>
+  </div>
+</header>
+
+<div class="page-shell">
+  <aside class="toc-sidebar" id="tocSidebar" aria-label="Mục lục trang">
+    <div class="toc-part-title">Phần A · Kiến trúc AWS (#/)</div>
+    <a class="toc-link toc-sec" href="#sec-overview">1. Tổng quan &amp; 4 Luồng chính</a>
+    <a class="toc-link toc-sub" href="#diagram">1.1 Sơ đồ 20 nhóm tương tác</a>
+    <a class="toc-link toc-sub" href="#core-flows">1.2 4 Luồng kiến trúc xương sống</a>
+
+    <a class="toc-link toc-sec" href="#sec-domains">2. Giải thích 20 Nhóm (4 Domain)</a>
+    <a class="toc-link toc-sub" href="#dom-1">2.1 Domain 1 (28%) Data &amp; Prep</a>
+    <a class="toc-link toc-sub" href="#dom-2">2.2 Domain 2 (24%) AI &amp; GenAI</a>
+    <a class="toc-link toc-sub" href="#dom-3">2.3 Domain 3 (24%) Deploy &amp; MLOps</a>
+    <a class="toc-link toc-sub" href="#dom-4">2.4 Domain 4 (24%) Monitor &amp; SecOps</a>
+
+    <a class="toc-link toc-sec" href="#high-yield">3. Trọng tâm Thi cao &amp; Phản xạ</a>
+    <a class="toc-link toc-sub" href="#hy-tiers">3.1 Phân tầng Tier S / A / B</a>
+    <a class="toc-link toc-sub" href="#hy-quickwin">3.2 Bảng Phản xạ 3 Giây</a>
+
+    <a class="toc-link toc-sec" href="#compare">4. So sánh &amp; Chuyên đề Dễ nhầm</a>
+    <a class="toc-link toc-sub" href="#cmp-12">4.1 12 Bảng &ldquo;Same Same&rdquo;</a>
+    <a class="toc-link toc-sub" href="#data-connections">4.2 Kết nối: Direct vs Cataloged</a>
+    <a class="toc-link toc-sub" href="#model-monitor">4.3 4 Trụ cột Model Monitor</a>
+
+    <a class="toc-link toc-sec" href="#managed-ai">5. 12 AI Chuyên biệt (Từ khóa 2s)</a>
+    <a class="toc-link toc-sec" href="#glossary">6. Tra cứu 81 In-Scope &amp; Bẫy OOS</a>
+
+    <div class="toc-part-title">Phần B · Thuật toán &amp; Metrics (#/algorithms)</div>
+    <a class="toc-link toc-sec" href="#algo-list">B.1 21 Thuật toán &amp; Công thức</a>
+    <a class="toc-link toc-sec" href="#hyperparams">B.2 Hyperparameters &amp; HPO</a>
+    <a class="toc-link toc-sec" href="#eval-metrics">B.3 Model Evaluation Metrics</a>
+    <a class="toc-link toc-sec" href="#clarify-bias">B.4 Clarify Bias &amp; Explainability</a>
+  </aside>
+
+  <main class="page-main">
+<div class="container route-view" id="view-architecture">
+  <div class="section-head" id="sec-overview" style="margin-top:0;">
+    <h2>1. Tổng quan Kiến trúc &amp; 4 Luồng Xương sống trong Đề thi</h2>
+    <span>Click từng ô trên sơ đồ để lọc luồng hoặc nhảy thẳng tới thẻ giải thích chi tiết</span>
+  </div>
+  <h3 class="sub-head" id="diagram"><span class="sub-num">1.1</span> Sơ đồ tương tác 20 nhóm AWS Services (theo 4 Exam Domains)</h3>
+  <div class="filter-bar">
+    <span class="filter-label">Lọc luồng bài thi:</span>
+    <button class="btn active" data-flow="all">Toàn bộ (20 nhóm)</button>
+    <button class="btn" data-flow="ml">Classic ML (SageMaker)</button>
+    <button class="btn" data-flow="genai">GenAI / RAG / Agent</button>
+    <button class="btn" data-flow="data_ai">Managed AI & Data</button>
+    <button class="btn" data-flow="ops">MLOps, Cost & Security</button>
+    <span class="hint">Click bất kỳ ô nào trên hình để nhảy tới giải thích bên dưới</span>
+  </div>
+
+  <div class="diagram-wrap">
+    <svg id="archSvg" viewBox="0 0 960 400" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" style="color: var(--muted);"/>
+        </marker>
+        <marker id="arrHi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" style="color: var(--accent);"/>
+        </marker>
+      </defs>
+
+      <!-- Domain Columns -->
+      <rect class="dom-box" x="8" y="6" width="288" height="292"/>
+      <text class="dom-title" x="20" y="23" fill="var(--d1)">DOMAIN 1 (28%): DATA INGESTION, STORAGE & PREP</text>
+
+      <rect class="dom-box" x="342" y="6" width="288" height="292"/>
+      <text class="dom-title" x="354" y="23" fill="var(--d2)">DOMAIN 2 (24%): AI SERVICES, SAGEMAKER & GENAI</text>
+
+      <rect class="dom-box" x="664" y="6" width="288" height="292"/>
+      <text class="dom-title" x="676" y="23" fill="var(--d3)">DOMAIN 3 (24%): DEPLOYMENT, RUNTIME & MLOPS</text>
+
+      <rect class="dom-box" x="8" y="310" width="944" height="84"/>
+      <text class="dom-title" x="20" y="328" fill="var(--d4)">DOMAIN 4 (24%): MONITORING, GOVERNANCE, COST OPTIMIZATION, SECURITY & NETWORKING</text>
+
+      <!-- Connection Arrows -->
+      <!-- Stream -> S3 & ETL -->
+      <path class="arrow" data-flows="ml,data_ai" data-rel="stream,s3" d="M 152 76 L 152 86" marker-end="url(#arr)"/>
+      <path class="arrow" data-flows="ml,data_ai" data-rel="s3,etl" d="M 152 128 L 152 190" marker-end="url(#arr)"/>
+      <path class="arrow" data-flows="ml,data_ai" data-rel="db,etl" d="M 284 159 Q 302 185 284 211" marker-end="url(#arr)"/>
+      <path class="arrow" data-flows="genai" data-rel="s3,vec" d="M 20 107 Q 2 180 20 263" marker-end="url(#arr)"/>
+
+      <!-- Domain 1 -> Domain 2 -->
+      <path class="arrow" data-flows="data_ai" data-rel="stream,ai" d="M 284 55 L 354 55" marker-end="url(#arr)"/>
+      <path class="arrow" data-flows="data_ai" data-rel="s3,ai" d="M 284 102 L 354 62" marker-end="url(#arr)"/>
+      <path class="arrow" data-flows="ml" data-rel="etl,fs" d="M 284 205 L 354 112" marker-end="url(#arr)"/>
+      <path class="arrow" data-flows="ml" data-rel="s3,sm" d="M 284 114 L 354 158" marker-end="url(#arr)"/>
+      <path class="arrow" data-flows="ml" data-rel="etl,sm" d="M 284 215 L 354 166" marker-end="url(#arr)"/>
+      <path class="arrow" data-flows="genai" data-rel="vec,kb" d="M 284 258 L 354 215" marker-end="url(#arr)"/>
+
+      <!-- Inside Domain 2 -->
+      <path class="arrow" data-flows="ml" data-rel="fs,sm" d="M 486 128 L 486 138" marker-end="url(#arr)"/>
+      <path class="arrow" data-flows="genai" data-rel="kb,br" d="M 486 232 L 486 242" marker-end="url(#arr)"/>
+
+      <!-- Domain 2 -> Domain 3 -->
+      <path class="arrow" data-flows="ml,data_ai" data-rel="ai,comp" d="M 618 55 L 676 55" marker-end="url(#arr)"/>
+      <path class="arrow" data-flows="ml" data-rel="sm,ep" d="M 618 152 L 676 108" marker-end="url(#arr)"/>
+      <path class="arrow" data-flows="ml,ops" data-rel="sm,reg" d="M 618 164 L 676 159" marker-end="url(#arr)"/>
+      <path class="arrow" data-flows="genai" data-rel="br,ac" d="M 618 263 L 676 263" marker-end="url(#arr)"/>
+
+      <!-- Inside Domain 3 -->
+      <path class="arrow" data-flows="ml,ops" data-rel="reg,ep" d="M 808 138 L 808 128" marker-end="url(#arr)"/>
+      <path class="arrow" data-flows="ml,ops" data-rel="orch,reg" d="M 808 190 L 808 180" marker-end="url(#arr)"/>
+      <path class="arrow" data-flows="ml,data_ai,ops" data-rel="comp,ep" d="M 808 76 L 808 86" marker-end="url(#arr)"/>
+
+      <!-- Domain 4 upward cross-cutting arrows -->
+      <path class="arrow" data-flows="ops,ml,genai" data-rel="cw,ep" d="M 107 338 Q 430 302 740 128" marker-end="url(#arr)"/>
+      <path class="arrow" data-flows="genai,ops" data-rel="gr,br" d="M 294 338 L 440 284" marker-end="url(#arr)"/>
+      <path class="arrow" data-flows="ops,ml,genai" data-rel="cost,sm" d="M 480 338 L 480 180" marker-end="url(#arr)"/>
+      <path class="arrow" data-flows="ops,ml,genai,data_ai" data-rel="sec,s3" d="M 666 338 Q 410 302 152 128" marker-end="url(#arr)"/>
+      <path class="arrow" data-flows="ops,ml,genai" data-rel="net,ep" d="M 852 338 L 852 128" marker-end="url(#arr)"/>
+
+      <!-- DOMAIN 1 NODES (Col 1: x=20, w=264, h=42) -->
+      <g class="node n-d1" data-id="stream" data-flows="ml,data_ai">
+        <rect x="20" y="34" width="264" height="42"/>
+        <text class="nt" x="30" y="51">Streaming &amp; Transfer</text>
+        <text class="ns" x="30" y="66">Kinesis (Data/Video) · Firehose · Flink · DataSync</text>
+      </g>
+      <g class="node n-d1" data-id="s3" data-flows="ml,genai,data_ai,ops">
+        <rect x="20" y="86" width="264" height="42"/>
+        <text class="nt" x="30" y="103">Object &amp; File Storage</text>
+        <text class="ns" x="30" y="118">S3 · S3 Glacier · EFS · FSx · EBS · Storage GW</text>
+      </g>
+      <g class="node n-d1" data-id="db" data-flows="ml,genai,data_ai">
+        <rect x="20" y="138" width="264" height="42"/>
+        <text class="nt" x="30" y="155">Databases &amp; Data Warehouse</text>
+        <text class="ns" x="30" y="170">Redshift · RDS · DynamoDB · ElastiCache · Neptune · DocDB</text>
+      </g>
+      <g class="node n-d1" data-id="etl" data-flows="ml,data_ai">
+        <rect x="20" y="190" width="264" height="42"/>
+        <text class="nt" x="30" y="207">ETL, Prep, Quality &amp; BI</text>
+        <text class="ns" x="30" y="222">Glue · DataBrew · Data Quality · EMR · Athena · AWS Quick</text>
+      </g>
+      <g class="node n-d1" data-id="vec" data-flows="genai,data_ai">
+        <rect x="20" y="242" width="264" height="42"/>
+        <text class="nt" x="30" y="259">Vector Stores (RAG)</text>
+        <text class="ns" x="30" y="274">S3 Vectors · OpenSearch · Aurora pgvector · Neptune</text>
+      </g>
+
+      <!-- DOMAIN 2 NODES (Col 2: x=354, w=264, h=42) -->
+      <g class="node n-d2" data-id="ai" data-flows="data_ai,ml">
+        <rect x="354" y="34" width="264" height="42"/>
+        <text class="nt" x="364" y="51">AWS Managed AI Services (No-Code)</text>
+        <text class="ns" x="364" y="66">Comprehend · Textract · Rekognition · Lex · Personalize...</text>
+      </g>
+      <g class="node n-d2" data-id="fs" data-flows="ml">
+        <rect x="354" y="86" width="264" height="42"/>
+        <text class="nt" x="364" y="103">Feature Store &amp; Labeling</text>
+        <text class="ns" x="364" y="118">SM Feature Store (Online/Offline) · Ground Truth · Clarify</text>
+      </g>
+      <g class="node n-d2" data-id="sm" data-flows="ml,ops">
+        <rect x="354" y="138" width="264" height="42"/>
+        <text class="nt" x="364" y="155">SageMaker AI (Build &amp; Train)</text>
+        <text class="ns" x="364" y="170">Autopilot · Training · HPO · Managed Spot · Debugger</text>
+      </g>
+      <g class="node n-d2" data-id="kb" data-flows="genai">
+        <rect x="354" y="190" width="264" height="42"/>
+        <text class="nt" x="364" y="207">Bedrock Knowledge Bases &amp; Data</text>
+        <text class="ns" x="364" y="222">Chunking · Multimodal Embeddings · Bedrock Data Automation</text>
+      </g>
+      <g class="node n-d2" data-id="br" data-flows="genai">
+        <rect x="354" y="242" width="264" height="42"/>
+        <text class="nt" x="364" y="259">Amazon Bedrock (FM &amp; Customization)</text>
+        <text class="ns" x="364" y="274">Converse API · Prompt Flows · Fine-tuning · Distillation</text>
+      </g>
+
+      <!-- DOMAIN 3 NODES (Col 3: x=676, w=264, h=42) -->
+      <g class="node n-d3" data-id="comp" data-flows="ml,data_ai,ops">
+        <rect x="676" y="34" width="264" height="42"/>
+        <text class="nt" x="686" y="51">Compute &amp; Containers</text>
+        <text class="ns" x="686" y="66">EC2 · Lambda · AWS Batch · ECR · ECS · EKS · Auto Scaling</text>
+      </g>
+      <g class="node n-d3" data-id="ep" data-flows="ml,ops">
+        <rect x="676" y="86" width="264" height="42"/>
+        <text class="nt" x="686" y="103">SageMaker Inference Endpoints</text>
+        <text class="ns" x="686" y="118">Real-Time · Serverless · Async · Batch Transform · Multi-Model</text>
+      </g>
+      <g class="node n-d3" data-id="reg" data-flows="ml,ops">
+        <rect x="676" y="138" width="264" height="42"/>
+        <text class="nt" x="686" y="155">Model Registry, DevTools &amp; IaC</text>
+        <text class="ns" x="686" y="170">Registry · CodePipeline/Build/Deploy · CDK · CloudFormation</text>
+      </g>
+      <g class="node n-d3" data-id="orch" data-flows="ml,genai,ops">
+        <rect x="676" y="190" width="264" height="42"/>
+        <text class="nt" x="686" y="207">Orchestration &amp; Integration</text>
+        <text class="ns" x="686" y="222">SM Pipelines · Step Functions · MWAA · EventBridge · SQS/SNS</text>
+      </g>
+      <g class="node n-d3" data-id="ac" data-flows="genai,ops">
+        <rect x="676" y="242" width="264" height="42"/>
+        <text class="nt" x="686" y="259">Bedrock Agents &amp; AgentCore</text>
+        <text class="ns" x="686" y="274">Bedrock Agents · AgentCore Runtime/Memory/Gateway/Policy</text>
+      </g>
+
+      <!-- DOMAIN 4 NODES (Bottom bar: y=338, h=46, 5 boxes) -->
+      <g class="node n-d4" data-id="cw" data-flows="ops,ml,genai">
+        <rect x="18" y="338" width="178" height="46"/>
+        <text class="nt" x="26" y="356">Observability &amp; Drift</text>
+        <text class="ns" x="26" y="372">CloudWatch · Model Monitor · X-Ray</text>
+      </g>
+      <g class="node n-d4" data-id="gr" data-flows="genai,ops">
+        <rect x="205" y="338" width="178" height="46"/>
+        <text class="nt" x="213" y="356">AI Governance &amp; DevOps AI</text>
+        <text class="ns" x="213" y="372">Guardrails · Eval · CodeGuru · DevOps Guru</text>
+      </g>
+      <g class="node n-d4" data-id="cost" data-flows="ops,ml,genai">
+        <rect x="391" y="338" width="178" height="46"/>
+        <text class="nt" x="399" y="356">Cost &amp; Gov Management</text>
+        <text class="ns" x="399" y="372">Budgets · Cost Explorer · SSM · Org</text>
+      </g>
+      <g class="node n-d4" data-id="sec" data-flows="ops,ml,genai,data_ai">
+        <rect x="577" y="338" width="178" height="46"/>
+        <text class="nt" x="585" y="356">Security &amp; Compliance</text>
+        <text class="ns" x="585" y="372">IAM · KMS · Macie · Inspector · Secrets</text>
+      </g>
+      <g class="node n-d4" data-id="net" data-flows="ops,ml,genai">
+        <rect x="763" y="338" width="178" height="46"/>
+        <text class="nt" x="771" y="356">Networking &amp; Edge Delivery</text>
+        <text class="ns" x="771" y="372">VPC · API GW · CloudFront · Direct Connect</text>
+      </g>
+    </svg>
+  </div>
+
+  <h3 class="sub-head" id="core-flows"><span class="sub-num">1.2</span> 4 Luồng Kiến trúc Xương sống trong Đề thi</h3>
+  <div class="flow-summary">
+    <div class="flow-card">
+      <h3>Luồng A: Classic ML (Tabular / Custom Model)</h3>
+      <p><strong>Stream / DB</strong> &rarr; <code>S3</code> &rarr; <code>Glue / DataBrew / EMR</code> &rarr; <code>Feature Store</code> &rarr; <code>SageMaker AI Training (Spot)</code> &rarr; <code>Model Registry</code> &rarr; <code>SageMaker Endpoint</code> &rarr; <code>Model Monitor + Auto Scaling</code>.</p>
+    </div>
+    <div class="flow-card">
+      <h3>Luồng B: Managed AI (No-Code, Nhanh &amp; Rẻ nhất)</h3>
+      <p><strong>Đề nói không có ML team / không train custom model</strong> &rarr; dùng thẳng <code>Comprehend / Textract / Rekognition / Transcribe / Translate / Polly / Lex / Personalize</code> gọi qua <code>Lambda / API Gateway</code>.</p>
+    </div>
+    <div class="flow-card">
+      <h3>Luồng C: GenAI, RAG &amp; Agentic AI (Trọng tâm mới C02)</h3>
+      <p><strong>S3 Docs</strong> &rarr; <code>Bedrock Knowledge Bases</code> (chunk + embed) &rarr; <code>S3 Vectors / OpenSearch / Aurora pgvector</code> &rarr; <code>Bedrock FM + Guardrails</code> &rarr; <code>Bedrock Agents / AgentCore</code> (Runtime, Memory, Gateway, Policy).</p>
+    </div>
+    <div class="flow-card">
+      <h3>Luồng D: MLOps, Cost, Security &amp; Infra</h3>
+      <p><code>SageMaker Pipelines / Step Functions / MWAA</code> tự động hóa; <code>CDK / CloudFormation / CodePipeline</code> dựng hạ tầng &amp; CI/CD; <code>IAM + KMS + Macie + VPC PrivateLink</code> bảo mật; <code>Budgets + Cost Explorer + Compute Optimizer</code> tối ưu chi phí.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section-head" id="sec-domains">
+    <h2>2. Giải thích Ngắn gọn 20 Nhóm trên Diagram (Chia theo 4 Exam Domains)</h2>
+    <span>Click vào thẻ để highlight lại vị trí trên sơ đồ</span>
+  </div>
+
+  <div class="domain-group-title dg1" id="dom-1">2.1 Domain 1 (28%) — Data Ingestion, Storage &amp; Prep</div>
+  <div class="notes-grid">
+    <div class="note-card nc-d1" id="note-stream" data-id="stream">
+      <h4><span>1. Streaming &amp; Transfer</span><span class="tag">Ingestion</span></h4>
+      <p><strong>Là gì:</strong> Thu thập dữ liệu real-time: <code>Kinesis Data Streams</code> (buffer &lt;1s), <code>Data Firehose</code> (serverless đẩy vào S3/Redshift/OpenSearch, batch min 60s), <code>Managed Flink</code> (aggregate cửa sổ thời gian thực), <code>Kinesis Video Streams</code> (video cho Rekognition), <code>DataSync</code> (copy on-prem lên S3/EFS/FSx).</p>
+      <p><strong>Khi nào chọn:</strong> &lt;1s &rarr; KDS + Flink; zero-ops vào S3 &rarr; Firehose; on-prem lên AWS &rarr; DataSync.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">&lt;1s real-time KDS</span> <span class="kw-badge">1-min window agg (Flink)</span> <span class="kw-badge">zero-ops &gt;=60s Firehose</span> <span class="kw-badge">on-prem NFS -&gt; S3 (DataSync)</span></p>
+      <p class="trap"><strong>Bẫy thi:</strong> Firehose KHÔNG dưới 60s (buffer min 1 phút). Cần tính toán theo cửa sổ trượt mili-giây/giây &rarr; chọn <code>Managed Flink</code>, không phải Firehose hay Glue Streaming nếu đề nhấn low-latency state.</p>
+    </div>
+
+    <div class="note-card nc-d1" id="note-s3" data-id="s3">
+      <h4><span>2. Object, File &amp; Block Storage</span><span class="tag">Storage</span></h4>
+      <p><strong>Là gì:</strong> <code>S3</code> (Data Lake chuẩn cho ML, <code>S3 Glacier</code> lưu archive/training cũ giá siêu rẻ), <code>EFS</code> (NFS dùng chung nhiều node), <code>FSx for Lustre</code> (file system tốc độ cực cao nối S3 cho GPU), <code>EBS</code> (gắn EC2), <code>Storage Gateway</code> (nối NAS on-prem lên S3).</p>
+      <p><strong>Khi nào chọn:</strong> Training lớn từ S3: dùng <code>FastFile</code> mode trước; nhiều GPU cần throughput cực cao &rarr; <code>FSx for Lustre</code>; archive dài hạn &rarr; <code>S3 Glacier</code>.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">FastFile POSIX S3</span> <span class="kw-badge">distributed GPU IOPS -&gt; FSx</span> <span class="kw-badge">7-yr archive -&gt; Glacier</span> <span class="kw-badge">shared notebook -&gt; EFS</span></p>
+      <p class="trap"><strong>Bẫy thi:</strong> Không tự ý tải cả TB dữ liệu về EBS của Notebook. Tránh dùng EFS/FSx nếu chỉ có single training job đọc tuần tự — <code>S3 FastFile</code> rẻ và đơn giản hơn.</p>
+    </div>
+
+    <div class="note-card nc-d1" id="note-db" data-id="db">
+      <h4><span>3. Databases &amp; Data Warehouse</span><span class="tag">Data Stores</span></h4>
+      <p><strong>Là gì:</strong> <code>Redshift</code> (OLAP + Redshift ML), <code>RDS / Aurora</code> (SQL có cấu trúc + <code>pgvector</code>), <code>DynamoDB</code> (NoSQL key-value mili-giây cho metadata/online cache), <code>ElastiCache</code> (Redis/Valkey cache kết quả inference), <code>Neptune</code> (Graph DB + GraphRAG), <code>DocumentDB</code> (MongoDB JSON).</p>
+      <p><strong>Khi nào chọn:</strong> Cache response AI giảm chi phí &rarr; <code>ElastiCache</code>; SQL trên kho phân tích &rarr; <code>Redshift</code>; lưu session/chat state đơn giản &rarr; <code>DynamoDB</code>; thực thể có quan hệ phức tạp &rarr; <code>Neptune</code>.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">cache LLM response -&gt; ElastiCache</span> <span class="kw-badge">SQL warehouse -&gt; Redshift</span> <span class="kw-badge">chat state ms -&gt; DynamoDB</span> <span class="kw-badge">GraphRAG -&gt; Neptune</span></p>
+      <p class="trap"><strong>Bẫy thi:</strong> Đừng dùng RDS hay Redshift làm vector store mặc định nếu đã có S3 Vectors/OpenSearch, trừ khi dữ liệu vốn nằm sẵn trong Aurora (dùng <code>Aurora pgvector</code> cho tiện join SQL).</p>
+    </div>
+
+    <div class="note-card nc-d1" id="note-etl" data-id="etl">
+      <h4><span>4. ETL, Prep, Quality, Catalog &amp; BI</span><span class="tag">Prep &amp; BI</span></h4>
+      <p><strong>Là gì:</strong> <code>AWS Glue</code> (Spark ETL serverless + Data Catalog), <code>Glue DataBrew</code> (làm sạch no-code kéo thả), <code>Glue Data Quality</code> (kiểm tra schema/null/range tự động), <code>EMR</code> (Spark/Hadoop lớn có kiểm soát cluster), <code>Athena</code> (SQL serverless trên S3), <code>Lake Formation</code> (phân quyền table/column), <code>AWS Quick</code> (QuickSight/Quick Suite BI dashboard).</p>
+      <p><strong>Khi nào chọn:</strong> Business analyst muốn clean data no-code &rarr; <code>DataBrew</code>; ETL Spark serverless &rarr; <code>Glue</code>; query ad-hoc S3 &rarr; <code>Athena</code>; cần quyền cấp cột/hàng &rarr; <code>Lake Formation</code>.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">no-code analyst -&gt; DataBrew</span> <span class="kw-badge">DQDL rule check -&gt; Glue DQ</span> <span class="kw-badge">ad-hoc S3 SQL -&gt; Athena</span> <span class="kw-badge">col/row perms -&gt; LF-TBAC</span></p>
+      <p class="trap"><strong>Bẫy thi:</strong> Cần Spark tùy biến sâu/chi phí cluster lớn chạy dài &rarr; <code>EMR</code>; muốn serverless ít vận hành &rarr; <code>Glue</code>. <code>SageMaker Data Wrangler</code> là cho ML engineer trong Studio, <code>DataBrew</code> là no-code cho data analyst.</p>
+    </div>
+
+    <div class="note-card nc-d1" id="note-vec" data-id="vec">
+      <h4><span>5. Vector Stores (RAG Retrieval)</span><span class="tag">GenAI Data</span></h4>
+      <p><strong>Là gì:</strong> Lưu vector embedding cho RAG: <code>Amazon S3 Vectors</code> (mới MLA-C02 — rẻ nhất tới 90%, sub-second), <code>OpenSearch Serverless/Service</code> (hybrid keyword BM25 + vector k-NN), <code>Aurora pgvector</code> (vector + SQL filter chặt), <code>Neptune Analytics</code> (GraphRAG).</p>
+      <p><strong>Khi nào chọn:</strong> Rẻ &amp; serverless mặc định mới &rarr; <code>S3 Vectors</code>; cần tìm kiếm kết hợp từ khóa + ngữ nghĩa (Hybrid Search) &rarr; <code>OpenSearch</code>; tìm theo đồ thị tri thức &rarr; <code>Neptune</code>.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">cheapest RAG -&gt; S3 Vectors</span> <span class="kw-badge">hybrid BM25+vector -&gt; OpenSearch</span> <span class="kw-badge">SQL + vector -&gt; Aurora pgvector</span> <span class="kw-badge">multi-hop -&gt; Neptune</span></p>
+      <p class="trap"><strong>Bẫy thi:</strong> S3 thông thường KHÔNG tự tìm similarity vector — phải là <code>S3 Vectors</code> hoặc index trong OpenSearch/Aurora/Neptune!</p>
+    </div>
+  </div>
+
+  <div class="domain-group-title dg2" id="dom-2">2.2 Domain 2 (24%) — Managed AI Services, SageMaker &amp; GenAI</div>
+  <div class="notes-grid">
+    <div class="note-card nc-d2" id="note-ai" data-id="ai">
+      <h4><span>6. AWS Managed AI Services (No-Code)</span><span class="tag">Pre-trained</span></h4>
+      <p><strong>Là gì:</strong> API ăn sẵn không cần train: <code>Comprehend</code> (NLP, sentiment, PII) &amp; <code>Comprehend Medical</code> / <code>HealthLake</code> (y tế FHIR), <code>Textract</code> (OCR form/table PDF), <code>Rekognition</code> (ảnh/video), <code>Transcribe</code> (Speech&rarr;Text), <code>Polly</code> (Text&rarr;Speech), <code>Translate</code> (dịch), <code>Lex</code> (chatbot), <code>Personalize</code> (gợi ý sản phẩm).</p>
+      <p><strong>Khi nào chọn:</strong> Khi đề yêu cầu "least ML expertise", "fastest time-to-market", "no training data" cho các tác vụ phổ thông (OCR, dịch, voice, sentiment, gợi ý).</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">no ML team / fastest</span> <span class="kw-badge">PDF tables -&gt; Textract</span> <span class="kw-badge">Face Collection -&gt; Rekognition</span> <span class="kw-badge">HIPAA PHI -&gt; Comprehend Medical</span></p>
+      <p class="trap"><strong>Bẫy thi:</strong> Đọc PDF scan có bảng biểu/form &rarr; chọn <code>Textract</code> (không chọn Rekognition Text-in-Image cho tài liệu nhiều trang). Bài toán gợi ý e-commerce không cần tự train DeepAR/FM &rarr; <code>Personalize</code>.</p>
+    </div>
+
+    <div class="note-card nc-d2" id="note-fs" data-id="fs">
+      <h4><span>7. Feature Store, Ground Truth &amp; Clarify</span><span class="tag">Features &amp; Bias</span></h4>
+      <p><strong>Là gì:</strong> <code>SageMaker Feature Store</code> (Online Store mili-giây cho inference + Offline Store Parquet S3 cho training), <code>Ground Truth</code> (gán nhãn dữ liệu người + active learning), <code>SageMaker Clarify</code> (đo bias dữ liệu/model &amp; SHAP explainability).</p>
+      <p><strong>Khi nào chọn:</strong> Tránh <em>training-serving skew</em>, tái sử dụng feature giữa nhiều team &rarr; <code>Feature Store</code>; kiểm tra công bằng/giải thích model (SHAP) &rarr; <code>Clarify</code>.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">avoid train-serve skew</span> <span class="kw-badge">online ms -&gt; GetRecord</span> <span class="kw-badge">offline Parquet -&gt; S3</span> <span class="kw-badge">SHAP / bias -&gt; Clarify</span></p>
+      <p class="trap"><strong>Bẫy thi:</strong> Ghi thẳng vào Feature Store Online cần low latency; feature quá khứ để train nằm ở Offline Store (S3). Đừng dùng Glue Catalog thay cho Feature Store Online.</p>
+    </div>
+
+    <div class="note-card nc-d2" id="note-sm" data-id="sm">
+      <h4><span>8. SageMaker AI (Build, Train &amp; Tune)</span><span class="tag">Classic ML</span></h4>
+      <p><strong>Là gì:</strong> Nền tảng ML end-to-end: <code>Autopilot</code> (AutoML tabular), <code>Built-in Algos</code> (XGBoost, LightGBM, DeepAR, BlazingText...), <code>HPO</code> (Bayesian/Hyperband/Random), <code>Managed Spot Training</code> (giảm tới 90% cost + checkpoint S3), <code>Debugger</code> (phát hiện overfitting/vanishing gradient), <code>JumpStart</code>.</p>
+      <p><strong>Khi nào chọn:</strong> Bài toán tabular dự đoán số/phân loại, time-series, hoặc cần full control weights/custom container.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">tabular king -&gt; XGBoost / Autopilot</span> <span class="kw-badge">Spot + S3 checkpoint -90%</span> <span class="kw-badge">HPO -&gt; Bayesian / Hyperband</span> <span class="kw-badge">overfit alerts -&gt; Debugger</span></p>
+      <p class="trap"><strong>Bẫy thi:</strong> Đừng dùng Bedrock LLM để dự đoán giá nhà hay churn tabular — hãy dùng <code>XGBoost / Autopilot</code>! Luôn bật Checkpoint S3 khi chọn <code>Managed Spot Training</code>.</p>
+    </div>
+
+    <div class="note-card nc-d2" id="note-kb" data-id="kb">
+      <h4><span>9. Bedrock Knowledge Bases &amp; Data Auto</span><span class="tag">Managed RAG</span></h4>
+      <p><strong>Là gì:</strong> <code>Bedrock Knowledge Bases</code> tự động sync tài liệu S3/Web/SharePoint, chia chunk (fixed, semantic, hierarchical), tạo embedding (<code>Titan/Cohere/Nova Multimodal</code>), lưu vào Vector Store và trả lời kèm trích dẫn nguồn. <code>Bedrock Data Automation</code> trích xuất JSON có cấu trúc từ PDF/Video/Audio.</p>
+      <p><strong>Khi nào chọn:</strong> Muốn dựng RAG nhanh nhất, ít vận hành, không tự viết code chunking/retrieval hay prompt ghép tay.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">managed RAG -&gt; StartIngestionJob</span> <span class="kw-badge">chunking Fixed/Semantic/Hier.</span> <span class="kw-badge">attr filter -&gt; .metadata.json</span> <span class="kw-badge">PDF/Audio JSON -&gt; BDA</span></p>
+      <p class="trap"><strong>Bẫy thi:</strong> Knowledge Bases KHÔNG thay thế fine-tuning khi bạn muốn dạy model giọng văn hay format đặc thù; ngược lại, cập nhật tri thức mới theo ngày luôn dùng <code>RAG / Knowledge Bases</code>, không fine-tune.</p>
+    </div>
+
+    <div class="note-card nc-d2" id="note-br" data-id="br">
+      <h4><span>10. Amazon Bedrock (FM &amp; Customization)</span><span class="tag">GenAI Core</span></h4>
+      <p><strong>Là gì:</strong> API serverless gọi đa FM (Claude, Llama, Titan, Nova...) qua <code>Converse API</code> thống nhất; <code>Prompt Management / Flows</code>; <code>Fine-tuning</code>, <code>Continued Pre-training</code>, <code>Model Distillation</code> (nén model lớn sang nhỏ chạy nhanh rẻ); <code>Batch Inference</code> (giảm 50% cost) &amp; <code>Provisioned Throughput</code> (cam kết TPS/SLA).</p>
+      <p><strong>Khi nào chọn:</strong> Cần GenAI không quản lý GPU; nhiều job không cần real-time &rarr; <code>Bedrock Batch Inference</code>; cần TPS ổn định/model fine-tune &rarr; <code>Provisioned Throughput</code>.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">Converse API</span> <span class="kw-badge">offline -50% -&gt; Batch Inference</span> <span class="kw-badge">fixed TPS / fine-tuned -&gt; Provisioned</span> <span class="kw-badge">smaller/cheaper -&gt; Distillation</span></p>
+      <p class="trap"><strong>Bẫy thi:</strong> Model custom fine-tuned trên Bedrock bắt buộc phải chạy qua <code>Provisioned Throughput</code> hoặc Batch/On-Demand tùy model hỗ trợ — kiểm tra kỹ yêu cầu SLA TPS.</p>
+    </div>
+  </div>
+
+  <div class="domain-group-title dg3" id="dom-3">2.3 Domain 3 (24%) — Deployment, Compute, Runtime &amp; MLOps</div>
+  <div class="notes-grid">
+    <div class="note-card nc-d3" id="note-comp" data-id="comp">
+      <h4><span>11. Compute &amp; Containers</span><span class="tag">Infra</span></h4>
+      <p><strong>Là gì:</strong> <code>EC2</code> (GPU G5/P4d/P5 hoặc AWS Trainium/Inferentia), <code>Lambda</code> (serverless điều phối/pre-post processing nhẹ &le;15 phút, &le;10GB RAM), <code>AWS Batch</code> (chạy hàng loạt job container/CPU/GPU có queue tự scale), <code>ECR</code> (kho Docker image), <code>ECS / EKS</code> (chạy microservice/vLLM custom trên Kubernetes), <code>AWS Auto Scaling</code>.</p>
+      <p><strong>Khi nào chọn:</strong> Container đã có sẵn trên K8s của công ty &rarr; <code>EKS + ECR</code>; job batch chạy hàng nghìn file độc lập &rarr; <code>AWS Batch</code>; glue logic nhẹ gọi API Bedrock &rarr; <code>Lambda</code>.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">script &lt;=15m -&gt; Lambda</span> <span class="kw-badge">K8s custom LLM -&gt; EKS + ECR</span> <span class="kw-badge">parallel batch queue -&gt; AWS Batch</span> <span class="kw-badge">Trainium / Inferentia -&gt; EC2</span></p>
+      <p class="trap"><strong>Bẫy thi:</strong> Đừng nhét model lớn hoặc training job &gt;15 phút vào <code>Lambda</code>. Mọi custom training/inference container của SageMaker phải push image vào <code>ECR</code> trước.</p>
+    </div>
+
+    <div class="note-card nc-d3" id="note-ep" data-id="ep">
+      <h4><span>12. SageMaker Inference Endpoints</span><span class="tag">Serving</span></h4>
+      <p><strong>Là gì:</strong> 5 chế độ: <code>Real-Time</code> (&lt;60s, luôn bật), <code>Serverless</code> (pay-per-use, cold start, max 6GB RAM, không GPU), <code>Async</code> (payload tới 1GB, xử lý tới 1 giờ, scale-to-zero), <code>Batch Transform</code> (offline cả dataset trên S3), <code>Multi-Model (MME) / Inference Components</code> (ghép nhiều model chung GPU/CPU giảm tiền).</p>
+      <p><strong>Khi nào chọn:</strong> Traffic thưa/không GPU &rarr; <code>Serverless</code>; video/ảnh nặng không gấp &rarr; <code>Async</code>; 100 model nhỏ/khách hàng &rarr; <code>MME</code>; chạy hàng đêm &rarr; <code>Batch Transform</code>.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">no GPU &lt;=6GB -&gt; Serverless</span> <span class="kw-badge">1GB/1h/GPU scale-to-0 -&gt; Async</span> <span class="kw-badge">offline S3 -&gt; Batch Transform</span> <span class="kw-badge">many small models -&gt; MME</span></p>
+      <p class="trap"><strong>Bẫy thi:</strong> Serverless Inference KHÔNG hỗ trợ GPU và tối đa 6GB RAM! Cần scale-to-zero với GPU hoặc payload lớn hơn 6MB &rarr; dùng <code>Asynchronous Inference</code>.</p>
+    </div>
+
+    <div class="note-card nc-d3" id="note-reg" data-id="reg">
+      <h4><span>13. Model Registry, DevTools &amp; IaC</span><span class="tag">CI/CD &amp; IaC</span></h4>
+      <p><strong>Là gì:</strong> <code>SageMaker Model Registry</code> (versioning + duyệt Pending/Approved), <code>CodePipeline / CodeBuild / CodeDeploy / CodeCommit / CodeConnections</code> (CI/CD), <code>CodeArtifact</code> (lưu Python PyPI nội bộ cho môi trường không Internet), <code>CloudFormation &amp; AWS CDK</code> (IaC).</p>
+      <p><strong>Khi nào chọn:</strong> Cần cổng duyệt tay/tự động trước khi lên Prod &rarr; <code>Model Registry</code> + <code>EventBridge</code> trigger <code>CodePipeline</code>; cài thư viện Python trong VPC cô lập &rarr; <code>CodeArtifact</code>.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">Pending -&gt; Approved Gate</span> <span class="kw-badge">model-package -&gt; EventBridge</span> <span class="kw-badge">isolated PyPI -&gt; CodeArtifact</span> <span class="kw-badge">Python IaC -&gt; CDK</span></p>
+      <p class="trap"><strong>Bẫy thi:</strong> Đừng dùng SageMaker Pipelines để thay thế toàn bộ IaC provisioning đa môi trường Dev/Stage/Prod — hãy kết hợp <code>CloudFormation/CDK + CodePipeline</code> với <code>Model Registry</code>.</p>
+    </div>
+
+    <div class="note-card nc-d3" id="note-orch" data-id="orch">
+      <h4><span>14. Orchestration &amp; App Integration</span><span class="tag">Workflow</span></h4>
+      <p><strong>Là gì:</strong> <code>SageMaker Pipelines</code> (DAG chuyên ML có cache step &amp; lineage), <code>Step Functions</code> (điều phối đa AWS service ETL &rarr; Train &rarr; Lambda &rarr; SNS), <code>Amazon MWAA</code> (Airflow quản lý sẵn), <code>EventBridge</code> (bắt sự kiện drift/approval để retrain), <code>SQS / SNS</code> (queue tách tải &amp; thông báo).</p>
+      <p><strong>Khi nào chọn:</strong> Chỉ là các bước ML trên SageMaker &rarr; <code>SageMaker Pipelines</code>; điều phối hỗn hợp nhiều AWS service serverless &rarr; <code>Step Functions</code>; team đã quen Airflow DAG &rarr; <code>MWAA</code>.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">ML DAG + lineage -&gt; SM Pipelines</span> <span class="kw-badge">multi-service flow -&gt; Step Functions</span> <span class="kw-badge">existing Airflow DAG -&gt; MWAA</span> <span class="kw-badge">S3 trigger -&gt; EventBridge</span></p>
+      <p class="trap"><strong>Bẫy thi:</strong> Đừng nhầm <code>EventBridge</code> (event router kích hoạt pipeline) với <code>Step Functions</code> (state machine điều phối từng bước tuần tự/song song).</p>
+    </div>
+
+    <div class="note-card nc-d3" id="note-ac" data-id="ac">
+      <h4><span>15. Bedrock Agents &amp; AgentCore (Mới C02)</span><span class="tag">Agentic AI</span></h4>
+      <p><strong>Là gì:</strong> <code>Bedrock Agents</code> (lập kế hoạch ReAct, gọi Action Groups qua Lambda/API) và <code>Amazon Bedrock AgentCore</code> (nền tảng enterprise cho mọi framework Strands/LangGraph/CrewAI): <code>Runtime</code> (microVM cô lập tới 8h), <code>Memory</code> (short/long-term), <code>Gateway</code> (biến API/Lambda thành MCP tool), <code>Identity</code>, <code>Policy</code> (Cedar chặn tool ngoài quyền), <code>Evaluations</code>, <code>Code Interpreter &amp; Browser</code>.</p>
+      <p><strong>Khi nào chọn:</strong> Agent đơn giản trên Bedrock &rarr; <code>Bedrock Agents</code>; agent chạy lâu (tới 8h), dùng framework tự do, cần session isolation, MCP Gateway &amp; kiểm soát Policy ở tầng runtime &rarr; <code>AgentCore</code>.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">agent &gt;15m (&lt;=8h) -&gt; AgentCore Runtime</span> <span class="kw-badge">MCP tools -&gt; Gateway</span> <span class="kw-badge">Cedar guard -&gt; Policy</span> <span class="kw-badge">short/long memory</span></p>
+      <p class="trap"><strong>Bẫy thi:</strong> Đừng chọn <code>Lambda</code> làm runtime cho agent chạy vài tiếng hay cần browser/code sandbox cô lập — hãy chọn <code>AgentCore Runtime</code> + <code>Browser/Code Interpreter</code>.</p>
+    </div>
+  </div>
+
+  <div class="domain-group-title dg4" id="dom-4">2.4 Domain 4 (24%) — Monitoring, Governance, Cost, Security &amp; Network</div>
+  <div class="notes-grid">
+    <div class="note-card nc-d4" id="note-cw" data-id="cw">
+      <h4><span>16. Observability, Drift &amp; Tracing</span><span class="tag">Monitor</span></h4>
+      <p><strong>Là gì:</strong> <code>CloudWatch</code> (Logs, Metrics <code>Invocation4XX/5XX</code>, <code>ModelLatency</code>, Alarms), <code>SageMaker Model Monitor</code> (Data Quality drift, Model Quality khi có Ground Truth, Bias &amp; Feature Attribution drift), <code>Bedrock Model Invocation Logging</code>, <code>AWS X-Ray</code> (trace bottleneck từng bước microservice/agent).</p>
+      <p><strong>Khi nào chọn:</strong> Input thay đổi phân phối &rarr; <code>Model Monitor Data Quality</code>; accuracy tụt &rarr; <code>Model Quality</code> (cần merge Ground Truth); tìm dịch vụ chậm trong chuỗi RAG/Agent &rarr; <code>X-Ray</code>.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">no GT drift -&gt; Data Quality</span> <span class="kw-badge">needs GT Merge -&gt; Model Quality</span> <span class="kw-badge">SHAP drift NDCG -&gt; Feature Attr.</span> <span class="kw-badge">prompt audit -&gt; Invocation Logging</span></p>
+      <p class="trap"><strong>Bẫy thi:</strong> <code>Model Monitor</code> dùng cho SageMaker Endpoints; theo dõi prompt/token/latency của Bedrock phải bật <code>Bedrock Invocation Logging</code> (ghi S3/CloudWatch) + CloudWatch Metrics.</p>
+    </div>
+
+    <div class="note-card nc-d4" id="note-gr" data-id="gr">
+      <h4><span>17. AI Governance, Guardrails &amp; Guru</span><span class="tag">Safety &amp; Eval</span></h4>
+      <p><strong>Là gì:</strong> <code>Bedrock Guardrails</code> (chặn topic cấm, PII masking, <em>Contextual Grounding</em> chống hallucination, <em>Automated Reasoning</em> kiểm toán logic), <code>Bedrock Model Evaluation</code> (tự động + LLM-as-a-judge + con người), <code>Amazon CodeGuru</code> (review code/tối ưu CPU), <code>Amazon DevOps Guru</code> (ML tự phát hiện bất thường vận hành).</p>
+      <p><strong>Khi nào chọn:</strong> Chatbot bịa thông tin ngoài tài liệu RAG &rarr; bật <code>Contextual Grounding</code> của Guardrails; so sánh khách quan 2 FM trước khi chọn &rarr; <code>Bedrock Evaluations</code>.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">anti-hallucination -&gt; Contextual Grounding</span> <span class="kw-badge">formal logic rules -&gt; Automated Reasoning</span> <span class="kw-badge">LLM-as-a-Judge -&gt; Eval</span> <span class="kw-badge">CPU profiler -&gt; CodeGuru</span></p>
+      <p class="trap"><strong>Bẫy thi:</strong> Guardrails lọc nội dung/hallucination ở tầng AI (prompt/response); nó KHÔNG thay thế IAM (phân quyền truy cập API) hay WAF/Firewall.</p>
+    </div>
+
+    <div class="note-card nc-d4" id="note-cost" data-id="cost">
+      <h4><span>18. Cost Optimization &amp; Governance</span><span class="tag">FinOps &amp; Gov</span></h4>
+      <p><strong>Là gì:</strong> <code>AWS Budgets</code> (cảnh báo/hành động khi vượt ngân sách), <code>Cost Explorer</code> (phân tích chi phí theo tag/dịch vụ), <code>Billing and Cost Management</code>, <code>Compute Optimizer</code> (khuyến nghị right-size EC2/Lambda/EBS), <code>Trusted Advisor</code> (best practices), <code>Organizations</code> (multi-account SCP), <code>Config</code>, <code>CloudTrail</code> (audit AI/API), <code>Systems Manager</code>, <code>Service Catalog</code>.</p>
+      <p><strong>Khi nào chọn:</strong> Cảnh báo sắp vượt tiền tháng &rarr; <code>AWS Budgets</code>; kiểm tra ai đã xóa model/gọi Bedrock lúc mấy giờ &rarr; <code>CloudTrail</code>; chuẩn hóa template Studio cho nhiều team &rarr; <code>Service Catalog + Organizations</code>.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">spend alert -&gt; Budgets</span> <span class="kw-badge">tag attribution -&gt; Cost Explorer</span> <span class="kw-badge">right-size EC2/Lambda -&gt; Compute Opt.</span> <span class="kw-badge">who called API -&gt; CloudTrail</span></p>
+      <p class="trap"><strong>Bẫy thi:</strong> <code>CloudTrail</code> ghi "Ai gọi API gì" (audit); <code>CloudWatch</code> ghi "CPU/RAM/Latency/Logs" (vận hành); <code>AWS Config</code> ghi "Cấu hình tài nguyên có tuân thủ quy định (VD: S3/KMS encryption) không".</p>
+    </div>
+
+    <div class="note-card nc-d4" id="note-sec" data-id="sec">
+      <h4><span>19. Security, Privacy &amp; Secrets</span><span class="tag">Security</span></h4>
+      <p><strong>Là gì:</strong> <code>IAM</code> (least-privilege Execution Roles, Bedrock/SageMaker policy), <code>AWS KMS</code> (mã hóa S3, EBS, SageMaker volume, Bedrock KB/Custom Model bằng CMK), <code>Amazon Macie</code> (tự động quét phát hiện PII nhạy cảm trên S3 trước khi train/RAG), <code>Amazon Inspector</code> (quét lỗ hổng CVE trong container ECR/EC2), <code>Secrets Manager</code> (lưu API key/DB password xoay vòng tự động).</p>
+      <p><strong>Khi nào chọn:</strong> Quét PII nằm trong S3 bucket &rarr; <code>Macie</code>; che PII ngay lúc user chat/prompt &rarr; <code>Bedrock Guardrails</code> hoặc <code>Comprehend PII</code>; quét lỗ hổng image trong ECR &rarr; <code>Inspector</code>.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">scan S3 PII at rest -&gt; Macie</span> <span class="kw-badge">scan ECR CVE -&gt; Inspector</span> <span class="kw-badge">rotate API keys -&gt; Secrets Manager</span> <span class="kw-badge">CMK -&gt; KMS + kms:Decrypt</span></p>
+      <p class="trap"><strong>Bẫy thi:</strong> Đừng chọn <code>Macie</code> để chặn PII real-time trong chatbot (Macie quét dữ liệu nghỉ trên S3), và đừng quên tách quyền <code>KMS Key Policy</code> khi dùng CMK.</p>
+    </div>
+
+    <div class="note-card nc-d4" id="note-net" data-id="net">
+      <h4><span>20. Networking, VPC &amp; Edge Delivery</span><span class="tag">Network</span></h4>
+      <p><strong>Là gì:</strong> <code>Amazon VPC</code> (chạy SageMaker không public Internet, dùng <code>Interface VPC Endpoint / PrivateLink</code> tới Bedrock/SageMaker/ECR &amp; <code>Gateway Endpoint</code> tới S3/DynamoDB), <code>API Gateway</code> (REST/HTTP API + rate limit/auth phía trước Lambda/Endpoint), <code>CloudFront</code> (CDN cache toàn cầu), <code>AWS Direct Connect</code> (đường truyền riêng từ on-prem).</p>
+      <p><strong>Khi nào chọn:</strong> Không cho traffic training/inference đi qua Internet công cộng &rarr; đặt trong Private Subnet + tắt <code>EnableNetworkIsolation=False</code> kèm <code>VPC Endpoints (PrivateLink)</code>.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">no public Internet -&gt; PrivateLink</span> <span class="kw-badge">free S3 VPC route -&gt; Gateway Endpoint</span> <span class="kw-badge">explicit IP deny -&gt; NACL</span> <span class="kw-badge">multi-node crypt -&gt; Inter-container TLS</span></p>
+      <p class="trap"><strong>Bẫy thi:</strong> Phải bật <code>Inter-container traffic encryption</code> trong SageMaker Training nếu đề yêu cầu mã hóa toàn bộ traffic truyền giữa các node distributed training! Để truy cập S3 miễn phí data transfer trong VPC &rarr; dùng <code>S3 Gateway Endpoint</code>.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 3: HIGH-YIELD / HIGH-FREQUENCY EXAM TOPICS -->
+  <div class="section-head" id="high-yield">
+    <h2>3. Nội dung có Tỉ lệ Xuất hiện Cao nhất trong Đề thi MLA-C02</h2>
+    <span>Ưu tiên ôn theo mức độ ra đề: Tier S (~45–50%) &rarr; Tier A (~35%) &rarr; Tier B (~15–20%)</span>
+  </div>
+
+  <h3 class="sub-head" id="hy-tiers"><span class="sub-num">3.1</span> Phân tầng Ưu tiên Ôn thi (Tier S / Tier A / Tier B)</h3>
+  <div class="tier-grid">
+    <div class="tier-card tier-s">
+      <div class="tier-head">
+        <h3>Tier S — Chắc chắn gặp rất nhiều</h3>
+        <span class="tier-badge">~45–50% đề</span>
+      </div>
+      <ul>
+        <li><strong>Bedrock GenAI &amp; RAG:</strong> <code>Knowledge Bases</code>, chiến lược chunking (Fixed, Semantic, Hierarchical), <code>S3 Vectors</code> vs <code>OpenSearch</code> vs <code>Aurora pgvector</code>, <code>Converse API</code>, <code>Batch Inference</code> (-50% cost) vs <code>Provisioned Throughput</code>, <code>Prompt Caching</code>, <code>Model Distillation</code>.</li>
+        <li><strong>Guardrails, Eval &amp; AgentCore:</strong> <code>Contextual Grounding</code> (chống hallucination), <code>Automated Reasoning</code>, <code>PII Redaction</code>, <code>Bedrock Evaluations</code> (LLM-as-a-Judge), <code>Bedrock Agents</code> vs <code>AgentCore</code> (Runtime cô lập 8h, Memory, Gateway MCP, Cedar Policy, Browser/Code).</li>
+        <li><strong>SageMaker Inference Endpoints:</strong> Phân biệt <code>Real-Time</code> vs <code>Serverless</code> (max 6GB, không GPU) vs <code>Async</code> (1GB/1h/GPU scale-to-zero) vs <code>Batch Transform</code> vs <code>MME / Inference Components</code>, Auto Scaling &amp; Blue-Green / Canary / Shadow.</li>
+        <li><strong>Streaming &amp; Data Prep (Domain 1 = 28%):</strong> <code>Kinesis Data Streams</code> vs <code>Firehose</code> (buffer min 60s) vs <code>Managed Flink</code> (tổng hợp real-time); <code>Glue</code> vs <code>DataBrew</code> vs <code>Glue Data Quality</code> vs <code>EMR</code> vs <code>Athena</code>; định dạng <code>Parquet</code> &amp; <code>FastFile</code> mode.</li>
+      </ul>
+    </div>
+
+    <div class="tier-card tier-a">
+      <div class="tier-head">
+        <h3>Tier A — Ra đều hầu như mọi đề</h3>
+        <span class="tier-badge">~35% đề</span>
+      </div>
+      <ul>
+        <li><strong>Classic ML &amp; Training:</strong> <code>Managed Spot Training + S3 Checkpointing</code> (giảm tới 90%), <code>HPO</code> (Bayesian vs Hyperband vs Random), <code>Autopilot</code>, <code>Clarify</code> (Bias &amp; SHAP), <code>Feature Store</code> (Online vs Offline), <code>Debugger</code>, chọn đúng metric (<code>PR-AUC / F1 / Recall</code> cho imbalanced data, <code>RMSE / MAE</code> cho regression).</li>
+        <li><strong>MLOps &amp; CI/CD:</strong> <code>SageMaker Pipelines</code> vs <code>Step Functions</code> vs <code>MWAA</code>; <code>Model Registry</code> (Pending &rarr; Approved) + <code>EventBridge</code> kích hoạt <code>CodePipeline / CodeBuild / CodeDeploy</code>; IaC với <code>CDK / CloudFormation</code>.</li>
+        <li><strong>Monitoring &amp; Drift:</strong> <code>SageMaker Model Monitor</code> (4 loại: Data Quality, Model Quality cần Ground Truth, Bias, Feature Attribution), <code>CloudWatch</code> (<code>Invocation4XX/5XX</code>, <code>ModelLatency</code>), <code>Bedrock Invocation Logging</code>, <code>AWS X-Ray</code>.</li>
+        <li><strong>Security &amp; VPC Networking:</strong> <code>VPC PrivateLink</code> (Interface Endpoint tới Bedrock/SageMaker/ECR) + <code>S3 Gateway Endpoint</code>, <code>Inter-container traffic encryption</code>, <code>KMS CMK</code>, <code>IAM Least Privilege</code>, <code>Macie</code> vs <code>Guardrails</code> vs <code>Inspector</code>.</li>
+      </ul>
+    </div>
+
+    <div class="tier-card tier-b">
+      <div class="tier-head">
+        <h3>Tier B — Câu ngắn, dễ ăn điểm</h3>
+        <span class="tier-badge">~15–20% đề</span>
+      </div>
+      <ul>
+        <li><strong>Managed AI No-Code:</strong> Khi đề nhấn <em>"no ML experience / fastest / pre-trained"</em> &rarr; <code>Textract</code> (PDF/table/form), <code>Comprehend / Medical</code>, <code>Rekognition</code>, <code>Transcribe</code>, <code>Polly</code>, <code>Translate</code>, <code>Lex</code>, <code>Personalize</code>, <code>HealthLake</code>.</li>
+        <li><strong>FinOps &amp; Governance:</strong> <code>AWS Budgets</code> (cảnh báo vượt tiền) vs <code>Cost Explorer</code> (phân tích lịch sử) vs <code>Compute Optimizer</code> (right-size EC2/Lambda) vs <code>Trusted Advisor</code>; <code>CloudTrail</code> (audit ai gọi API) vs <code>AWS Config</code> (compliance cấu hình); <code>Organizations / Service Catalog</code>.</li>
+        <li><strong>Storage &amp; Compute phụ trợ:</strong> <code>FSx for Lustre</code> (GPU throughput cực cao) vs <code>EFS</code> vs <code>S3 Glacier</code>; <code>ElastiCache</code> (cache LLM response); <code>DynamoDB</code> (session/chat state); <code>DataSync</code>; <code>AWS Batch</code> / <code>EKS</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub-head" id="hy-quickwin"><span class="sub-num">3.2</span> Bảng Phản xạ 3 Giây (Từ khóa &rarr; Đáp án)</h3>
+  <div class="kw-card" style="margin-bottom:10px;">
+    <h3><span>Bảng Phản xạ 3 Giây (Gặp Từ khóa trong Đề &rarr; Chọn ngay Đáp án)</span><span class="tag">Quick Win</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:42%">Từ khóa xuất hiện trong câu hỏi</th>
+            <th style="width:28%">Đáp án ưu tiên chọn</th>
+            <th style="width:30%">Loại ngay đáp án bẫy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="kw-badge">real-time aggregation 1-min / sliding window</span> + minimal ops</td>
+            <td><code>Managed Service for Apache Flink</code> (từ KDS)</td>
+            <td>SageMaker Processing (batch), OpenSearch, EMR (nặng vận hành)</td>
+          </tr>
+          <tr>
+            <td><span class="kw-badge">cheapest vector store / serverless RAG</span> từ S3</td>
+            <td><code>Amazon S3 Vectors</code> (hoặc OpenSearch nếu cần Hybrid Search)</td>
+            <td>S3 thường (không tìm vector), tự dựng vector DB trên EC2</td>
+          </tr>
+          <tr>
+            <td><span class="kw-badge">LLM bịa thông tin / hallucination</span> trong RAG</td>
+            <td><code>Bedrock Guardrails (Contextual Grounding)</code></td>
+            <td>Tăng temperature, Fine-tuning (không dạy fact mới theo ngày)</td>
+          </tr>
+          <tr>
+            <td><span class="kw-badge">agent chạy &gt;15 phút (tới 8h) / MCP / Cedar policy</span></td>
+            <td><code>Amazon Bedrock AgentCore</code> (Runtime / Gateway / Policy)</td>
+            <td>AWS Lambda (giới hạn 15 phút, không sandbox/memory dài)</td>
+          </tr>
+          <tr>
+            <td><span class="kw-badge">traffic thưa + GPU / payload &gt;6MB (tới 1GB)</span></td>
+            <td><code>SageMaker Asynchronous Inference</code></td>
+            <td>Serverless Inference (không hỗ trợ GPU, max 6GB RAM / 4MB payload)</td>
+          </tr>
+          <tr>
+            <td><span class="kw-badge">offline scoring định kỳ + tiết kiệm Bedrock 50%</span></td>
+            <td><code>Bedrock Batch Inference</code> (GenAI) / <code>SageMaker Batch Transform</code></td>
+            <td>Real-Time Endpoint hoặc On-Demand từng request</td>
+          </tr>
+          <tr>
+            <td><span class="kw-badge">tiết kiệm tới 90% khi training ML</span></td>
+            <td><code>SageMaker Managed Spot Training + S3 Checkpointing</code></td>
+            <td>On-Demand P4d/P5 liên tục không checkpoint</td>
+          </tr>
+          <tr>
+            <td><span class="kw-badge">không đội ML / OCR bảng biểu PDF / form</span></td>
+            <td><code>Amazon Textract</code></td>
+            <td>Rekognition Text (kém với PDF nhiều trang/table), tự train OCR</td>
+          </tr>
+          <tr>
+            <td><span class="kw-badge">imbalanced classification (gian lận/bệnh hiếm)</span></td>
+            <td><code>PR-AUC / F1 / Recall / Precision</code> + SMOTE / class weights</td>
+            <td>Accuracy (sai lệch nặng khi class 99% vs 1%)</td>
+          </tr>
+          <tr>
+            <td><span class="kw-badge">phát hiện PII nằm sẵn trong S3 bucket</span></td>
+            <td><code>Amazon Macie</code></td>
+            <td>Bedrock Guardrails (lọc prompt/response), Inspector (quét CVE)</td>
+          </tr>
+          <tr>
+            <td><span class="kw-badge">training trong VPC cô lập không Internet</span></td>
+            <td><code>Private Subnet + Interface VPC Endpoint + S3 Gateway Endpoint</code></td>
+            <td>Public Subnet / NAT Gateway ra Internet, bật access public</td>
+          </tr>
+          <tr>
+            <td><span class="kw-badge">ai đã gọi API xóa model / audit tuân thủ</span></td>
+            <td><code>AWS CloudTrail</code> (AI/API call) &amp; <code>AWS Config</code> (cấu hình)</td>
+            <td>CloudWatch (chỉ ghi metric/log hiệu năng, không audit danh tính chuẩn)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION 4: SIDE-BY-SIDE COMPARISON TABLES -->
+  <div class="section-head" id="compare">
+    <h2>4. Bảng So sánh các Nhóm Dịch vụ &amp; Khái niệm &ldquo;Same Same&rdquo; Dễ Nhầm lẫn</h2>
+    <span>12 bảng đối chiếu trực diện những thứ hay gây phân vân 50/50 khi làm bài</span>
+  </div>
+
+  <h3 class="sub-head" id="cmp-12"><span class="sub-num">4.1</span> 12 Bảng So sánh Nhóm &ldquo;Same Same&rdquo;</h3>
+  <div class="cmp-filter">
+    <span class="filter-label">Lọc theo nhóm:</span>
+    <button class="btn active" data-cmp="all">Tất cả (12 bảng)</button>
+    <button class="btn" data-cmp="data">Data &amp; Storage (3)</button>
+    <button class="btn" data-cmp="genai">GenAI &amp; Bedrock (4)</button>
+    <button class="btn" data-cmp="ml">SageMaker &amp; Managed AI (2)</button>
+    <button class="btn" data-cmp="ops">MLOps, Security &amp; Monitor (3)</button>
+  </div>
+
+  <div class="cmp-grid">
+    <!-- 1 -->
+    <div class="cmp-card" data-cat="data">
+      <h3><span>1. Streaming &amp; Queue: Kinesis Data Streams vs Firehose vs Flink vs SQS</span><span class="tag">Data &amp; Storage</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:22%">Dịch vụ</th><th style="width:32%">Cơ chế &amp; Độ trễ</th><th style="width:24%">Khi nào CHỌN</th><th style="width:22%">Dễ nhầm / Bẫy thi</th></tr></thead>
+          <tbody>
+            <tr><td><code>Kinesis Data Streams</code></td><td>Stream shard thu thập real-time &lt;1 giây, giữ data 1–365 ngày, hỗ trợ nhiều consumer đọc song song.</td><td>Cần thu thập/phản ứng dưới 1 giây hoặc replay lại stream.</td><td>Phải quản lý shard (hoặc bật On-Demand); tự xử lý tính toán nếu không nối Flink/Lambda.</td></tr>
+            <tr><td><code>Amazon Data Firehose</code></td><td>Serverless hoàn toàn, tự buffer tối thiểu <strong>60 giây</strong> (hoặc 1MB) rồi đẩy vào S3/Redshift/OpenSearch.</td><td>Chỉ cần gom stream đổ về S3/kho lưu trữ với ít vận hành nhất (zero-ops).</td><td><strong>KHÔNG dưới 60s!</strong> Buffer min 1 phút; Lambda transform chỉ xử lý từng record, không làm sliding window phức tạp tốt bằng Flink.</td></tr>
+            <tr><td><code>Managed Service for Apache Flink</code></td><td>Xử lý &amp; tổng hợp stateful trên stream (tumbling/sliding window, join) độ trễ mili-giây.</td><td>Tính feature/aggregate real-time 1 phút, phát hiện gian lận tức thời trên KDS.</td><td>Nhầm với Firehose khi đề yêu cầu windowing/stateful analytics độ trễ cực thấp.</td></tr>
+            <tr><td><code>Amazon SQS</code></td><td>Message Queue tách tải (decouple), consumer kéo từng message độc lập rồi xóa.</td><td>Làm hàng đợi tác vụ inference bất đồng bộ hoặc job queue, không cần giữ thứ tự thời gian chuỗi stream.</td><td>Nhầm với Kinesis: SQS không cho nhiều consumer đọc lại cùng lịch sử stream (replay).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="cmp-card" data-cat="data">
+      <h3><span>2. ETL, Data Prep &amp; Query: Glue vs DataBrew vs Data Wrangler vs EMR vs Athena vs Glue Data Quality</span><span class="tag">Data &amp; Storage</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:22%">Dịch vụ</th><th style="width:32%">Cơ chế &amp; Đối tượng dùng</th><th style="width:24%">Khi nào CHỌN</th><th style="width:22%">Dễ nhầm / Bẫy thi</th></tr></thead>
+          <tbody>
+            <tr><td><code>AWS Glue</code></td><td>Serverless PySpark/Python ETL + Data Catalog + Crawlers tự động quét schema S3.</td><td>ETL quy mô lớn chạy định kỳ serverless (Parquet, join bảng, làm sạch bằng code Spark).</td><td>Đắt/chậm nếu chỉ chạy SQL ad-hoc nhỏ (nên dùng Athena).</td></tr>
+            <tr><td><code>AWS Glue DataBrew</code></td><td>Làm sạch dữ liệu <strong>no-code</strong> (350+ phép biến đổi kéo thả) chạy trên Glue.</td><td>Data Analyst / non-coder muốn chuẩn hóa CSV/Parquet trực quan.</td><td>Hay nhầm với <code>Data Wrangler</code> (Data Wrangler nằm trong SageMaker Studio dành cho ML Engineer).</td></tr>
+            <tr><td><code>SageMaker Data Wrangler</code></td><td>Công cụ kéo-thả trong SageMaker Studio, xuất ra Pipeline/Feature Store/Processing job.</td><td>ML Engineer muốn EDA nhanh, phát hiện target leakage &amp; tạo feature cho model SageMaker.</td><td>Không dùng cho ETL Data Lake tổng quát của đội BI ngoài SageMaker.</td></tr>
+            <tr><td><code>Amazon EMR</code></td><td>Cluster Spark/Hadoop/Presto toàn quyền tùy biến (EC2/EKS/Spot), kiểm soát sâu cấu hình JVM/Spark.</td><td>Big data cực lớn chạy liên tục hàng giờ cần tối ưu sâu hoặc thư viện Spark đặc thù.</td><td>Vận hành nặng hơn Glue; tránh chọn nếu đề đòi <em>"serverless / minimal ops"</em>.</td></tr>
+            <tr><td><code>Amazon Athena</code></td><td>SQL serverless trả tiền theo lượng dữ liệu quét trên S3 (nên nén Parquet + partition).</td><td>Chạy câu truy vấn SQL ad-hoc khám phá dữ liệu nhanh trên S3 Data Lake.</td><td>Không dùng Athena để train model hay làm ETL Spark phức tạp nhiều bước.</td></tr>
+            <tr><td><code>AWS Glue Data Quality</code></td><td>Tự động sinh &amp; kiểm tra luật chất lượng dữ liệu (DQDL: null, range, completeness) trên Glue/Catalog.</td><td>Chặn dữ liệu bẩn trước khi chạy pipeline ML hoặc cảnh báo sai schema đầu vào.</td><td>Nhầm với <code>Model Monitor Data Quality</code> (Model Monitor chạy ở <strong>Endpoint lúc inference</strong>, Glue DQ chạy lúc <strong>Data Prep</strong>).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="cmp-card" data-cat="data">
+      <h3><span>3. Nạp dữ liệu &amp; Storage cho Training: File Mode vs FastFile vs Pipe vs FSx for Lustre vs EFS</span><span class="tag">Data &amp; Storage</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:22%">Cơ chế / Storage</th><th style="width:32%">Cách hoạt động</th><th style="width:24%">Khi nào CHỌN</th><th style="width:22%">Dễ nhầm / Bẫy thi</th></tr></thead>
+          <tbody>
+            <tr><td><code>S3 File Mode</code></td><td>Tải toàn bộ dataset từ S3 xuống ổ EBS cục bộ rồi mới bắt đầu training.</td><td>Dataset nhỏ, đọc đi đọc lại nhiều epoch cục bộ.</td><td>Chậm khởi động &amp; tốn tiền EBS dư thừa nếu dataset hàng trăm GB/TB.</td></tr>
+            <tr><td><code>S3 FastFile Mode</code></td><td>Stream trực tiếp từ S3 dưới dạng POSIX file system mà không cần sửa code Python đọc file.</td><td><strong>Mặc định ưu tiên</strong> cho dataset lớn trên S3: khởi động nhanh, không cần tải trước, không sửa code.</td><td>Thay thế Pipe Mode ở hầu hết trường hợp hiện đại; không cần mount FSx nếu chỉ đọc tuần tự 1 job.</td></tr>
+            <tr><td><code>S3 Pipe Mode</code></td><td>Stream dữ liệu qua Unix FIFO pipe thẳng vào thuật toán (yêu cầu code đọc từ pipe/protobuf).</td><td>Thuật toán cũ/built-in SageMaker hỗ trợ RecordIO/Pipe stream dung lượng cực lớn.</td><td>Không đọc ngẫu nhiên (random seek) được như POSIX/FastFile.</td></tr>
+            <tr><td><code>Amazon FSx for Lustre</code></td><td>Parallel file system tốc độ cực cao (hàng trăm GB/s, &lt;1ms) đồng bộ trực tiếp với S3.</td><td>Multi-node distributed GPU training đọc ngẫu nhiên nhiều ảnh/file lớn liên tục (IOPS cao).</td><td>Đắt hơn S3 FastFile; đừng chọn mặc định cho bài toán tabular nhỏ (MLA-C02 bỏ bẫy dùng FSx/EFS tràn lan).</td></tr>
+            <tr><td><code>Amazon EFS</code></td><td>NFS file system dùng chung giữa nhiều EC2/container/Notebook, tự co giãn.</td><td>Chia sẻ thư mục code/checkpoint giữa nhiều user hoặc Notebook trong SageMaker Domain.</td><td>Throughput thấp hơn FSx for Lustre; không tối ưu cho distributed deep learning tốc độ cao.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="cmp-card" data-cat="genai">
+      <h3><span>4. Vector Stores cho RAG: S3 Vectors vs OpenSearch vs Aurora pgvector vs Neptune GraphRAG</span><span class="tag">GenAI &amp; Bedrock</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:22%">Vector Store</th><th style="width:32%">Điểm mạnh cốt lõi</th><th style="width:24%">Khi nào CHỌN</th><th style="width:22%">Dễ nhầm / Bẫy thi</th></tr></thead>
+          <tbody>
+            <tr><td><code>Amazon S3 Vectors</code></td><td>Kho vector native trong S3, serverless hoàn toàn, chi phí lưu trữ/truy vấn rẻ hơn tới ~90%, latency sub-second.</td><td>Bài toán RAG mặc định tối ưu chi phí (cost-effective) với hàng triệu–tỷ vector, không cần vận hành cluster.</td><td><strong>S3 thường</strong> KHÔNG phải Vector DB — phải chọn đúng <code>S3 Vectors</code>! Không làm full-text BM25 hybrid như OpenSearch.</td></tr>
+            <tr><td><code>Amazon OpenSearch Serverless / Service</code></td><td>Hỗ trợ mạnh <strong>Hybrid Search</strong> (kết hợp Vector ngữ nghĩa + Keyword BM25) &amp; metadata filter phức tạp.</td><td>Cần tìm chính xác mã SKU/tên riêng/thuật ngữ kèm ngữ nghĩa (Hybrid Search) trong Bedrock Knowledge Bases.</td><td>Chi phí cao hơn S3 Vectors (tính OCU/node chạy nền); chọn khi đề nhấn hybrid keyword + semantic.</td></tr>
+            <tr><td><code>Amazon Aurora pgvector</code></td><td>Extension vector chạy ngay trong PostgreSQL quan hệ, hỗ trợ ACID &amp; JOIN bảng SQL.</td><td>Dữ liệu vốn đang ở Aurora/RDS và cần lọc chặt theo quyền user/bảng SQL kết hợp vector.</td><td>Đừng chọn làm kho vector mới nếu toàn bộ tài liệu đang là PDF nằm trên S3 và cần serverless rẻ nhất.</td></tr>
+            <tr><td><code>Amazon Neptune (GraphRAG)</code></td><td>Lưu thực thể &amp; quan hệ dưới dạng đồ thị (Knowledge Graph) + vector kết hợp multi-hop traversal.</td><td>Câu hỏi RAG cần suy luận bắc cầu qua nhiều thực thể liên kết (VD: chuỗi cung ứng, phả hệ, compliance).</td><td>Overkill cho hỏi đáp FAQ tài liệu phẳng thông thường.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="cmp-card" data-cat="genai">
+      <h3><span>5. Tùy biến LLM trên Bedrock: Prompt Engineering vs RAG vs Fine-Tuning vs Continued Pre-training vs Distillation</span><span class="tag">GenAI &amp; Bedrock</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:22%">Kỹ thuật</th><th style="width:32%">Thay đổi cái gì?</th><th style="width:24%">Khi nào CHỌN</th><th style="width:22%">Dễ nhầm / Bẫy thi</th></tr></thead>
+          <tbody>
+            <tr><td><code>Prompt Engineering</code></td><td>Chỉ đổi hướng dẫn &amp; ví dụ few-shot trong input, không đụng weights, không kho ngoài.</td><td>Thử nghiệm đầu tiên, chỉnh format/logic đơn giản, chi phí/thời gian gần như bằng 0.</td><td>Bị giới hạn context window; không cập nhật tri thức mới tự động theo kho tài liệu lớn.</td></tr>
+            <tr><td><code>RAG (Knowledge Bases)</code></td><td>Truy xuất tài liệu ngoài theo thời gian thực rồi nhồi vào prompt, có trích dẫn nguồn.</td><td>Cần dữ liệu <strong>mới liên tục</strong> (chính sách, giá, tài liệu nội bộ), yêu cầu citation và giảm hallucination.</td><td><strong>Đừng fine-tune</strong> để nhồi kiến thức thay đổi hàng ngày!</td></tr>
+            <tr><td><code>Fine-Tuning (Supervised)</code></td><td>Huấn luyện tiếp weights model bằng cặp <code>prompt-completion</code> có nhãn.</td><td>Dạy model <strong>giọng văn, phong cách, format đầu ra</strong> hoặc tác vụ phân loại đặc thù ổn định.</td><td>Không dùng để cập nhật thông tin thay đổi thường xuyên; cần dữ liệu gán nhãn sạch.</td></tr>
+            <tr><td><code>Continued Pre-training</code></td><td>Tiếp tục train trên lượng lớn văn bản <strong>chưa gán nhãn</strong> (unlabeled domain corpus).</td><td>Model cần thấm sâu ngôn ngữ ngành hẹp (y khoa, luật, tài chính đặc thù) trước khi fine-tune.</td><td>Tốn kém nhất &amp; bắt buộc Provisioned Throughput; chỉ chọn khi có kho text chuyên ngành khổng lồ chưa gán nhãn.</td></tr>
+            <tr><td><code>Model Distillation</code></td><td>Chuyển giao năng lực từ Teacher model (lớn, đắt) sang Student model (nhỏ, nhanh, rẻ).</td><td>Đã đạt chất lượng với model lớn nhưng muốn <strong>giảm mạnh latency &amp; chi phí</strong> lúc production.</td><td>Thay thế cho pruning/compression thủ công (đã bỏ từ C01 &rarr; C02).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="cmp-card" data-cat="genai">
+      <h3><span>6. Bedrock Inference &amp; Chi phí: On-Demand vs Batch vs Provisioned Throughput vs Prompt Caching</span><span class="tag">GenAI &amp; Bedrock</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:22%">Chế độ</th><th style="width:32%">Cách tính tiền &amp; SLA</th><th style="width:24%">Khi nào CHỌN</th><th style="width:22%">Dễ nhầm / Bẫy thi</th></tr></thead>
+          <tbody>
+            <tr><td><code>On-Demand</code></td><td>Trả tiền theo từng input/output token, không cam kết trước.</td><td>Traffic thất thường, môi trường dev/test hoặc sản lượng trung bình không đòi hỏi TPS cố định.</td><td>Có thể gặp throttling (429) nếu spike đột ngột quá quota.</td></tr>
+            <tr><td><code>Batch Inference</code></td><td>Nạp file JSONL lớn trên S3, xử lý bất đồng bộ, <strong>rẻ hơn 50%</strong> so với On-Demand.</td><td>Tóm tắt/gán nhãn/trích xuất hàng triệu tài liệu ban đêm hoặc không cần phản hồi ngay.</td><td>Không dùng cho chatbot/user đang chờ real-time.</td></tr>
+            <tr><td><code>Provisioned Throughput</code></td><td>Mua trước công suất (Model Units) theo 1/6 tháng để đảm bảo TPS/latency cố định.</td><td>Traffic cao ổn định 24/7, cần SLA nghiêm ngặt không throttling, hoặc chạy custom fine-tuned model.</td><td>Tốn tiền liên tục ngay cả lúc không có request &mdash; tránh chọn nếu traffic rất thấp hoặc thưa.</td></tr>
+            <tr><td><code>Prompt Caching</code></td><td>Cache phần prefix prompt dài lặp đi lặp lại (system prompt, tài liệu dài, few-shot) để giảm chi phí &amp; TTFT.</td><td>Nhiều request liên tiếp gửi cùng một system context/tài liệu lớn giống nhau.</td><td>Khác <code>ElastiCache</code>: Prompt Caching tái sử dụng KV cache prefix trong Bedrock; ElastiCache cache nguyên câu trả lời giống hệt nhau.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="cmp-card" data-cat="genai">
+      <h3><span>7. Agentic AI &amp; Execution: Bedrock Agents vs Bedrock AgentCore vs Lambda vs Step Functions</span><span class="tag">GenAI &amp; Bedrock</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:22%">Dịch vụ</th><th style="width:32%">Khả năng &amp; Giới hạn</th><th style="width:24%">Khi nào CHỌN</th><th style="width:22%">Dễ nhầm / Bẫy thi</th></tr></thead>
+          <tbody>
+            <tr><td><code>Bedrock Agents</code></td><td>Managed ReAct loop trên Bedrock: tự chia bước, gọi Knowledge Bases &amp; Action Groups (Lambda/API schema).</td><td>Agent tiêu chuẩn trên Bedrock gọi một vài API/Lambda &amp; RAG nhanh gọn, ít code.</td><td>Gắn chặt với orchestration loop có sẵn của Bedrock; không chạy session nặng kéo dài hàng giờ.</td></tr>
+            <tr><td><code>Bedrock AgentCore</code></td><td>Nền tảng enterprise framework-agnostic (Strands/LangGraph/CrewAI): <code>Runtime</code> (cô lập tới <strong>8h</strong>), <code>Memory</code>, <code>Gateway</code> (MCP), <code>Policy</code> (Cedar), <code>Browser/Code Interpreter</code>.</td><td>Agent tự do framework, chạy dài &gt;15 phút, cần session isolation nghiêm ngặt, memory dài hạn &amp; kiểm soát tool qua Cedar Policy.</td><td><strong>Bẫy phổ biến:</strong> Chọn <code>Lambda</code> làm runtime cho agent chạy vài tiếng hoặc chạy trình duyệt/code sandbox.</td></tr>
+            <tr><td><code>AWS Lambda</code></td><td>Serverless function tối đa <strong>15 phút</strong>, max 10GB RAM.</td><td>Đóng vai trò là Action Group / Tool ngắn hạn cho Agent gọi vào DB/API nội bộ.</td><td>Không dùng làm runtime chính cho agent lâu hoặc chứa model ML nặng.</td></tr>
+            <tr><td><code>AWS Step Functions</code></td><td>Workflow tất định (deterministic state machine) theo đồ thị định sẵn.</td><td>Quy trình nghiệp vụ cố định bắt buộc đi đúng thứ tự A &rarr; B &rarr; C, không để LLM tự quyết luồng.</td><td>Agent để LLM tự suy luận chọn tool linh hoạt; Step Functions dùng cho luồng cứng nhắc kiểm soát chặt.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="cmp-card" data-cat="ml">
+      <h3><span>8. 5 Chế độ SageMaker Inference: Real-Time vs Serverless vs Async vs Batch Transform vs Multi-Model</span><span class="tag">SageMaker &amp; AI</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:22%">Endpoint Type</th><th style="width:32%">Payload / Timeout / GPU / Scale-to-0</th><th style="width:24%">Khi nào CHỌN</th><th style="width:22%">Dễ nhầm / Bẫy thi</th></tr></thead>
+          <tbody>
+            <tr><td><code>Real-Time</code></td><td>Payload &le; 25MB | Timeout 60s | Có GPU | Min 1 instance (không scale về 0).</td><td>API độ trễ thấp (mili-giây), traffic liên tục ổn định.</td><td>Đừng chọn khi traffic đêm về 0 hoặc thưa thớt muốn tiết kiệm tối đa.</td></tr>
+            <tr><td><code>Serverless</code></td><td>Payload &le; 4MB | Timeout 60s | RAM 1–6GB | <strong>KHÔNG GPU</strong> | Scale-to-0 (có cold start).</td><td>Traffic gián đoạn/thưa, model CPU nhỏ (&le;6GB RAM) chấp nhận vài giây cold start.</td><td><strong>Bẫy số 1:</strong> Đề cần GPU hoặc model &gt;6GB RAM &rarr; TUYỆT ĐỐI KHÔNG chọn Serverless!</td></tr>
+            <tr><td><code>Asynchronous</code></td><td>Payload tới <strong>1GB</strong> | Timeout tới <strong>1 giờ</strong> | Có GPU | Scale-to-0 qua queue nội bộ.</td><td>Video/ảnh nặng, xử lý mất vài phút, traffic lúc có lúc không &amp; cần GPU/scale-to-0.</td><td>Trả response qua S3 + SNS notification, không trả kết quả đồng bộ ngay trong HTTP connection.</td></tr>
+            <tr><td><code>Batch Transform</code></td><td>Không giới hạn dataset trên S3 | Có GPU | Tự tắt cluster sau khi chạy xong.</td><td>Dự đoán offline toàn bộ tập dữ liệu lớn (scoring hàng đêm/tuần) không cần endpoint trực 24/7.</td><td>Nhầm với Async: Batch Transform chạy 1 lần cho cả batch file có sẵn trên S3; Async phục vụ từng request API đến lẻ tẻ theo queue.</td></tr>
+            <tr><td><code>Multi-Model (MME) / Inference Components</code></td><td>Host hàng chục–hàng nghìn model chung 1 nhóm instance (tải động từ S3 vào RAM/GPU).</td><td>Mỗi khách hàng/cửa hàng có 1 model riêng, cần gộp chung instance để giảm tiền hạ tầng.</td><td>MME chia sẻ chung container; <code>Inference Components</code> linh hoạt cấp CPU/GPU riêng cho từng model/LLM trên cùng Endpoint.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="cmp-card" data-cat="ml">
+      <h3><span>9. Managed AI Services (No-Code): Textract vs Rekognition vs Comprehend vs Transcribe/Polly/Translate/Lex/Personalize</span><span class="tag">SageMaker &amp; AI</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:22%">Dịch vụ</th><th style="width:32%">Chức năng chuyên biệt</th><th style="width:24%">Khi nào CHỌN</th><th style="width:22%">Dễ nhầm / Bẫy thi</th></tr></thead>
+          <tbody>
+            <tr><td><code>Amazon Textract</code></td><td>OCR tài liệu: tách chữ, <strong>bảng biểu (tables), form key-value, hóa đơn, chữ ký/viết tay</strong> từ PDF/scan.</td><td>Số hóa hóa đơn, hợp đồng, CMND, hồ sơ PDF nhiều trang.</td><td><strong>Hay nhầm với Rekognition Text:</strong> Rekognition đọc chữ trên biển báo/áo thể thao trong ảnh tự nhiên, KHÔNG trích xuất table/form PDF như Textract.</td></tr>
+            <tr><td><code>Amazon Rekognition</code></td><td>Computer Vision: nhận diện vật thể, khuôn mặt, kiểm duyệt ảnh nhạy cảm, phân tích video.</td><td>Gắn nhãn ảnh, xác minh khuôn mặt, phát hiện nội dung không phù hợp (Moderation).</td><td>Nếu cần nhận diện lỗi sản phẩm đặc thù không có sẵn &rarr; Custom Labels (hoặc train SageMaker CV).</td></tr>
+            <tr><td><code>Amazon Comprehend</code> (+ Medical)</td><td>NLP: Sentiment, Entity, Keyphrase, Topic, PII detection/redaction. Bản Medical trích xuất bệnh/thuốc/HIPAA.</td><td>Phân tích đánh giá khách hàng, ẩn PII văn bản, phân loại ticket.</td><td>Đừng nhầm với Bedrock khi chỉ cần phân tích cảm xúc/PII giá rẻ, nhanh, có sẵn API không cần prompt LLM.</td></tr>
+            <tr><td><code>Transcribe / Polly / Translate</code></td><td><code>Transcribe</code> (Audio&rarr;Text) · <code>Polly</code> (Text&rarr;Speech) · <code>Translate</code> (Dịch đa ngôn ngữ).</td><td>Tổng đài call center: Transcribe ghi âm + Translate dịch + Comprehend đo cảm xúc.</td><td>Nhớ đúng chiều: Transcribe (Nghe&rarr;Chữ), Polly (Chữ&rarr;Nói).</td></tr>
+            <tr><td><code>Amazon Lex / Personalize</code></td><td><code>Lex</code> (chatbot intent/slot) · <code>Personalize</code> (hệ thống gợi ý real-time theo lịch sử click/mua).</td><td>Gợi ý sản phẩm/phim tương tự Amazon.com không cần tự train Collaborative Filtering.</td><td>Thấy bài toán recommendation không có team ML &rarr; chọn <code>Personalize</code>, không tự code SageMaker Factorization Machines.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="cmp-card" data-cat="ops">
+      <h3><span>10. Orchestration &amp; CI/CD: SageMaker Pipelines vs Step Functions vs MWAA vs EventBridge vs CodePipeline</span><span class="tag">MLOps &amp; SecOps</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:22%">Dịch vụ</th><th style="width:32%">Vai trò đặc trưng</th><th style="width:24%">Khi nào CHỌN</th><th style="width:22%">Dễ nhầm / Bẫy thi</th></tr></thead>
+          <tbody>
+            <tr><td><code>SageMaker Pipelines</code></td><td>ML DAG trong Studio, hỗ trợ sẵn caching từng bước, Model Lineage &amp; tích hợp Model Registry.</td><td>Workflow thuần các bước ML (Processing &rarr; Train &rarr; Eval &rarr; Register) cho Data Scientist.</td><td>Kém tiện hơn nếu cần điều phối nhiều dịch vụ non-SageMaker phức tạp (Glue, Redshift, Lambda, API ngoài).</td></tr>
+            <tr><td><code>AWS Step Functions</code></td><td>State machine serverless điều phối mọi AWS service, retry/catch/branch/human-approval.</td><td>Pipeline đầu-cuối hỗn hợp (Glue ETL &rarr; Lambda &rarr; SageMaker Train &rarr; SNS) ít vận hành.</td><td>Không có sẵn ML Lineage chi tiết bằng SageMaker Pipelines nếu dùng độc lập.</td></tr>
+            <tr><td><code>Amazon MWAA</code></td><td>Apache Airflow quản lý sẵn (DAG viết bằng Python).</td><td>Đội ngũ đã dùng Airflow từ on-prem và muốn giữ nguyên DAG Python đưa lên AWS.</td><td>Chạy môi trường liên tục đắt hơn Step Functions; tránh chọn nếu đề đòi serverless tiết kiệm cho DAG đơn giản.</td></tr>
+            <tr><td><code>Amazon EventBridge</code></td><td>Event Bus (không phải workflow engine!) bắt sự kiện thay đổi trạng thái rồi bắn trigger.</td><td>Lắng nghe sự kiện <code>Model Package State Change = Approved</code> hoặc CloudWatch Drift Alarm để trigger pipeline.</td><td>Chỉ dùng để <strong>kích hoạt (trigger)</strong>, không quản lý luồng trạng thái nhiều bước như Step Functions.</td></tr>
+            <tr><td><code>AWS CodePipeline (+ Build/Deploy)</code></td><td>CI/CD từ kho Git (CodeCommit / GitHub qua CodeConnections) &rarr; build Docker &rarr; triển khai Dev/Stage/Prod.</td><td>Tự động hóa chuẩn MLOps đa môi trường tách biệt Account Dev &rarr; Prod kèm cổng duyệt (Manual Approval).</td><td>Kết hợp với CloudFormation/CDK để deploy Endpoint hạ tầng; không dùng CodePipeline để chạy từng epoch training.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 11 -->
+    <div class="cmp-card" data-cat="ops">
+      <h3><span>11. Security, PII &amp; Vulnerability: Macie vs Comprehend PII vs Guardrails vs Inspector vs KMS vs Secrets Manager</span><span class="tag">MLOps &amp; SecOps</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:22%">Dịch vụ</th><th style="width:32%">Phạm vi bảo vệ</th><th style="width:24%">Khi nào CHỌN</th><th style="width:22%">Dễ nhầm / Bẫy thi</th></tr></thead>
+          <tbody>
+            <tr><td><code>Amazon Macie</code></td><td>Quét tự động dữ liệu nghỉ (Data at rest) nằm trong <strong>Amazon S3</strong> bằng ML để phát hiện PII/tài liệu nhạy cảm.</td><td>Audit phát hiện &amp; cảnh báo S3 bucket chứa CCCD/thẻ tín dụng trước khi đưa vào train/RAG.</td><td><strong>KHÔNG</strong> chặn PII real-time trong luồng chat người dùng!</td></tr>
+            <tr><td><code>Comprehend PII</code></td><td>API phân tích &amp; ẩn (redact) PII trong văn bản bất kỳ trước khi lưu/xử lý.</td><td>Làm sạch PII trong tập log/text trước khi nạp dữ liệu training classic ML.</td><td>Không tự quét hàng loạt S3 bucket theo lịch như Macie; không chặn jailbreak/hallucination như Guardrails.</td></tr>
+            <tr><td><code>Bedrock Guardrails</code></td><td>Chặn/ẩn PII, từ nhạy cảm, prompt injection &amp; hallucination theo thời gian thực ở tầng GenAI.</td><td>Bảo vệ input/output của mọi LLM/RAG trên Bedrock theo chính sách công ty.</td><td>Không thay thế IAM (quyền gọi API) hay KMS (mã hóa dữ liệu).</td></tr>
+            <tr><td><code>Amazon Inspector</code></td><td>Quét lỗ hổng bảo mật phần mềm (CVE) liên tục trên EC2, Lambda &amp; Docker image trong <strong>ECR</strong>.</td><td>Kiểm tra lỗ hổng thư viện Python/OS trong custom container training/inference trên ECR trước khi deploy.</td><td>Hay nhầm với Macie: Inspector quét <strong>lỗ hổng code/container</strong>; Macie quét <strong>dữ liệu nhạy cảm PII trên S3</strong>.</td></tr>
+            <tr><td><code>AWS KMS</code> vs <code>Secrets Manager</code></td><td><code>KMS</code> quản lý khóa mã hóa (CMK) cho S3/EBS/SageMaker/Bedrock; <code>Secrets Manager</code> giữ &amp; tự xoay vòng password DB / API Key.</td><td>Cần tự quản lý vòng đời khóa mã hóa &rarr; <code>KMS</code>; lưu/xoay vòng DB credentials hoặc third-party API token &rarr; <code>Secrets Manager</code>.</td><td>Đừng hardcode API key trong code Jupyter/Lambda hay lưu trần trong biến môi trường!</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 12 -->
+    <div class="cmp-card" data-cat="ops">
+      <h3><span>12. Observability, Drift &amp; Audit: CloudWatch vs CloudTrail vs Config vs Model Monitor vs Bedrock Logging vs X-Ray</span><span class="tag">MLOps &amp; SecOps</span></h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:22%">Dịch vụ / Tính năng</th><th style="width:32%">Theo dõi cái gì?</th><th style="width:24%">Khi nào CHỌN</th><th style="width:22%">Dễ nhầm / Bẫy thi</th></tr></thead>
+          <tbody>
+            <tr><td><code>Amazon CloudWatch</code></td><td>Metrics hạ tầng &amp; endpoint (CPU, GPU, <code>Invocation4XX/5XX</code>, <code>ModelLatency</code>), Logs &amp; Alarms.</td><td>Theo dõi sức khỏe vận hành, kích hoạt Auto Scaling hoặc alarm lỗi 5XX/latency cao.</td><td>Không tự phát hiện suy giảm độ chính xác thống kê (Data/Concept Drift) của features.</td></tr>
+            <tr><td><code>SageMaker Model Monitor</code></td><td>4 chế độ trên Data Capture: <code>Data Quality</code> (sai lệch input), <code>Model Quality</code> (sai lệch accuracy), <code>Bias Drift</code>, <code>Feature Attribution</code>.</td><td>Phát hiện feature drift / concept drift theo lịch trên SageMaker Endpoint &amp; trigger retrain.</td><td><code>Model Quality</code> BẮT BUỘC phải merge thêm Ground Truth thực tế mới đo được Accuracy/RMSE! Chỉ dùng cho SageMaker, không dùng cho Bedrock.</td></tr>
+            <tr><td><code>Bedrock Model Invocation Logging</code></td><td>Ghi lại toàn bộ input prompt, output completion, metadata &amp; token vào S3 / CloudWatch Logs.</td><td>Audit nội dung prompt/câu trả lời thực tế trên Bedrock hoặc gom dữ liệu chuẩn bị đánh giá/distill.</td><td>Tắt mặc định; nhớ tắt log hoặc che PII bằng Guardrails nếu dính quy định bảo mật dữ liệu người dùng.</td></tr>
+            <tr><td><code>AWS CloudTrail</code></td><td>Nhật ký kiểm toán: <strong>Ai (IAM User/Role), lúc nào, từ IP nào đã gọi API AWS nào</strong>.</td><td>Điều tra sự cố bảo mật: ai đã gọi <code>DeleteModel</code>, <code>InvokeModel</code>, hay sửa quyền S3.</td><td>Nhầm với CloudWatch: CloudTrail trả lời <em>"Who did what API call"</em>, CloudWatch trả lời <em>"How fast/healthy is the system"</em>.</td></tr>
+            <tr><td><code>AWS Config</code></td><td>Ghi lịch sử cấu hình tài nguyên &amp; chấm tuân thủ (Compliance rules: S3 có KMS không, Endpoint có gắn VPC không).</td><td>Bắt buộc kiểm tra liên tục mọi SageMaker Domain/Notebook không được gắn Public IP.</td><td>Nhầm với CloudTrail: Config kiểm tra <em>"Trạng thái cấu hình hiện tại có đúng chuẩn rule không"</em>.</td></tr>
+            <tr><td><code>AWS X-Ray</code></td><td>Distributed tracing lần theo từng bước request xuyên qua API Gateway &rarr; Lambda &rarr; Knowledge Base &rarr; Bedrock.</td><td>Tìm xem bước nào trong chuỗi GenAI/Microservice gây chậm (latency bottleneck).</td><td>Không dùng thay thế CloudWatch Metrics để kích hoạt Auto Scaling.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub-head"><span class="sub-num">4.2</span> Chọn kiểu Kết nối Dữ liệu (Direct vs Cataloged vs Federated vs SaaS)</h3>
+  <div class="kw-card" id="data-connections" style="margin-top:18px; margin-bottom:18px;">
+    <h3><span>Chọn kiểu Kết nối Dữ liệu: Direct vs Cataloged (Glue / Lake Formation) vs Federated vs SaaS</span><span class="tag">Domain 1 · 28%</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%">Kiểu kết nối</th>
+            <th style="width:30%">Cơ chế &amp; Nguồn điển hình</th>
+            <th style="width:26%">Khi nào CHỌN trong đề MLA-C02</th>
+            <th style="width:24%">Từ khóa nhận diện &amp; Bẫy thi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Direct Connection</strong><br><em>(Kết nối trực tiếp)</em></td>
+            <td>Nối thẳng vào nguồn dữ liệu <strong>không qua Catalog trung gian</strong>: <code>SageMaker Data Wrangler</code> nối thẳng <strong>S3, Redshift, Snowflake, Databricks, EMR</strong>; <code>Boto3 / JDBC</code> nối thẳng <strong>RDS, DynamoDB, PostgreSQL</strong> (giữ mật khẩu bằng <code>Secrets Manager</code>).</td>
+            <td>Cần nạp nhanh 1–2 nguồn thẳng vào Notebook/Data Wrangler để EDA/train (Test #1 Q41) hoặc đọc real-time key-value từ DynamoDB.</td>
+            <td><span class="kw-badge">direct connections</span> <span class="kw-badge">Snowflake / Redshift direct</span> <span class="kw-badge">no intermediate ETL</span></td>
+          </tr>
+          <tr>
+            <td><strong>2. Cataloged Connection</strong><br><em>(Qua Glue Data Catalog / Lake Formation)</em></td>
+            <td><code>AWS Glue Crawlers</code> quét S3 / RDS / Redshift / On-prem để đăng ký schema &amp; partition vào <strong>AWS Glue Data Catalog</strong> (kèm <strong>Lake Formation</strong> <code>LF-TBAC</code> nếu phân quyền cột/hàng), rồi <code>Athena, Glue, EMR, Data Wrangler</code> đọc thống nhất qua Catalog.</td>
+            <td>Dữ liệu đa nguồn hỗn hợp (S3 + PostgreSQL — Test #1 Q12), nhiều team dùng chung Data Lake, cần quản trị schema tập trung hoặc phân quyền cấp cột/hàng (<code>LF-TBAC</code> — Test #3 Q35).</td>
+            <td><span class="kw-badge">Glue Data Catalog</span> <span class="kw-badge">Lake Formation LF-TBAC</span> <span class="kw-badge">schema discovery / partition</span></td>
+          </tr>
+          <tr>
+            <td><strong>3. Federated Query</strong><br><em>(Athena Connectors)</em></td>
+            <td>Dùng <code>Amazon Athena Data Source Connectors</code> (chạy qua AWS Lambda) truy vấn SQL trực tiếp xuyên nhiều DB/nguồn (DynamoDB, RDS, DocumentDB, Snowflake...) mà <strong>không copy dữ liệu về S3 trước</strong>.</td>
+            <td>Cần join/truy vấn nhanh dữ liệu nằm rải rác ở nhiều nguồn <strong>không cần di chuyển hay nhân bản dữ liệu</strong>.</td>
+            <td><span class="kw-badge">query across multiple sources</span> <span class="kw-badge">without moving/duplicating data</span></td>
+          </tr>
+          <tr>
+            <td><strong>4. Managed SaaS / RAG Connectors</strong><br><em>(Bedrock Knowledge Bases)</em></td>
+            <td>Connector gốc trong <code>Amazon Bedrock Knowledge Bases</code> nối thẳng <code>S3</code>, <code>SharePoint</code>, <code>Confluence</code>, <code>Salesforce</code>, <code>Web Crawler</code> để tự chunk, embed và đồng bộ (<code>StartIngestionJob</code>).</td>
+            <td>Dựng RAG từ kho tài liệu doanh nghiệp / Wiki / SaaS mà không phải tự viết crawler hay ETL pipeline thủ công.</td>
+            <td><span class="kw-badge">SharePoint / Confluence / Web</span> <span class="kw-badge">Bedrock KB data source</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="trap" style="margin-top:10px;"><strong>Tránh nhầm tên &ldquo;Direct&rdquo;:</strong> <code>Direct Connection</code> (Data Prep: nối thẳng kho dữ liệu không qua Glue Catalog) &ne; <code>AWS Direct Connect</code> (Networking: đường cáp quang vật lý riêng từ on-prem lên VPC) &ne; <code>VPC PrivateLink / Gateway Endpoint</code> (giữ traffic AWS không đi qua public Internet).</p>
+  </div>
+
+  <h3 class="sub-head"><span class="sub-num">4.3</span> 4 Trụ cột Giám sát Mô hình (SageMaker Model Monitor)</h3>
+  <div class="kw-card" id="model-monitor" style="margin-top:18px; margin-bottom:24px;">
+    <h3><span>4 Trụ cột Giám sát Mô hình (SageMaker Model Monitor) — Bắt buộc nhớ Ground Truth</span><span class="tag">Tier A · Rất hay bẫy</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:22%">Loại giám sát (Monitoring Type)</th>
+            <th style="width:30%">Theo dõi cái gì?</th>
+            <th style="width:20%">Có cần Ground Truth (nhãn thực tế) không?</th>
+            <th style="width:28%">Từ khóa nhận diện trong 2 giây</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Data Quality Monitor</strong><br><em>(Data / Feature Drift)</em></td>
+            <td>Phát hiện phân phối dữ liệu đầu vào thực tế lệch so với dữ liệu training (null, type mismatch, phân phối giá trị, out-of-range).</td>
+            <td><strong>KHÔNG</strong><br>(Chỉ cần <code>Data Capture</code> input &amp; Baseline <code>statistics/constraints.json</code>)</td>
+            <td><span class="kw-badge">input distribution shift</span> <span class="kw-badge">missing values / outliers</span> <span class="kw-badge">không có nhãn thực tế</span></td>
+          </tr>
+          <tr>
+            <td><strong>2. Model Quality Monitor</strong><br><em>(Concept Drift / Performance)</em></td>
+            <td>Giám sát độ chính xác thật ngoài production (Accuracy, F1, PR-AUC, RMSE, MAE) bị tụt theo thời gian.</td>
+            <td><strong>CÓ (BẮT BUỘC)</strong><br>(Chạy Merge Job ghép prediction với nhãn thật theo <code>inferenceId</code>)</td>
+            <td><span class="kw-badge">accuracy / RMSE drops</span> <span class="kw-badge">concept drift</span> <span class="kw-badge">Ground Truth Merge Job</span></td>
+          </tr>
+          <tr>
+            <td><strong>3. Model Bias Monitor</strong><br><em>(SageMaker Clarify)</em></td>
+            <td>Phát hiện mô hình bắt đầu thiên lệch (bias) với nhóm nhạy cảm (tuổi, giới tính, vùng miền) theo thời gian.</td>
+            <td><strong>CÓ</strong> (cho hầu hết post-training bias metrics như <code>RD/AD/TE/CDD</code>; riêng <code>DPPL</code> chỉ cần prediction)</td>
+            <td><span class="kw-badge">fairness / bias drift</span> <span class="kw-badge">demographic disparity</span> <span class="kw-badge">Clarify schedule</span></td>
+          </tr>
+          <tr>
+            <td><strong>4. Feature Attribution Monitor</strong><br><em>(Clarify + SHAP)</em></td>
+            <td>Giám sát mức độ quan trọng tương đối của các features (thứ hạng SHAP / chỉ số <code>NDCG</code>) khi dự đoán thay đổi.</td>
+            <td><strong>KHÔNG</strong><br>(So sánh SHAP ranking hiện tại với SHAP baseline khi train)</td>
+            <td><span class="kw-badge">feature importance shift</span> <span class="kw-badge">SHAP drift</span> <span class="kw-badge">NDCG</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="trap" style="margin-top:10px;"><strong>Luồng chuẩn hay thi:</strong> Bật <strong>Data Capture</strong> (ghi input/output lên S3) &rarr; chạy Job tạo <strong>Baseline</strong> &rarr; lập lịch <strong>Monitoring Schedule</strong> &rarr; xuất vi phạm sang <strong>CloudWatch Alarms &rarr; EventBridge &rarr; SageMaker Pipelines (Auto-Retrain)</strong>.</p>
+  </div>
+
+  <!-- SECTION 5: 12 SPECIALIZED MANAGED AI SERVICES -->
+  <div class="section-head" id="managed-ai">
+    <h2>5. Trọn bộ 12 Dịch vụ AI Chuyên biệt — Nhận diện Từ khóa trong 2 Giây</h2>
+    <span>Đủ 12 Managed AI Services in-scope MLA-C02 (ngoài SageMaker, Bedrock, AgentCore) — gặp đề &ldquo;no ML expertise / fastest&rdquo; là chọn ngay</span>
+  </div>
+
+  <div class="kw-card" style="margin-bottom:14px;">
+    <h3><span>Bảng Phản xạ 2 Giây cho 12 Managed AI Services (No-Code / Pre-trained APIs)</span><span class="tag">Tier B · Ăn điểm nhanh</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:14%">Nhóm</th>
+            <th style="width:20%">AWS Service</th>
+            <th style="width:33%">Từ khóa nhận diện trong 2 giây</th>
+            <th style="width:33%">Use Case &amp; Bẫy thi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>NLP &amp; Text</strong></td>
+            <td><code>Amazon Comprehend</code></td>
+            <td><span class="kw-badge">sentiment</span> <span class="kw-badge">entity / keyphrase</span> <span class="kw-badge">language</span> <span class="kw-badge">PII detection/redaction</span> <span class="kw-badge">topic modeling</span></td>
+            <td>Phân tích cảm xúc đánh giá, ẩn PII trong text/Data Wrangler, phân loại văn bản custom; hỗ trợ <code>ImportModel</code> cross-account.</td>
+          </tr>
+          <tr>
+            <td><strong>Healthcare NLP</strong></td>
+            <td><code>Amazon Comprehend Medical</code></td>
+            <td><span class="kw-badge">PHI</span> <span class="kw-badge">bệnh án / lâm sàng</span> <span class="kw-badge">ICD-10-CM</span> <span class="kw-badge">RxNorm</span> <span class="kw-badge">SNOMED CT</span></td>
+            <td>Trích xuất tên bệnh, thuốc, liều lượng, xét nghiệm và phát hiện/che thông tin bệnh nhân (PHI) chuẩn HIPAA từ văn bản y khoa.</td>
+          </tr>
+          <tr>
+            <td><strong>Healthcare Data</strong></td>
+            <td><code>AWS HealthLake</code></td>
+            <td><span class="kw-badge">FHIR</span> <span class="kw-badge">kho dữ liệu y tế</span> <span class="kw-badge">clinical timeline</span></td>
+            <td>Lưu trữ, chuẩn hóa dữ liệu y tế chuẩn <strong>FHIR</strong> ở quy mô lớn; tích hợp sẵn NLP trích xuất thực thể lâm sàng và truy vấn/ML y khoa.</td>
+          </tr>
+          <tr>
+            <td><strong>Document OCR</strong></td>
+            <td><code>Amazon Textract</code></td>
+            <td><span class="kw-badge">PDF nhiều trang</span> <span class="kw-badge">tables / forms key-value</span> <span class="kw-badge">AnalyzeExpense</span> <span class="kw-badge">AnalyzeID</span> <span class="kw-badge">handwriting</span></td>
+            <td>Số hóa hóa đơn (<code>AnalyzeExpense</code>), hộ chiếu/CCCD (<code>AnalyzeID</code>), chữ viết tay, hợp đồng. <strong>Bẫy:</strong> PDF có bảng biểu chọn Textract, KHÔNG chọn Rekognition Text.</td>
+          </tr>
+          <tr>
+            <td><strong>Vision (Ảnh/Video)</strong></td>
+            <td><code>Amazon Rekognition</code></td>
+            <td><span class="kw-badge">Face Collection</span> <span class="kw-badge">Object / Scene</span> <span class="kw-badge">Content Moderation</span> <span class="kw-badge">Custom Labels</span> <span class="kw-badge">Kinesis Video Streams</span></td>
+            <td>Kiểm soát ra vào bằng khuôn mặt (<code>Face Collection</code>), kiểm duyệt ảnh nhạy cảm, phát hiện vật thể/chữ trong ảnh tự nhiên; ghép KVS phân tích video real-time.</td>
+          </tr>
+          <tr>
+            <td><strong>Speech &rarr; Text</strong></td>
+            <td><code>Amazon Transcribe</code></td>
+            <td><span class="kw-badge">Audio / Call Center &rarr; Text</span> <span class="kw-badge">Speaker Diarization</span> <span class="kw-badge">Custom Vocabulary</span> <span class="kw-badge">PII redaction audio</span></td>
+            <td>Gỡ băng cuộc gọi CSKH (phân biệt người nói, thêm từ vựng ngành, che PII âm thanh); có nhánh <code>Transcribe Medical</code> cho hội thoại bác sĩ.</td>
+          </tr>
+          <tr>
+            <td><strong>Text &rarr; Speech</strong></td>
+            <td><code>Amazon Polly</code></td>
+            <td><span class="kw-badge">Text &rarr; Audio / Voice</span> <span class="kw-badge">Neural TTS</span> <span class="kw-badge">SSML</span> <span class="kw-badge">Lexicons</span></td>
+            <td>Đọc văn bản thành giọng nói tự nhiên đa ngôn ngữ, chỉnh ngữ điệu/tốc độ bằng thẻ <code>SSML</code> cho tổng đài IVR hoặc trợ lý ảo.</td>
+          </tr>
+          <tr>
+            <td><strong>Translation</strong></td>
+            <td><code>Amazon Translate</code></td>
+            <td><span class="kw-badge">dịch đa ngôn ngữ</span> <span class="kw-badge">Custom Terminology</span> <span class="kw-badge">real-time / batch translation</span></td>
+            <td>Dịch nhanh văn bản/chat đa ngôn ngữ, giữ nguyên tên riêng/thuật ngữ chuyên ngành qua <code>Custom Terminology</code> (trước hoặc sau RAG/Comprehend).</td>
+          </tr>
+          <tr>
+            <td><strong>Chatbot / Voice</strong></td>
+            <td><code>Amazon Lex</code></td>
+            <td><span class="kw-badge">Intents</span> <span class="kw-badge">Utterances</span> <span class="kw-badge">Slots</span> <span class="kw-badge">Chatbot / Voicebot Alexa</span></td>
+            <td>Xây bot hội thoại có cấu trúc (đặt lịch, tra đơn hàng) theo luồng Intent/Slot xác định; tích hợp Lambda thực thi backend. <em>(Cần suy luận tự do/RAG &rarr; Bedrock/Agents.)</em></td>
+          </tr>
+          <tr>
+            <td><strong>Recommendation</strong></td>
+            <td><code>Amazon Personalize</code></td>
+            <td><span class="kw-badge">Product recommendations</span> <span class="kw-badge">Similar items</span> <span class="kw-badge">Personalized ranking</span></td>
+            <td>Gợi ý sản phẩm/phim/tin tức real-time theo lịch sử click/mua mà không cần tự train Factorization Machines hay Deep Learning trên SageMaker.</td>
+          </tr>
+          <tr>
+            <td><strong>Code AI</strong></td>
+            <td><code>Amazon CodeGuru</code></td>
+            <td><span class="kw-badge">CodeGuru Reviewer</span> <span class="kw-badge">CodeGuru Profiler</span> <span class="kw-badge">tìm dòng code ngốn CPU/tiền</span></td>
+            <td><code>Reviewer</code> quét bug/bảo mật tĩnh khi review PR; <code>Profiler</code> theo dõi runtime tìm hàm tốn CPU/latency nhất để tối ưu hiệu năng.</td>
+          </tr>
+          <tr>
+            <td><strong>AIOps</strong></td>
+            <td><code>Amazon DevOps Guru</code></td>
+            <td><span class="kw-badge">ML anomaly ops</span> <span class="kw-badge">CloudWatch / CloudTrail / X-Ray</span> <span class="kw-badge">không đặt alarm tay</span></td>
+            <td>Dùng ML tự động phát hiện bất thường vận hành từ log/metric/trace và gợi ý nguyên nhân gốc (root cause) cho hệ thống production.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="oos-box" style="margin-top:0; margin-bottom:24px;">
+    <h3>Cảnh giác: Nhóm AI Chuyên biệt ĐÃ BỎ / OUT-OF-SCOPE trong MLA-C02 (Thấy là GẠCH)</h3>
+    <p>Các dịch vụ AI từng gặp ở tài liệu cũ hoặc chứng chỉ khác sau đây <strong>KHÔNG nằm trong đáp án đúng</strong> của MLA-C02: <code>Amazon Forecast</code> (thay bằng SageMaker DeepAR/Canvas), <code>Amazon Fraud Detector</code>, <code>Amazon Kendra</code> (thay bằng Bedrock Knowledge Bases + S3 Vectors / OpenSearch), <code>Amazon Lookout</code> (Metrics/Equipment/Vision), <code>Amazon Monitron</code>, <code>AWS DeepRacer</code>, <code>AWS HealthImaging</code>, <code>AWS HealthOmics</code>.</p>
+  </div>
+
+  <!-- SECTION 6: FULL 100% IN-SCOPE GLOSSARY -->
+  <div class="section-head" id="glossary">
+    <h2>6. Bảng Tra cứu Đầy đủ 100% Official In-Scope Services (MLA-C02)</h2>
+    <span>Đối chiếu từng chữ theo tài liệu chính thức 07_mla-02-in-scope-services.md (14 nhóm)</span>
+  </div>
+
+  <div class="glossary-controls">
+    <input type="text" id="searchInput" class="search-input" placeholder="Tìm nhanh tên service, từ khóa hoặc mục đích thi (VD: Neptune, Inspector, Quick, Batch, Macie...)">
+    <select id="catSelect" class="cat-select">
+      <option value="all">Tất cả 14 nhóm (81 mục)</option>
+      <option value="Analytics">Analytics (12)</option>
+      <option value="Application Integration">Application Integration (5)</option>
+      <option value="Cloud Financial Management">Cloud Financial Management (3)</option>
+      <option value="Compute">Compute (3)</option>
+      <option value="Containers">Containers (3)</option>
+      <option value="Database">Database (5)</option>
+      <option value="Developer Tools">Developer Tools (8)</option>
+      <option value="ML & AI">Machine Learning &amp; AI (15)</option>
+      <option value="Management & Governance">Management &amp; Governance (10)</option>
+      <option value="Media">Media (1)</option>
+      <option value="Migration & Transfer">Migration &amp; Transfer (1)</option>
+      <option value="Networking & Content Delivery">Networking &amp; Content Delivery (4)</option>
+      <option value="Security, Identity & Compliance">Security, Identity &amp; Compliance (5)</option>
+      <option value="Storage">Storage (6)</option>
+    </select>
+    <span class="glossary-count" id="glossaryCount">Hiển thị 81 / 81 services</span>
+  </div>
+
+  <div class="table-wrap">
+    <table id="glossaryTable">
+      <thead>
+        <tr>
+          <th style="width:17%">Nhóm chính thức</th>
+          <th style="width:23%">AWS Service (In-Scope)</th>
+          <th style="width:45%">Vai trò 1 dòng &amp; Từ khóa nhận diện trong đề MLA-C02</th>
+          <th style="width:15%">Nhóm trên Diagram</th>
+        </tr>
+      </thead>
+      <tbody id="glossaryBody"></tbody>
+    </table>
+  </div>
+
+  <div class="oos-box">
+    <h3>Cảnh giác: Danh sách Bẫy OUT-OF-SCOPE (08_mla-02-out-of-scope-services.md &amp; 09_mla-02-comparison.md)</h3>
+    <p>Các service dưới đây <strong>KHÔNG nằm trong phạm vi đáp án đúng</strong> của kỳ thi MLA-C02 (hoặc đã bị loại bỏ khỏi MLA-C01 &rarr; MLA-C02). Nếu thấy xuất hiện trong lựa chọn đáp án, khả năng rất cao là <strong>đáp án nhiễu (distractor)</strong>:</p>
+    <div class="oos-grid">
+      <div class="oos-item"><strong>Đã bỏ từ C01 &rarr; C02:</strong> SageMaker Neo (biên dịch edge), BYOC với SageMaker (khi không cần), model pruning/compression thủ công (thay bằng Model Distillation trên Bedrock), nạp training qua EFS/FSx làm lựa chọn mặc định.</div>
+      <div class="oos-item"><strong>Security / Network ngoài scope:</strong> Route 53, ACM, CloudHSM, Cognito, Detective, GuardDuty, Security Hub, AWS Shield, Verified Permissions, AWS WAF.</div>
+      <div class="oos-item"><strong>Data / App / Compute ngoài scope:</strong> Clean Rooms, DataZone, FinSpace, AppFlow, Amazon MQ, SWF, Connect, SES, App Runner, Elastic Beanstalk, Lightsail, Outposts.</div>
+      <div class="oos-item"><strong>ML / Gov ngoài scope:</strong> DeepRacer, HealthImaging, HealthOmics, Elastic Transcoder, AppConfig, Control Tower, Managed Grafana, Proton, WorkSpaces, Amplify, IoT suite.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SUB-ROUTE: #/algorithms -->
+<div class="container route-view hidden" id="view-algorithms">
+  <div class="algo-hero">
+    <div>
+      <h2>Sub-route: Thuật toán ML / GenAI &amp; Công thức Cốt lõi (MLA-C02)</h2>
+      <p>Tóm tắt ngắn gọn 21 thuật toán &amp; công thức + Bảng Hyperparameters &amp; HPO + Trọn bộ Model Evaluation Metrics</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <a class="btn" href="#hyperparams">Hyperparameters &amp; HPO &darr;</a>
+      <a class="btn" href="#eval-metrics">Model Evaluation Metrics &darr;</a>
+      <a class="btn" href="#clarify-bias">Clarify &amp; Bias &darr;</a>
+      <a class="btn" href="#/">&larr; Quay lại Kiến trúc AWS</a>
+    </div>
+  </div>
+
+  <div class="section-head" id="algo-list">
+    <h2>B.1 21 Thuật toán ML / GenAI &amp; Công thức Cốt lõi</h2>
+    <span>Định nghĩa &middot; Công thức &middot; Use cases &middot; Từ khóa 2s</span>
+  </div>
+  <div class="algo-controls">
+    <input type="text" id="algoSearch" class="search-input" placeholder="Tìm thuật toán, công thức hoặc use case (VD: XGBoost, DeepAR, RCF, LoRA, F1, RMSE, L1...)">
+    <button class="btn algo-filter active" data-acat="all">Tất cả (21)</button>
+    <button class="btn algo-filter" data-acat="supervised">Supervised / Tabular (6)</button>
+    <button class="btn algo-filter" data-acat="unsupervised">Unsupervised &amp; Anomaly (5)</button>
+    <button class="btn algo-filter" data-acat="ts_rec">Time-Series &amp; RecSys (2)</button>
+    <button class="btn algo-filter" data-acat="dl_genai">Deep Learning &amp; GenAI (4)</button>
+    <button class="btn algo-filter" data-acat="metrics">Metrics, Loss &amp; Scaling (4)</button>
+    <span class="glossary-count" id="algoCount">Hiển thị 21 / 21 mục</span>
+  </div>
+
+  <div class="algo-grid" id="algoGrid">
+    <!-- Supervised / Tabular (6) -->
+    <div class="algo-card" data-cat="supervised">
+      <h4><span>1. Linear Regression (Linear Learner)</span><span class="tag">Supervised · Regression</span></h4>
+      <p class="algo-def"><strong>Định nghĩa:</strong> Dự đoán giá trị liên tục bằng tổ hợp tuyến tính các biến đầu vào và tối thiểu hóa sai số bình phương.</p>
+      <div class="algo-formula">ŷ = wᵀx + b = w₁x₁ + w₂x₂ + ... + wₙxₙ + b
+Loss (MSE): L = (1/n) Σ (yᵢ - ŷᵢ)²</div>
+      <p class="algo-use"><strong>Use cases:</strong> Dự đoán giá nhà, doanh thu, tuổi thọ thiết bị; chọn khi quan hệ gần tuyến tính, cần model nhanh, dễ giải thích (<code>SageMaker Linear Learner</code>).</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">continuous target</span> <span class="kw-badge">wᵀx + b</span> <span class="kw-badge">fast interpretable baseline</span> <span class="kw-badge">MSE loss</span></p>
+    </div>
+
+    <div class="algo-card" data-cat="supervised">
+      <h4><span>2. Logistic Regression (Binary/Multi-class)</span><span class="tag">Supervised · Classification</span></h4>
+      <p class="algo-def"><strong>Định nghĩa:</strong> Thuật toán phân loại tuyến tính đưa đầu ra qua hàm Sigmoid/Softmax để cho ra xác suất thuộc lớp ∈ [0, 1].</p>
+      <div class="algo-formula">P(y=1|x) = σ(wᵀx + b) = 1 / (1 + e^-(wᵀx + b))
+Log-Loss: L = -Σ [y·log(p) + (1-y)·log(1-p)]</div>
+      <p class="algo-use"><strong>Use cases:</strong> Dự đoán churn/rời bỏ, click quảng cáo (CTR), chấm điểm tín dụng cần ngưỡng threshold linh hoạt (<code>Linear Learner classifier</code>).</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">binary / multi-class prob [0,1]</span> <span class="kw-badge">Sigmoid / Log-Loss</span> <span class="kw-badge">threshold tunable</span> <span class="kw-badge">Linear Learner</span></p>
+    </div>
+
+    <div class="algo-card" data-cat="supervised">
+      <h4><span>3. Decision Tree (CART)</span><span class="tag">Supervised · Tree</span></h4>
+      <p class="algo-def"><strong>Định nghĩa:</strong> Chia không gian dữ liệu bằng chuỗi luật if-else theo feature giúp giảm tối đa độ hỗn tạp (Gini hoặc Entropy).</p>
+      <div class="algo-formula">Gini = 1 - Σ pᵢ²
+Entropy = -Σ pᵢ · log₂(pᵢ)
+Info Gain = Entropy(parent) - Σ (nⱼ/n)·Entropy(childⱼ)</div>
+      <p class="algo-use"><strong>Use cases:</strong> Cần minh bạch quy tắc quyết định cho nghiệp vụ/tuân thủ; dễ overfit nếu cây quá sâu (cần giới hạn <code>max_depth</code>).</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">if-else rules</span> <span class="kw-badge">Gini / Entropy</span> <span class="kw-badge">white-box logic</span> <span class="kw-badge">control max_depth</span></p>
+    </div>
+
+    <div class="algo-card" data-cat="supervised">
+      <h4><span>4. Random Forest (Bagging)</span><span class="tag">Supervised · Ensemble</span></h4>
+      <p class="algo-def"><strong>Định nghĩa:</strong> Huấn luyện song song nhiều Decision Tree độc lập trên các mẫu bootstrap ngẫu nhiên rồi lấy đa số/trung bình.</p>
+      <div class="algo-formula">Regression: ŷ = (1/B) Σ T_b(x)
+Classification: ŷ = mode{T₁(x), ..., T_B(x)}
+Giảm Variance mà không tăng Bias đáng kể.</div>
+      <p class="algo-use"><strong>Use cases:</strong> Dữ liệu bảng nhiều nhiễu, dễ overfit; hỗ trợ song song hóa mạnh, ít nhạy outlier.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">bagging parallel trees</span> <span class="kw-badge">reduces Variance</span> <span class="kw-badge">noisy tabular data</span> <span class="kw-badge">robust to outliers</span></p>
+    </div>
+
+    <div class="algo-card" data-cat="supervised">
+      <h4><span>5. XGBoost / LightGBM (Gradient Boosting)</span><span class="tag">Supervised · Tabular King</span></h4>
+      <p class="algo-def"><strong>Định nghĩa:</strong> Xây dựng các cây nhỏ tuần tự, mỗi cây mới học phần sai số còn dư (residual/gradient) của tổng các cây trước.</p>
+      <div class="algo-formula">ŷᵢ⁽ᵗ⁾ = ŷᵢ⁽ᵗ⁻¹⁾ + η · fₜ(xᵢ)
+Obj = Σ l(yᵢ, ŷᵢ) + Σ [γT + ½λ||w||²]</div>
+      <p class="algo-use"><strong>Use cases:</strong> <strong>Vua dữ liệu bảng (Tabular)</strong> trên MLA-C02: phát hiện gian lận, dự đoán churn, credit risk, xếp hạng (<code>SageMaker XGBoost / LightGBM / CatBoost</code>).</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">tabular king</span> <span class="kw-badge">sequential residual trees</span> <span class="kw-badge">feature importance</span> <span class="kw-badge">max_depth / eta / subsample</span></p>
+    </div>
+
+    <div class="algo-card" data-cat="supervised">
+      <h4><span>6. k-Nearest Neighbors (k-NN)</span><span class="tag">Supervised · Non-parametric</span></h4>
+      <p class="algo-def"><strong>Định nghĩa:</strong> Không train hàm tham số; khi dự đoán chỉ tìm <code>k</code> điểm gần nhất trong tập dữ liệu và suy ra nhãn/giá trị.</p>
+      <div class="algo-formula">Euclidean: d(x, x') = √(Σ (xⱼ - x'ⱼ)²)
+Cosine: sim(x, x') = (x · x') / (||x|| ||x'||)</div>
+      <p class="algo-use"><strong>Use cases:</strong> Phân loại phi tuyến đơn giản, tìm sản phẩm/vector tương tự (<code>SageMaker k-NN</code>; bắt buộc Feature Scaling trước khi chạy).</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">non-parametric</span> <span class="kw-badge">requires feature scaling</span> <span class="kw-badge">Euclidean / Cosine</span> <span class="kw-badge">SageMaker k-NN</span></p>
+    </div>
+
+    <!-- Unsupervised & Anomaly Detection (5) -->
+    <div class="algo-card" data-cat="unsupervised">
+      <h4><span>7. K-Means Clustering</span><span class="tag">Unsupervised · Clustering</span></h4>
+      <p class="algo-def"><strong>Định nghĩa:</strong> Chia dữ liệu không nhãn thành <code>K</code> cụm dựa trên khoảng cách gần nhất tới tâm cụm (centroid).</p>
+      <div class="algo-formula">Minimize Inertia (WCSS): J = Σₖ₌₁ᴷ Σ_{x ∈ Cₖ} ||x - μₖ||²
+Cập nhật tâm: μₖ = (1/|Cₖ|) Σ_{x ∈ Cₖ} x</div>
+      <p class="algo-use"><strong>Use cases:</strong> Phân khúc khách hàng (customer segmentation), gom nhóm hành vi; chọn <code>K</code> bằng Elbow Method hoặc Silhouette Score (<code>SageMaker K-Means</code>).</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">unlabeled K clusters</span> <span class="kw-badge">WCSS / Elbow Method</span> <span class="kw-badge">Silhouette Score</span> <span class="kw-badge">needs scaling</span></p>
+    </div>
+
+    <div class="algo-card" data-cat="unsupervised">
+      <h4><span>8. PCA (Principal Component Analysis)</span><span class="tag">Unsupervised · Dim Reduction</span></h4>
+      <p class="algo-def"><strong>Định nghĩa:</strong> Giảm số chiều dữ liệu bằng cách chiếu trực giao sang các trục thành phần chính giữ lại nhiều phương sai nhất.</p>
+      <div class="algo-formula">Z = X · W   (W gồm k eigenvectors của Cov(X))
+Cov(X)·v = λ·v  |  Explained Var = λᵢ / Σλⱼ</div>
+      <p class="algo-use"><strong>Use cases:</strong> Nén dữ liệu nhiều cột (giảm multicollinearity, tăng tốc training, trực quan hóa 2D/3D) (<code>SageMaker PCA</code>; bắt buộc chuẩn hóa trước).</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">dimensionality reduction</span> <span class="kw-badge">orthogonal variance axes</span> <span class="kw-badge">multicollinearity fix</span> <span class="kw-badge">needs scaling</span></p>
+    </div>
+
+    <div class="algo-card" data-cat="unsupervised">
+      <h4><span>9. Random Cut Forest (RCF)</span><span class="tag">Unsupervised · Anomaly</span></h4>
+      <p class="algo-def"><strong>Định nghĩa:</strong> Thuật toán độc quyền AWS dựng nhiều cây cắt ngẫu nhiên; điểm dị thường dễ bị cô lập sớm nên làm thay đổi cấu trúc cây mạnh.</p>
+      <div class="algo-formula">Anomaly Score(x) = g(Δ độ phức tạp / độ sâu cô lập của cây)
+Điểm cô lập nhanh (ít nhát cắt) &rarr; Score cao (&gt; μ + 3σ)</div>
+      <p class="algo-use"><strong>Use cases:</strong> Phát hiện bất thường chuỗi thời gian / dữ liệu đa biến không nhãn (CPU spike, giao dịch lạ, cảm biến IoT) (<code>SageMaker RCF</code> &amp; Kinesis/Flink).</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">unlabeled anomaly detection</span> <span class="kw-badge">few cuts = high score</span> <span class="kw-badge">sensor / traffic spikes</span> <span class="kw-badge">RCF streaming</span></p>
+    </div>
+
+    <div class="algo-card" data-cat="unsupervised">
+      <h4><span>10. Amazon SageMaker IP Insights</span><span class="tag">Unsupervised · Security</span></h4>
+      <p class="algo-def"><strong>Định nghĩa:</strong> Học vector biểu diễn của cặp thực thể (User ID / Account) và địa chỉ IPv4 để chấm điểm hành vi đăng nhập lạ.</p>
+      <div class="algo-formula">Score = f(Embedding(User), Embedding(IPv4))
+Xác suất thấp / Dot-product âm bất thường &rarr; Cảnh báo</div>
+      <p class="algo-use"><strong>Use cases:</strong> Phát hiện đăng nhập bất thường, account takeover, IP lạ truy cập hệ thống mà không cần dữ liệu gắn nhãn tấn công trước.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">user + IPv4 embedding</span> <span class="kw-badge">unusual login / takeover</span> <span class="kw-badge">unlabeled security anomaly</span></p>
+    </div>
+
+    <div class="algo-card" data-cat="unsupervised">
+      <h4><span>11. LDA / NTM (Topic Modeling)</span><span class="tag">Unsupervised · NLP Topics</span></h4>
+      <p class="algo-def"><strong>Định nghĩa:</strong> Tự động khám phá các chủ đề ẩn (topics) từ tập văn bản lớn bằng phân bố xác suất từ vựng (LDA: thống kê; NTM: neural).</p>
+      <div class="algo-formula">P(Document) = Σ_topic P(Topic|Doc) · Π P(Word|Topic)
+Topic(k) &sim; Dirichlet(α), Word &sim; Dirichlet(β)</div>
+      <p class="algo-use"><strong>Use cases:</strong> Gom nhóm tin tức, phân loại chủ đề ticket hỗ trợ / đánh giá khách hàng không cần nhãn (<code>SageMaker LDA / NTM</code>).</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">unlabeled topic modeling</span> <span class="kw-badge">bag-of-words / ticket clustering</span> <span class="kw-badge">Dirichlet (LDA) vs Neural (NTM)</span></p>
+    </div>
+
+    <!-- Time-Series & Recommendation (2) -->
+    <div class="algo-card" data-cat="ts_rec">
+      <h4><span>12. DeepAR (Time-Series Forecasting)</span><span class="tag">Time-Series · RNN/LSTM</span></h4>
+      <p class="algo-def"><strong>Định nghĩa:</strong> Thuật toán học sâu (RNN/LSTM) train đồng thời trên <strong>hàng trăm–hàng nghìn chuỗi thời gian liên quan</strong> để dự báo theo phân bố xác suất.</p>
+      <div class="algo-formula">P(z_{t:T} | z_{1:t-1}, covariates) = Π P(z_τ | h_τ)
+Output: Quantiles (P10, P50, P90) cho khoảng tin cậy</div>
+      <p class="algo-use"><strong>Use cases:</strong> Dự báo nhu cầu tồn kho/điện năng của hàng nghìn SKU cùng lúc (kể cả SKU mới ít lịch sử — cold start chuỗi thời gian) (<code>SageMaker DeepAR</code>).</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">many related time-series</span> <span class="kw-badge">RNN / LSTM</span> <span class="kw-badge">P10 / P50 / P90 quantiles</span> <span class="kw-badge">cold-start SKU forecast</span></p>
+    </div>
+
+    <div class="algo-card" data-cat="ts_rec">
+      <h4><span>13. Factorization Machines (FM)</span><span class="tag">RecSys · Sparse Data</span></h4>
+      <p class="algo-def"><strong>Định nghĩa:</strong> Mở rộng mô hình tuyến tính bằng tích vô hướng của vector ẩn để bắt tương tác cặp feature trong dữ liệu siêu thưa (sparse).</p>
+      <div class="algo-formula">ŷ(x) = w₀ + Σ wᵢxᵢ + Σᵢ Σⱼ₍ⱼ&gt;ᵢ₎ ⟨vᵢ, vⱼ⟩ xᵢxⱼ</div>
+      <p class="algo-use"><strong>Use cases:</strong> Gợi ý sản phẩm (User × Item), dự đoán tỷ lệ click quảng cáo (CTR) khi ma trận one-hot cực kỳ thưa (<code>SageMaker FM</code>; no-code chọn <code>Personalize</code>).</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">high-sparsity matrix</span> <span class="kw-badge">User × Item pairwise dot</span> <span class="kw-badge">CTR / RecSys</span> <span class="kw-badge">no-code -&gt; Personalize</span></p>
+    </div>
+
+    <!-- Deep Learning, NLP & GenAI (4) -->
+    <div class="algo-card" data-cat="dl_genai">
+      <h4><span>14. CNN (Convolutional Neural Network)</span><span class="tag">Deep Learning · Vision</span></h4>
+      <p class="algo-def"><strong>Định nghĩa:</strong> Mạng nơ-ron dùng các bộ lọc tích chập (filters/kernels) trượt trên ảnh để trích xuất đặc trưng không gian từ cạnh tới vật thể.</p>
+      <div class="algo-formula">(I * K)(i, j) = Σₘ Σₙ I(i+m, j+n) · K(m, n)
+Kích thước output = ⌊(W - F + 2P) / S⌋ + 1</div>
+      <p class="algo-use"><strong>Use cases:</strong> Phân loại ảnh, phát hiện vật thể (Object Detection), phân vùng ảnh (<code>SageMaker Image Classification / SSD / Semantic Seg</code>; no-code chọn <code>Rekognition</code>).</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">image spatial filters</span> <span class="kw-badge">Object Detection / ResNet</span> <span class="kw-badge">Image Classification</span> <span class="kw-badge">no-code -&gt; Rekognition</span></p>
+    </div>
+
+    <div class="algo-card" data-cat="dl_genai">
+      <h4><span>15. Transformer &amp; Self-Attention (LLM Core)</span><span class="tag">GenAI · Architecture</span></h4>
+      <p class="algo-def"><strong>Định nghĩa:</strong> Kiến trúc xử lý chuỗi song song hoàn toàn dựa vào cơ chế Self-Attention đo mức liên quan giữa mọi cặp token trong context.</p>
+      <div class="algo-formula">Attention(Q, K, V) = softmax((Q · Kᵀ) / √dₖ) · V
+MultiHead = Concat(head₁, ..., headₕ) · Wᴼ</div>
+      <p class="algo-use"><strong>Use cases:</strong> Nền tảng của mọi LLM trên Amazon Bedrock (Claude, Llama, Nova, Titan), dịch máy, tóm tắt, sinh code và đa phương thức.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">Self-Attention Q·Kᵀ/√dₖ</span> <span class="kw-badge">parallel token context</span> <span class="kw-badge">LLM foundation (Bedrock)</span></p>
+    </div>
+
+    <div class="algo-card" data-cat="dl_genai">
+      <h4><span>16. Word/Text Embeddings &amp; Cosine Similarity</span><span class="tag">NLP &amp; RAG Retrieval</span></h4>
+      <p class="algo-def"><strong>Định nghĩa:</strong> Ánh xạ từ/đoạn văn/ảnh thành vector số thực dày đặc sao cho các khái niệm đồng nghĩa nằm gần nhau trong không gian vector.</p>
+      <div class="algo-formula">cos(θ) = (A · B) / (||A|| ||B||) ∈ [-1, 1]
+Distance = 1 - cos(θ)  (gần 1 là rất giống ngữ nghĩa)</div>
+      <p class="algo-use"><strong>Use cases:</strong> Tìm kiếm ngữ nghĩa trong Bedrock Knowledge Bases (<code>Titan / Cohere / Nova Embeddings</code> + <code>S3 Vectors / OpenSearch</code>), <code>SageMaker BlazingText</code>.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">semantic similarity</span> <span class="kw-badge">Cosine Similarity</span> <span class="kw-badge">Bedrock KB + S3 Vectors</span> <span class="kw-badge">BlazingText / Titan</span></p>
+    </div>
+
+    <div class="algo-card" data-cat="dl_genai">
+      <h4><span>17. LoRA / PEFT (Fine-Tuning Hiệu quả Tham số)</span><span class="tag">GenAI · Fine-Tuning</span></h4>
+      <p class="algo-def"><strong>Định nghĩa:</strong> Đóng băng toàn bộ trọng số gốc của LLM và chỉ train thêm 2 ma trận hạng thấp (Low-Rank) nhỏ xen vào các lớp Attention.</p>
+      <div class="algo-formula">W_updated = W₀ + ΔW = W₀ + B · A
+(W₀ ∈ ℝ^(d×k) frozen; B ∈ ℝ^(d×r), A ∈ ℝ^(r×k), r ≪ min(d,k))</div>
+      <p class="algo-use"><strong>Use cases:</strong> Fine-tune LLM lớn với GPU ít hơn, chi phí rẻ hơn, tránh quên kiến thức cũ (catastrophic forgetting) &amp; đổi nhanh nhiều adapter theo từng tenant.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">frozen base W₀ + B·A</span> <span class="kw-badge">low VRAM / cheaper fine-tune</span> <span class="kw-badge">no catastrophic forgetting</span> <span class="kw-badge">multi-tenant adapters</span></p>
+    </div>
+
+    <!-- Metrics, Regularization & Feature Scaling (4) -->
+    <div class="algo-card" data-cat="metrics">
+      <h4><span>18. Classification Metrics (Precision, Recall, F1, PR-AUC)</span><span class="tag">Metrics · Imbalanced</span></h4>
+      <p class="algo-def"><strong>Định nghĩa:</strong> Bộ thước đo đánh giá mô hình phân loại dựa trên Ma trận nhầm lẫn (TP, FP, FN, TN), đặc biệt sống còn khi dữ liệu lệch lớp.</p>
+      <div class="algo-formula">Precision = TP / (TP + FP)   (tránh báo động giả FP)
+Recall    = TP / (TP + FN)   (tránh bỏ sót ca bệnh/gian lận FN)
+F1 = 2·(P·R)/(P + R)  |  Imbalanced: ưu tiên PR-AUC hơn ROC-AUC</div>
+      <p class="algo-use"><strong>Use cases:</strong> Chẩn đoán ung thư / phát hiện gian lận cần <strong>Recall cao</strong>; lọc spam / gợi ý cần <strong>Precision cao</strong>; dữ liệu lệch 99:1 tuyệt đối không nhìn Accuracy.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">imbalanced -&gt; PR-AUC / F1</span> <span class="kw-badge">minimize FN -&gt; Recall</span> <span class="kw-badge">minimize FP -&gt; Precision</span> <span class="kw-badge">avoid Accuracy on 99:1</span></p>
+    </div>
+
+    <div class="algo-card" data-cat="metrics">
+      <h4><span>19. Regression Metrics (MAE, RMSE, R²)</span><span class="tag">Metrics · Regression</span></h4>
+      <p class="algo-def"><strong>Định nghĩa:</strong> Đo độ lệch giữa giá trị dự đoán và giá trị thực tế: RMSE phạt nặng sai số lớn (outliers), MAE đo sai số tuyệt đối trung bình.</p>
+      <div class="algo-formula">MAE  = (1/n) Σ |yᵢ - ŷᵢ|
+RMSE = √[(1/n) Σ (yᵢ - ŷᵢ)²]
+R²   = 1 - [Σ(yᵢ - ŷᵢ)² / Σ(yᵢ - ȳ)²]</div>
+      <p class="algo-use"><strong>Use cases:</strong> Muốn tránh dự đoán sai lệch quá lớn (phạt nặng tail error) &rarr; tối ưu <code>RMSE</code>; dữ liệu nhiều nhiễu outlier muốn bền vững &rarr; <code>MAE</code>.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">penalize big error -&gt; RMSE</span> <span class="kw-badge">outlier robust -&gt; MAE</span> <span class="kw-badge">explained var -&gt; R²</span></p>
+    </div>
+
+    <div class="algo-card" data-cat="metrics">
+      <h4><span>20. Regularization (L1 Lasso, L2 Ridge, Dropout)</span><span class="tag">Overfitting Control</span></h4>
+      <p class="algo-def"><strong>Định nghĩa:</strong> Thêm thành phần phạt độ lớn trọng số vào hàm Loss (hoặc tắt ngẫu nhiên neuron khi train) để giảm Overfitting (High Variance).</p>
+      <div class="algo-formula">L1 (Lasso): Loss + λ Σ |wⱼ|  &rarr; Ép nhiều w = 0 (Feature Selection)
+L2 (Ridge): Loss + λ Σ wⱼ²   &rarr; Thu nhỏ w đều, ổn định đa cộng tuyến
+Dropout(p): Tắt ngẫu nhiên tỉ lệ p neuron mỗi bước train</div>
+      <p class="algo-use"><strong>Use cases:</strong> Đề hỏi <em>"giảm overfitting + tự loại bớt feature thừa (sparse)"</em> &rarr; <code>L1</code>; giảm overfitting giữ hết feature &rarr; <code>L2</code>; neural network &rarr; <code>Dropout + Early Stopping</code>.</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">L1 = sparse feature select</span> <span class="kw-badge">L2 = shrink all weights</span> <span class="kw-badge">Dropout = DL overfit</span> <span class="kw-badge">Early Stopping</span></p>
+    </div>
+
+    <div class="algo-card" data-cat="metrics">
+      <h4><span>21. Feature Scaling (Z-score Standardization vs Min-Max)</span><span class="tag">Feature Engineering</span></h4>
+      <p class="algo-def"><strong>Định nghĩa:</strong> Đưa các biến số khác đơn vị (tuổi vs thu nhập) về cùng thang đo trước khi tính khoảng cách hoặc chạy Gradient Descent.</p>
+      <div class="algo-formula">Standardization (Z-score): x' = (x - μ) / σ   (mean=0, std=1)
+Min-Max Normalization:     x' = (x - x_min) / (x_max - x_min) ∈ [0, 1]</div>
+      <p class="algo-use"><strong>Use cases:</strong> Bắt buộc cho <code>k-NN, K-Means, PCA, Linear/Logistic, Neural Net</code>; không cần cho <code>XGBoost/Decision Tree</code>. <strong>Luật vàng:</strong> Chỉ <code>fit()</code> μ, σ trên Train set rồi mới <code>transform()</code> Val/Test để chống Data Leakage!</p>
+      <p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">Z-score (mean=0, std=1)</span> <span class="kw-badge">Min-Max [0,1]</span> <span class="kw-badge">fit() Train ONLY (no leakage)</span> <span class="kw-badge">not needed for Trees</span></p>
+    </div>
+  </div>
+
+  <!-- HYPERPARAMETERS & HPO SECTION -->
+  <div class="section-head" id="hyperparams">
+    <h2>B.2 Hyperparameters Thường gặp &amp; Chiến lược HPO (MLA-C02)</h2>
+    <span>Quy tắc chỉnh khi gặp Overfitting / Underfitting / Không hội tụ + Amazon Bedrock LLM + SageMaker HPO</span>
+  </div>
+  <div class="kw-card" style="padding:10px 14px; margin-bottom:14px;"><p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">overfitting -&gt; giảm max_depth / epochs, tăng L1/L2 / dropout</span> <span class="kw-badge">imbalanced XGBoost -&gt; scale_pos_weight</span> <span class="kw-badge">consistent LLM JSON -&gt; temperature ~0 + stop_sequences</span> <span class="kw-badge">HPO DL nặng -&gt; Hyperband | ít trial -&gt; Bayesian</span></p></div>
+
+  <div class="kw-card" style="margin-bottom:14px;">
+    <h3><span>1. Deep Learning / Neural Networks</span><span class="tag">Optimization &amp; Fit</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:22%">Hyperparameter</th><th style="width:32%">Tác dụng</th><th style="width:46%">Cách chỉnh ăn điểm thi</th></tr></thead>
+        <tbody>
+          <tr><td><code>learning_rate</code></td><td>Bước nhảy cập nhật trọng số mỗi step.</td><td>Loss nhảy loạn / NaN / không hội tụ &rarr; <strong>giảm</strong>; train hội tụ quá chậm &rarr; <strong>tăng</strong>.</td></tr>
+          <tr><td><code>batch_size</code></td><td>Số mẫu xử lý trước khi cập nhật gradient.</td><td>Tràn VRAM GPU (OOM) hoặc muốn generalize tốt hơn &rarr; <strong>giảm</strong>; muốn train nhanh / gradient ổn định &rarr; <strong>tăng</strong>.</td></tr>
+          <tr><td><code>epochs</code></td><td>Số lượt duyệt qua toàn bộ tập training.</td><td>Train loss giảm nhưng Val loss tăng (<strong>Overfitting</strong>) &rarr; <strong>giảm epochs</strong> hoặc bật <strong>Early Stopping</strong>.</td></tr>
+          <tr><td><code>dropout</code></td><td>Tắt ngẫu nhiên tỉ lệ <code>p</code> neuron lúc train.</td><td>Chống <strong>Overfitting</strong> trong Neural Net &rarr; <strong>tăng <code>dropout</code></strong> (thường <code>0.2–0.5</code>).</td></tr>
+          <tr><td><code>L1 (alpha) / L2 (lambda)</code></td><td>Phạt độ lớn trọng số trong hàm Loss.</td><td>Chống <strong>Overfitting</strong> &rarr; <strong>tăng</strong> (<code>L1</code> ép feature thừa = 0; <code>L2</code> thu nhỏ đều trọng số).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="kw-card" style="margin-bottom:14px;">
+    <h3><span>2. XGBoost / Tree-based (Cực hay thi)</span><span class="tag">Tabular King</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:22%">Hyperparameter</th><th style="width:32%">Tác dụng</th><th style="width:46%">Cách chỉnh ăn điểm thi</th></tr></thead>
+        <tbody>
+          <tr><td><code>max_depth</code></td><td>Độ sâu tối đa của mỗi cây quyết định.</td><td>Chống <strong>Overfitting</strong> &rarr; <strong>giảm <code>max_depth</code></strong>; bị Underfitting &rarr; tăng nhẹ.</td></tr>
+          <tr><td><code>eta</code> (<code>learning_rate</code>)</td><td>Tỉ lệ cộng dồn đóng góp của mỗi cây mới.</td><td>Giảm <code>eta</code> (VD <code>0.05–0.1</code>) kèm tăng <code>num_round</code> + <code>early_stopping_rounds</code> giúp học mịn, giảm overfit.</td></tr>
+          <tr><td><code>subsample</code> / <code>colsample_bytree</code></td><td>Tỉ lệ dòng / cột lấy mẫu ngẫu nhiên mỗi cây.</td><td>Chống <strong>Overfitting</strong> &rarr; đặt <strong>&lt; 1.0</strong> (VD <code>0.7–0.8</code>).</td></tr>
+          <tr><td><code>min_child_weight</code> / <code>gamma</code></td><td>Ngưỡng tối thiểu để tiếp tục tách nhánh cây.</td><td>Chống <strong>Overfitting</strong> &rarr; <strong>tăng</strong> lên để cây bảo thủ, ít chia nhánh lẻ.</td></tr>
+          <tr><td><code>alpha</code> (L1) / <code>lambda</code> (L2)</td><td>Regularization trên trọng số lá (leaf weights).</td><td>Chống <strong>Overfitting</strong> &rarr; <strong>tăng</strong> <code>alpha</code> / <code>lambda</code>.</td></tr>
+          <tr><td><code>scale_pos_weight</code></td><td>Trọng số cân bằng giữa lớp thiểu số và đa số.</td><td>Dữ liệu <strong>imbalanced binary</strong> &rarr; đặt = <code>count(negative) / count(positive)</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="kw-card" style="margin-bottom:14px;">
+    <h3><span>3. Amazon Bedrock / LLM Inference Parameters</span><span class="tag">GenAI Inference</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:22%">Parameter</th><th style="width:32%">Ý nghĩa</th><th style="width:46%">Khi nào chỉnh trong đề</th></tr></thead>
+        <tbody>
+          <tr><td><code>temperature</code> (0 &rarr; 1)</td><td>Độ ngẫu nhiên / sáng tạo của phân phối xác suất.</td><td>Cần câu trả lời <strong>nhất quán, ít bịa, chuẩn JSON/code/CSKH</strong> &rarr; <strong>giảm về gần 0</strong>; cần viết văn/ý tưởng sáng tạo &rarr; tăng.</td></tr>
+          <tr><td><code>top_p</code> (Nucleus)</td><td>Chỉ xét tập token nhỏ nhất có tổng xác suất &le; <code>p</code>.</td><td>Giảm <code>top_p</code> để giới hạn từ vựng bám sát trọng tâm, an toàn hơn.</td></tr>
+          <tr><td><code>top_k</code></td><td>Chỉ lấy <code>K</code> token có xác suất cao nhất.</td><td>Giảm <code>top_k</code> kết hợp giảm <code>temperature</code> &rarr; tăng tính tất định (deterministic).</td></tr>
+          <tr><td><code>max_tokens</code></td><td>Số token output tối đa cho mỗi lần gọi.</td><td>Kiểm soát trực tiếp <strong>độ trễ (latency)</strong> và <strong>chi phí output token</strong>.</td></tr>
+          <tr><td><code>stop_sequences</code></td><td>Chuỗi ký tự ra hiệu dừng sinh text ngay lập tức.</td><td>Ngắt câu trả lời đúng format (VD dừng sau <code>\n\n</code> hoặc <code>&lt;/json&gt;</code>).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="kw-card" style="margin-bottom:14px;">
+    <h3><span>4. Chiến lược SageMaker HPO (Automatic Model Tuning)</span><span class="tag">Tuning Strategy</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:22%">Chiến lược HPO</th><th style="width:32%">Cách chọn bộ tham số</th><th style="width:46%">Khi nào chọn &amp; Mẹo chống Overfitting</th></tr></thead>
+        <tbody>
+          <tr><td><code>Bayesian Optimization</code></td><td>Học từ các lần thử trước bằng Gaussian Process để đoán vùng tham số tốt tiếp theo.</td><td><strong>Mặc định hay thi nhất:</strong> Tối ưu số lần chạy khi ngân sách job/thời gian có hạn (tốt hơn Random Search).</td></tr>
+          <tr><td><code>Hyperband</code></td><td>Phân bổ ít epoch đầu cho nhiều cấu hình rồi <strong>cắt sớm (early stop)</strong> nhánh kém.</td><td>Dành riêng cho <strong>Deep Learning nặng</strong> tốn nhiều giờ GPU — tiết kiệm mạnh thời gian &amp; chi phí.</td></tr>
+          <tr><td><code>Random Search</code></td><td>Lấy mẫu ngẫu nhiên độc lập trong không gian tham số.</td><td>Chạy song song đồng thời tối đa (không phụ thuộc vòng trước), làm baseline ban đầu.</td></tr>
+          <tr><td><code>Grid Search</code></td><td>Thử vét cạn mọi tổ hợp rời rạc.</td><td>Chỉ dùng khi rất ít hyperparameters và đều là giá trị rời rạc nhỏ.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="trap" style="margin-top:10px;"><strong>Mẹo nhớ 1 dòng — Khi gặp Overfitting:</strong> Giảm độ phức tạp (giảm <code>max_depth</code>, <code>epochs</code>) &middot; Tăng phạt &amp; ngẫu nhiên (tăng <code>L1/L2</code>, <code>dropout</code>, <code>gamma</code>, <code>min_child_weight</code>, <code>Early Stopping</code>, <code>Data Augmentation</code>, giảm <code>subsample &lt; 1</code>).</p>
+  </div>
+
+  <!-- MODEL EVALUATION METRICS SECTION -->
+  <div class="section-head" id="eval-metrics">
+    <h2>B.3 Trọn bộ Model Evaluation Metrics (Classification &middot; NLP / RAG &middot; Bias &middot; Regression)</h2>
+    <span>Đầy đủ từ Confusion Matrix, Threshold Tuning, ROUGE/BLEU/Perplexity, Bedrock RAG Eval tới Clarify Bias (CDD/SHAP)</span>
+  </div>
+  <div class="kw-card" style="padding:10px 14px; margin-bottom:14px;"><p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">lower threshold -&gt; Recall UP / Precision DOWN</span> <span class="kw-badge">summarization -&gt; ROUGE | translation -&gt; BLEU | LLM -&gt; PPL lower=better</span> <span class="kw-badge">RAG hallucination -&gt; Faithfulness / Context Relevance</span> <span class="kw-badge">Simpson&#x27;s Paradox -&gt; CDD | Local XAI -&gt; SHAP | Global -&gt; PDP</span></p></div>
+
+  <div class="kw-card" style="margin-bottom:14px;">
+    <h3><span>1. Classification Nâng cao &amp; Threshold Tuning</span><span class="tag">Tabular &amp; Imbalanced</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:24%">Metric / Khái niệm</th><th style="width:32%">Định nghĩa &amp; Công thức</th><th style="width:44%">Khi nào chọn &amp; Cách chỉnh</th></tr></thead>
+        <tbody>
+          <tr><td><code>Confusion Matrix</code></td><td>Ma trận 4 ô: <code>TP, FP, TN, FN</code> (nền tảng suy ra mọi metric phân loại).</td><td>Đánh giá bài toán lệch lớp thay vì nhìn Accuracy đơn thuần (Test #1 Q31).</td></tr>
+          <tr><td><code>Specificity (TNR)</code> &amp; <code>FPR</code></td><td><code>TNR = TN / (TN + FP)</code> &middot; <code>FPR = FP / (TN + FP) = 1 - TNR</code></td><td>Đo tỉ lệ nhận diện đúng lớp Âm hoặc tỉ lệ báo động giả (trục X của đường ROC).</td></tr>
+          <tr><td><code>ROC-AUC</code> vs <code>PR-AUC</code></td><td>ROC: <code>TPR vs FPR</code> &middot; PR: <code>Precision vs Recall</code> qua mọi ngưỡng threshold.</td><td>Dữ liệu cân bằng &rarr; <code>ROC-AUC</code>; dữ liệu <strong>cực kỳ lệch lớp (1% Positive)</strong> &rarr; chọn <code>PR-AUC</code>.</td></tr>
+          <tr><td><code>Log-Loss (Cross-Entropy)</code></td><td><code>-Σ [y·log(p) + (1-y)·log(1-p)]</code></td><td>Phạt nặng khi model dự đoán xác suất tự tin sai (dùng khi cần xác suất chuẩn calibration).</td></tr>
+          <tr><td><code>Macro / Micro / Weighted F1</code></td><td><code>Macro</code>: trung bình đều mọi lớp; <code>Micro</code>: gộp tổng TP/FP/FN; <code>Weighted</code>: theo số mẫu.</td><td>Muốn lớp thiểu số quan trọng ngang lớp đa số trong Multi-class &rarr; xem <code>Macro F1</code>.</td></tr>
+          <tr><td><code>Threshold Tuning</code></td><td>Mặc định cắt lớp ở xác suất <code>0.5</code>; có thể hạ xuống <code>0.2</code> hoặc tăng lên <code>0.8</code>.</td><td>Hạ threshold &rarr; <strong>tăng Recall, giảm Precision</strong>; Tăng threshold &rarr; <strong>tăng Precision, giảm Recall</strong>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="kw-card" style="margin-bottom:14px;">
+    <h3><span>2. NLP, LLM &amp; Bedrock RAG Evaluation (Trọng tâm mới C02)</span><span class="tag">GenAI Eval</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:24%">Metric / Chế độ Eval</th><th style="width:32%">Đo lường cái gì?</th><th style="width:44%">Khi nào chọn trong đề</th></tr></thead>
+        <tbody>
+          <tr><td><code>ROUGE (1 / 2 / L)</code></td><td>Độ trùng lặp N-gram / chuỗi con chung (Recall-oriented) với bản tóm tắt chuẩn.</td><td>Đánh giá tự động bài toán <strong>Tóm tắt văn bản (Summarization)</strong>.</td></tr>
+          <tr><td><code>BLEU</code></td><td>Độ chính xác N-gram (Precision-oriented) so với bản dịch tham chiếu.</td><td>Đánh giá tự động bài toán <strong>Dịch máy (Machine Translation)</strong>.</td></tr>
+          <tr><td><code>BERTScore</code></td><td>Đo tương đồng ngữ nghĩa bằng embedding (hiểu từ đồng nghĩa, không chỉ khớp chữ).</td><td>So sánh ý nghĩa câu trả lời LLM linh hoạt hơn ROUGE/BLEU thuần từ vựng.</td></tr>
+          <tr><td><code>Perplexity (PPL)</code></td><td>Độ bất ngờ của Language Model khi dự đoán token tiếp theo (<code>exp(Cross-Entropy)</code>).</td><td>Đánh giá chất lượng Language Model khi train/pre-train &mdash; <strong>càng THẤP càng tốt</strong>.</td></tr>
+          <tr><td><code>Bedrock RAG Eval</code></td><td><code>Context Relevance / Coverage</code> (tìm đúng chunk?), <code>Faithfulness</code> (có bịa ngoài chunk?), <code>Correctness / Completeness</code>.</td><td>Chọn <code>Retrieve-only</code> để chấm Knowledge Base tìm đúng tài liệu; <code>Retrieve-and-Generate</code> để chấm cả câu trả lời LLM (LLM-as-a-Judge).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="kw-card" style="margin-bottom:14px;">
+    <h3><span>3. Bias &amp; Explainability Metrics (SageMaker Clarify)</span><span class="tag">Fairness &amp; XAI</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:24%">Metric / Khái niệm</th><th style="width:32%">Ý nghĩa</th><th style="width:44%">Khi nào chọn</th></tr></thead>
+        <tbody>
+          <tr><td><code>Class Imbalance (CI)</code> &amp; <code>DPL</code></td><td><code>CI</code>: chênh số lượng mẫu giữa các nhóm; <code>DPL</code>: chênh tỉ lệ nhãn dương giữa các nhóm trước khi train.</td><td>Đo <strong>Pre-training data bias</strong> trên dữ liệu thô trước khi đưa vào train model.</td></tr>
+          <tr><td><code>CDD</code> <em>(Conditional Demographic Disparity)</em></td><td>Đo chênh lệch tỉ lệ dự đoán dương giữa các nhóm nhạy cảm <strong>khi xét điều kiện theo 1 biến thứ 3</strong> (VD: thu nhập).</td><td>Phát hiện bias ẩn (Simpson's Paradox) mà nhìn tổng thể không thấy (Test #1 Q9).</td></tr>
+          <tr><td><code>DI (Disparate Impact)</code></td><td>Tỉ số tỉ lệ kết quả dương giữa nhóm thiệt thòi / nhóm ưu thế (<code>&lt; 0.8</code> thường là dấu hiệu thiên lệch).</td><td>Đánh giá công bằng trong phê duyệt tín dụng, tuyển dụng, bảo hiểm.</td></tr>
+          <tr><td><code>SHAP</code> vs <code>PDP</code></td><td><code>SHAP</code>: đóng góp từng feature cho <strong>1 dự đoán cụ thể</strong>; <code>PDP</code>: xu hướng ảnh hưởng trung bình toàn cục.</td><td>Giải thích <strong>Local</strong> (tại sao hồ sơ khách hàng A bị từ chối) &rarr; <code>SHAP</code>; giải thích <strong>Global</strong> &rarr; <code>PDP</code> (Test #1 Q2).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="kw-card" style="margin-bottom:14px;">
+    <h3><span>4. Regression, Clustering &amp; Forecasting Metrics</span><span class="tag">Numeric &amp; Unsupervised</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:24%">Metric</th><th style="width:32%">Công thức / Tính chất</th><th style="width:44%">Khi nào chọn</th></tr></thead>
+        <tbody>
+          <tr><td><code>MSE / RMSE</code> vs <code>MAE</code></td><td><code>RMSE = √[(1/n) Σ(y-ŷ)²]</code> &middot; <code>MAE = (1/n) Σ|y-ŷ|</code></td><td>Phạt nặng sai số lớn / tail error &rarr; <code>RMSE</code>; dữ liệu nhiều outlier muốn ổn định &rarr; <code>MAE</code> (Test #1 Q5).</td></tr>
+          <tr><td><code>MAPE</code> &amp; <code>Adjusted R²</code></td><td><code>MAPE</code>: sai số % trung bình (tránh chia 0); <code>Adjusted R²</code> phạt khi thêm feature vô nghĩa.</td><td>So sánh sai số % giữa các thang đo khác nhau (<code>MAPE</code>); chọn tập feature tốt cho Regression (<code>Adjusted R²</code>).</td></tr>
+          <tr><td><code>Silhouette Score</code> &amp; <code>WCSS</code></td><td>Độ tách biệt &amp; gắn kết cụm trong K-Means (<code>Silhouette ∈ [-1, 1]</code>, gần <code>+1</code> là tốt).</td><td>Chọn số cụm <code>K</code> tối ưu (Elbow Method với WCSS hoặc đỉnh Silhouette Score).</td></tr>
+          <tr><td><code>Quantile Loss (wQL)</code></td><td>Đo sai số dự báo xác suất tại các phân vị <code>P10, P50, P90</code>.</td><td>Đánh giá bài toán dự báo chuỗi thời gian có khoảng tin cậy như <code>SageMaker DeepAR</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CLARIFY BIAS, FAIRNESS & EXPLAINABILITY SECTION -->
+  <div class="section-head" id="clarify-bias">
+    <h2>B.4 SageMaker Clarify — Bias, Fairness &amp; Explainability (Học từ gốc)</h2>
+    <span>Dành cho người mới học phần này: Khái niệm cốt lõi · Pre vs Post-training Bias · Cách giảm Bias · SHAP vs PDP</span>
+  </div>
+  <div class="kw-card" style="padding:10px 14px; margin-bottom:14px;"><p class="kw-row"><strong>Từ khóa 2s:</strong> <span class="kw-badge">drop gender != fair (Proxy Variables)</span> <span class="kw-badge">Pre-train (no model): CI / DPL / CDDL</span> <span class="kw-badge">Post-train (no GT): DPPL / DI (&lt;0.8 alert)</span> <span class="kw-badge">Production SHAP drift (no GT): NDCG</span></p></div>
+
+  <div class="kw-card" style="margin-bottom:14px;">
+    <h3><span>1. 4 Khái niệm Nền tảng (Hiểu từ số 0 trong 30 giây)</span><span class="tag">Cơ bản bắt buộc</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:24%">Khái niệm</th><th style="width:42%">Giải thích bình dân dễ hiểu</th><th style="width:34%">Vì sao hay ra đề MLA-C02?</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Bias là gì?</strong></td><td>Mô hình đối xử bất công với 1 nhóm người (VD: cùng thu nhập &amp; lịch sử trả nợ nhưng hệ thống lại đánh rớt hồ sơ vay của nữ/người lớn tuổi nhiều hơn hẳn nam/người trẻ).</td><td>Phải đo công bằng trước khi train và cả sau khi deploy lên production.</td></tr>
+          <tr><td><strong>Facet &amp; Facet Value</strong></td><td><code>Facet</code> là cột nhạy cảm muốn kiểm tra (VD: <code>gender</code>, <code>age</code>, <code>zip_code</code>). Trong đó chia thành nhóm ưu thế (<em>advantaged <code>a</code></em>) và nhóm thiệt thòi (<em>disadvantaged <code>d</code></em>).</td><td>Cấu hình trong <code>bias_config.json</code> của SageMaker Clarify Processing Job.</td></tr>
+          <tr><td><strong>Proxy Variables</strong><br><em>(Bẫy thi số 1)</em></td><td>Xóa cột <code>gender</code> hay <code>race</code> khỏi bảng <strong>KHÔNG đảm bảo hết bias</strong>, vì các cột khác như <code>zip_code</code> (khu dân cư), <code>tên trường</code> có thể phản ánh ngầm thuộc tính nhạy cảm.</td><td><strong>Đừng chọn</strong> "chỉ cần xóa cột nhạy cảm là hết bias" — vẫn phải chạy <strong>Clarify</strong> kiểm tra lại!</td></tr>
+          <tr><td><strong>Simpson's Paradox &amp; CDD</strong></td><td>Nhìn gộp toàn công ty thấy tỉ lệ đậu của nam = nữ (tưởng công bằng), nhưng chia nhỏ theo từng phòng ban/mức thu nhập lại thấy chênh lệch ngược chiều nhau.</td><td>Gặp bài toán cần kiểm tra bias <strong>khi xét điều kiện theo 1 biến thứ 3</strong> &rarr; chọn <code>CDD</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="kw-card" style="margin-bottom:14px;">
+    <h3><span>2. Trọn bộ Chỉ số Pre-training Bias vs Post-training Bias (Clarify)</span><span class="tag">Nhìn bảng nhớ ngay</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:22%">Pha &amp; Chỉ số</th><th style="width:32%">Đo cái gì (hiểu đơn giản)?</th><th style="width:18%">Cần Model / Ground Truth?</th><th style="width:28%">Mốc chuẩn &amp; Từ khóa nhận diện</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Pre:</strong> <code>CI</code> <em>(Class Imbalance)</em></td><td>Nhóm <code>a</code> có nhiều mẫu dữ liệu hơn nhóm <code>d</code> bao nhiêu (thiếu dữ liệu đại diện).</td><td><strong>KHÔNG</strong><br>(Đo trực tiếp trên data thô)</td><td><code>= 0</code> là cân bằng; <code>&gt; 0</code> là nhóm <code>d</code> thiếu mẫu.</td></tr>
+          <tr><td><strong>Pre:</strong> <code>DPL</code> <em>(Diff. in Proportions of Labels)</em></td><td>Chênh lệch tỉ lệ nhãn ĐẬU/DƯƠNG giữa nhóm ưu thế và nhóm thiệt thòi trong tập data gốc.</td><td><strong>KHÔNG</strong></td><td><code>= 0</code> là công bằng; <code>&gt; 0</code> nghĩa là data lịch sử ưu ái nhóm <code>a</code>.</td></tr>
+          <tr><td><strong>Pre:</strong> <code>KL / JS / TVD</code></td><td>Đo độ lệch toàn bộ phân phối nhãn (kể cả multi-class) giữa các nhóm.</td><td><strong>KHÔNG</strong></td><td>Dùng cho multi-class hoặc continuous outcomes trước khi train.</td></tr>
+          <tr><td><strong>Pre:</strong> <code>CDDL</code></td><td>Chênh lệch tỉ lệ nhãn gốc theo từng tầng điều kiện của biến phụ (VD: thu nhập).</td><td><strong>KHÔNG</strong></td><td>Phát hiện Simpson's Paradox ngay trong dữ liệu lịch sử.</td></tr>
+          <tr><td><strong>Post:</strong> <code>DPPL</code></td><td>Chênh lệch tỉ lệ model <strong>dự đoán Dương</strong> giữa nhóm <code>a</code> và <code>d</code>.</td><td>Cần Model · <strong>KHÔNG cần GT</strong></td><td>Đo ngay được trên prediction production dù chưa có nhãn thật.</td></tr>
+          <tr><td><strong>Post:</strong> <code>DI</code> <em>(Disparate Impact)</em></td><td>Tỉ số (tỉ lệ dự đoán dương nhóm <code>d</code>) / (nhóm <code>a</code>).</td><td>Cần Model · <strong>KHÔNG cần GT</strong></td><td>Chuẩn = <code>1.0</code>; <strong><code>&lt; 0.8</code> (quy tắc 4/5) là dấu hiệu bất công</strong>!</td></tr>
+          <tr><td><strong>Post:</strong> <code>RD / AD</code> <em>(Recall / Accuracy Diff)</em></td><td>Model đoán đúng (<code>Accuracy</code>) hoặc bắt trúng (<code>Recall</code>) ở nhóm này có kém hẳn nhóm kia không.</td><td>Cần Model · <strong>CÓ (Cần GT)</strong></td><td>Đo công bằng về độ chính xác giữa các nhóm.</td></tr>
+          <tr><td><strong>Post:</strong> <code>TE / DCA / DCR</code></td><td><code>TE</code>: tỉ số lỗi <code>FN/FP</code>; <code>DCA/DCR</code>: độ tin cậy khi model nói Đậu/Rớt có như nhau giữa các nhóm.</td><td>Cần Model · <strong>CÓ (Cần GT)</strong></td><td>Kiểm tra lỗi sai (oán sai / bỏ sót) có dồn vào 1 nhóm không.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="kw-card" style="margin-bottom:14px;">
+    <h3><span>3. 3 Cách Giảm Bias (Mitigation) + Explainability (SHAP vs PDP) &amp; Production Drift</span><span class="tag">Action &amp; Monitor</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:24%">Giai đoạn / Công cụ</th><th style="width:38%">Cách làm cụ thể</th><th style="width:38%">Từ khóa chọn đáp án trong đề</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Pre-processing</strong><br><em>(Sửa dữ liệu trước train)</em></td><td><code>SMOTE</code>, Oversampling / Undersampling trong <code>Data Wrangler (Balance Data)</code>, Reweighting mẫu, hoặc thu thập thêm dữ liệu cho nhóm yếu thế.</td><td>Thấy <code>CI / DPL</code> cao &rarr; sửa trực tiếp dataset trước khi chạy Training Job.</td></tr>
+          <tr><td><strong>In-processing</strong><br><em>(Sửa lúc train)</em></td><td>Thêm ràng buộc/phạt fairness ngay trong hàm loss hoặc bỏ/xử lý proxy feature gây sai lệch.</td><td>Giảm bias mà không làm mất dữ liệu huấn luyện gốc.</td></tr>
+          <tr><td><strong>Post-processing</strong><br><em>(Sửa ngưỡng dự đoán)</em></td><td>Điều chỉnh <strong>Decision Threshold</strong> khác nhau hoặc calibration theo từng nhóm sau khi có xác suất đầu ra.</td><td>Model đã train xong, cần chỉnh nhanh đầu ra đạt công bằng theo nhóm.</td></tr>
+          <tr><td><strong>Explainability (XAI)</strong><br><code>Kernel SHAP</code> vs <code>PDP</code></td><td><code>Kernel SHAP</code> (model-agnostic): tính điểm đóng góp từng feature cho <strong>từng dự đoán cụ thể (Local)</strong> rồi tổng hợp thành Global. <code>PDP</code>: vẽ đường xu hướng ảnh hưởng trung bình <strong>toàn cục (Global)</strong>.</td><td>Tại sao đơn vay của ông X bị từ chối? &rarr; <code>SHAP</code>; Tuổi tác ảnh hưởng chung thế nào tới quyết định? &rarr; <code>PDP</code>.</td></tr>
+          <tr><td><strong>Production Monitoring</strong><br><code>Bias</code> &amp; <code>Feature Attribution</code></td><td><code>Model Bias Monitor</code> lập lịch kiểm tra thiên lệch ngoài thật; <code>Feature Attribution Monitor</code> theo dõi thứ hạng SHAP qua chỉ số <code>NDCG</code>.</td><td><strong><code>Feature Attribution (SHAP/NDCG)</code> KHÔNG cần Ground Truth</strong>; phần lớn <code>Bias Monitor (RD/AD/TE/CDD)</code> cần Ground Truth.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+  </main>
+</div>
+
+<script>
+const SERVICES = [
+  // Analytics (12)
+  ["Analytics", "Amazon Athena", "Truy vấn SQL serverless trực tiếp trên file S3 (Parquet/CSV/JSON) thông qua Glue Data Catalog.", "etl", "ETL & BI"],
+  ["Analytics", "Amazon Data Firehose", "Streaming ETL serverless tự buffer (>=60s) và đẩy dữ liệu vào S3, Redshift, OpenSearch; hỗ trợ transform qua Lambda.", "stream", "Streaming"],
+  ["Analytics", "Amazon EMR", "Chạy cluster Apache Spark / Hadoop / Hive lớn trên EC2/EKS để xử lý big data tùy biến sâu.", "etl", "ETL & BI"],
+  ["Analytics", "AWS Glue", "Serverless Spark ETL + Data Catalog + Crawlers làm sạch/chuẩn hóa dữ liệu trước khi train ML.", "etl", "ETL & BI"],
+  ["Analytics", "AWS Glue DataBrew", "Công cụ chuẩn hóa/làm sạch dữ liệu trực quan không cần viết code (350+ phép biến đổi sẵn).", "etl", "ETL & BI"],
+  ["Analytics", "AWS Glue Data Quality", "Tự động đo lường, phát hiện bất thường schema/null/giá trị dữ liệu theo luật DQDL trên Glue/S3.", "etl", "ETL & BI"],
+  ["Analytics", "Amazon Kinesis", "Thu thập streaming dữ liệu real-time độ trễ dưới 1 giây theo shard (Kinesis Data Streams).", "stream", "Streaming"],
+  ["Analytics", "AWS Lake Formation", "Quản trị Data Lake, phân quyền truy cập tinh gọn tới cấp bảng/cột/hàng trên S3 & Glue Catalog.", "etl", "ETL & BI"],
+  ["Analytics", "Amazon Managed Service for Apache Flink", "Xử lý & tổng hợp (windowing, aggregation) luồng dữ liệu real-time độ trễ thấp trên Kinesis.", "stream", "Streaming"],
+  ["Analytics", "Amazon OpenSearch Service", "Kho tìm kiếm văn bản + Vector DB (k-NN & Hybrid Search BM25+Vector) dùng cho Bedrock RAG & log.", "vec", "Vector Stores"],
+  ["Analytics", "AWS Quick", "BI & GenAI insights (Amazon QuickSight / Quick Suite) tạo dashboard, Q&A trực quan dữ liệu ML/Analytics.", "etl", "ETL & BI"],
+  ["Analytics", "Amazon Redshift", "Data Warehouse OLAP quy mô lớn; hỗ trợ Redshift ML gọi SQL tạo model SageMaker trực tiếp.", "db", "Databases"],
+
+  // Application Integration (5)
+  ["Application Integration", "Amazon EventBridge", "Event bus định tuyến sự kiện (Model Registry Approved, Drift Alert, S3 event) kích hoạt tự động hóa.", "orch", "Orchestration"],
+  ["Application Integration", "Amazon MWAA", "Managed Workflows for Apache Airflow — chạy DAG điều phối pipeline cho team đã dùng Airflow.", "orch", "Orchestration"],
+  ["Application Integration", "Amazon SNS", "Gửi thông báo Pub/Sub (email, SMS, Slack webhook, Lambda) khi training xong hoặc có cảnh báo drift.", "orch", "Orchestration"],
+  ["Application Integration", "Amazon SQS", "Hàng đợi message tách tải (decouple) producer-consumer, đảm bảo không mất request inference bất đồng bộ.", "orch", "Orchestration"],
+  ["Application Integration", "AWS Step Functions", "State machine điều phối quy trình nhiều AWS service (ETL -> Train -> Eval -> Deploy -> Approve).", "orch", "Orchestration"],
+
+  // Cloud Financial Management (3)
+  ["Cloud Financial Management", "AWS Billing and Cost Management", "Quản lý hóa đơn, phân bổ chi phí theo Cost Allocation Tags cho từng dự án/mô hình ML.", "cost", "Cost & Gov"],
+  ["Cloud Financial Management", "AWS Budgets", "Đặt ngưỡng ngân sách & tự động gửi cảnh báo hoặc kích hoạt hành động chặn chi tiêu vượt mức.", "cost", "Cost & Gov"],
+  ["Cloud Financial Management", "AWS Cost Explorer", "Phân tích xu hướng chi phí lịch sử và dự báo tiền tiêu cho SageMaker, Bedrock, S3, EC2.", "cost", "Cost & Gov"],
+
+  // Compute (3)
+  ["Compute", "AWS Batch", "Chạy hàng nghìn job batch container CPU/GPU song song tự động cấp phát & hủy compute theo queue.", "comp", "Compute"],
+  ["Compute", "Amazon EC2", "Máy ảo tính toán linh hoạt gồm GPU (P5/P4d/G5) và chip AI AWS Trainium / Inferentia.", "comp", "Compute"],
+  ["Compute", "AWS Lambda", "Serverless compute chạy logic nhẹ (<=15 phút, <=10GB RAM): tiền xử lý, Action Group cho Bedrock Agent, trigger.", "comp", "Compute"],
+
+  // Containers (3)
+  ["Containers", "Amazon ECR", "Kho lưu trữ Docker container image riêng tư cho BYOC SageMaker Training/Inference và Lambda container.", "comp", "Compute"],
+  ["Containers", "Amazon ECS", "Điều phối Docker container serverless với Fargate hoặc EC2 cho dịch vụ API bao quanh model AI.", "comp", "Compute"],
+  ["Containers", "Amazon EKS", "Managed Kubernetes để triển khai custom LLM (vLLM/TGI) hoặc workload ML chuẩn K8s quy mô lớn.", "comp", "Compute"],
+
+  // Database (5)
+  ["Database", "Amazon DocumentDB", "CSDL tài liệu JSON tương thích MongoDB lưu dữ liệu bán cấu trúc cho ứng dụng AI.", "db", "Databases"],
+  ["Database", "Amazon DynamoDB", "NoSQL key-value mili-giây không cần server; lưu chat history, session state, metadata feature/model.", "db", "Databases"],
+  ["Database", "Amazon ElastiCache", "In-memory cache (Redis/Valkey) tốc độ micro-giây để cache kết quả inference lặp lại, giảm cost Bedrock.", "db", "Databases"],
+  ["Database", "Amazon Neptune", "Graph Database & Analytics chuyên lưu thực thể-quan hệ phức tạp và chạy GraphRAG cho GenAI.", "db", "Databases"],
+  ["Database", "Amazon RDS", "CSDL quan hệ (PostgreSQL, MySQL...); Aurora PostgreSQL hỗ trợ extension pgvector cho RAG.", "db", "Databases"],
+
+  // Developer Tools (8)
+  ["Developer Tools", "AWS CDK", "Infrastructure as Code viết bằng Python/TypeScript để dựng MLOps pipeline và hạ tầng chuẩn hóa.", "reg", "Registry & CI/CD"],
+  ["Developer Tools", "AWS CodeArtifact", "Kho gói thư viện Python/PyPI nội bộ an toàn cho môi trường SageMaker VPC không có Internet.", "reg", "Registry & CI/CD"],
+  ["Developer Tools", "AWS CodeBuild", "Dịch vụ build & test tự động: đóng gói Docker image, chạy unit test ML, đẩy image lên ECR.", "reg", "Registry & CI/CD"],
+  ["Developer Tools", "AWS CodeCommit", "Kho lưu trữ Git riêng tư quản lý mã nguồn training script, cấu hình pipeline và notebook.", "reg", "Registry & CI/CD"],
+  ["Developer Tools", "AWS CodeConnections", "Kết nối an toàn AWS (CodePipeline, SageMaker) với Git bên thứ ba như GitHub, GitLab, Bitbucket.", "reg", "Registry & CI/CD"],
+  ["Developer Tools", "AWS CodeDeploy", "Tự động triển khai bản cập nhật ứng dụng theo chiến lược Blue/Green, Canary hoặc Rolling.", "reg", "Registry & CI/CD"],
+  ["Developer Tools", "AWS CodePipeline", "Điều phối CI/CD từ nguồn Git -> Build -> Eval -> Approve trong Model Registry -> Deploy Endpoint.", "reg", "Registry & CI/CD"],
+  ["Developer Tools", "AWS X-Ray", "Distributed tracing dò tìm nút thắt cổ chai độ trễ qua từng bước API Gateway -> Lambda -> Bedrock/SageMaker.", "cw", "Monitoring"],
+
+  // Machine Learning & AI (15)
+  ["ML & AI", "Amazon Bedrock", "API serverless gọi đa Foundation Model, Knowledge Bases, Guardrails, Fine-tuning, Distillation, Batch Inference.", "br", "Bedrock Core"],
+  ["ML & AI", "Amazon Bedrock AgentCore", "Nền tảng runtime cho agent: Runtime cô lập 8h, Memory, Gateway (MCP), Identity, Cedar Policy, Code/Browser.", "ac", "Agents & Core"],
+  ["ML & AI", "Amazon CodeGuru", "Phân tích tĩnh & profiler bằng ML giúp phát hiện bug bảo mật và tối ưu hàm tốn CPU trong code.", "gr", "AI Governance"],
+  ["ML & AI", "Amazon Comprehend", "NLP managed service: phân tích cảm xúc (sentiment), trích xuất thực thể, ngôn ngữ và phát hiện/che PII.", "ai", "Managed AI"],
+  ["ML & AI", "Amazon Comprehend Medical", "NLP chuyên ngành y tế trích xuất tên bệnh, thuốc, liều lượng, xét nghiệm và thông tin bệnh nhân PHI.", "ai", "Managed AI"],
+  ["ML & AI", "Amazon DevOps Guru", "Dùng ML tự động phân tích log/metric để phát hiện sớm sự cố vận hành bất thường và gợi ý cách sửa.", "gr", "AI Governance"],
+  ["ML & AI", "AWS HealthLake", "Kho dữ liệu y tế chuẩn FHIR có tích hợp NLP trích xuất cấu trúc và hỗ trợ phân tích/ML y khoa.", "ai", "Managed AI"],
+  ["ML & AI", "Amazon Lex", "Xây dựng chatbot hội thoại đa kênh hiểu ý định (intent) & slot giọng nói/văn bản.", "ai", "Managed AI"],
+  ["ML & AI", "Amazon Personalize", "Dịch vụ gợi ý sản phẩm/nội dung real-time & cá nhân hóa theo hành vi user mà không cần tự train.", "ai", "Managed AI"],
+  ["ML & AI", "Amazon Polly", "Chuyển văn bản thành giọng nói tự nhiên đa ngôn ngữ (Text-to-Speech) hỗ trợ SSML.", "ai", "Managed AI"],
+  ["ML & AI", "Amazon Rekognition", "Computer Vision quản lý sẵn: nhận diện vật thể, khuôn mặt, kiểm duyệt nội dung trong ảnh & video.", "ai", "Managed AI"],
+  ["ML & AI", "Amazon SageMaker AI", "Nền tảng ML toàn diện: Studio, Autopilot, Training, Spot, HPO, Clarify, Feature Store, Pipelines, Monitor, Endpoints.", "sm", "SageMaker AI"],
+  ["ML & AI", "Amazon Textract", "OCR thông minh trích xuất văn bản, bảng biểu, form key-value và chữ viết tay từ PDF/ảnh tài liệu.", "ai", "Managed AI"],
+  ["ML & AI", "Amazon Transcribe", "Nhận dạng giọng nói thành văn bản (Speech-to-Text), phân biệt người nói, che từ nhạy cảm/PII âm thanh.", "ai", "Managed AI"],
+  ["ML & AI", "Amazon Translate", "Dịch máy nơ-ron đa ngôn ngữ nhanh, hỗ trợ thuật ngữ tùy chỉnh (Custom Terminology).", "ai", "Managed AI"],
+
+  // Management & Governance (10)
+  ["Management & Governance", "AWS Auto Scaling", "Tự động tăng giảm số instance cho SageMaker Endpoint (Target Tracking) theo lượng request/GPU.", "comp", "Compute"],
+  ["Management & Governance", "AWS CloudFormation", "IaC khai báo YAML/JSON dựng toàn bộ hạ tầng ML lặp lại chính xác giữa Dev, Staging và Prod.", "reg", "Registry & CI/CD"],
+  ["Management & Governance", "AWS CloudTrail", "Ghi log kiểm toán (audit) mọi lời gọi API: ai truy cập Bedrock, ai đổi cấu hình SageMaker hay tải model.", "cost", "Cost & Gov"],
+  ["Management & Governance", "Amazon CloudWatch", "Thu thập Metrics (Invocation4XX/5XX, Latency), Logs và đặt Alarms cảnh báo/kích hoạt auto-retrain.", "cw", "Monitoring"],
+  ["Management & Governance", "AWS Compute Optimizer", "Đưa ra khuyến nghị quyền chọn size (right-sizing) tốt hơn cho EC2, EBS, Lambda dựa trên lịch sử chạy.", "cost", "Cost & Gov"],
+  ["Management & Governance", "AWS Config", "Đánh giá liên tục cấu hình tài nguyên có tuân thủ luật bảo mật không (VD: endpoint bật VPC, S3 bật KMS).", "cost", "Cost & Gov"],
+  ["Management & Governance", "AWS Organizations", "Quản lý đa tài khoản (Dev/Prod tách biệt) và áp dụng SCP khóa vùng/dịch vụ AI được phép dùng.", "cost", "Cost & Gov"],
+  ["Management & Governance", "AWS Service Catalog", "Cung cấp danh mục template SageMaker Project/Domain đã được duyệt sẵn cho team tự triển khai an toàn.", "cost", "Cost & Gov"],
+  ["Management & Governance", "AWS Systems Manager", "Quản lý cấu hình (Parameter Store), vá lỗi và truy cập an toàn vào node compute qua Session Manager.", "cost", "Cost & Gov"],
+  ["Management & Governance", "AWS Trusted Advisor", "Kiểm tra hệ thống theo 5 trụ cột (Cost, Security, Fault Tolerance...) phát hiện tài nguyên thừa/hở.", "cost", "Cost & Gov"],
+
+  // Media (1)
+  ["Media", "Amazon Kinesis Video Streams", "Thu nhận và truyền phát video trực tiếp từ camera/thiết bị để Rekognition Video phân tích real-time.", "stream", "Streaming"],
+
+  // Migration & Transfer (1)
+  ["Migration & Transfer", "AWS DataSync", "Tự động đồng bộ tốc độ cao dữ liệu on-premises (NFS/SMB) lên Amazon S3, EFS hoặc FSx.", "stream", "Streaming"],
+
+  // Networking & Content Delivery (4)
+  ["Networking & Content Delivery", "Amazon API Gateway", "Cổng API đứng trước Lambda/SageMaker/Bedrock hỗ trợ xác thực, throttling (rate limit) và caching.", "net", "Networking"],
+  ["Networking & Content Delivery", "Amazon CloudFront", "CDN phân phối nội dung toàn cầu giảm độ trễ và bảo vệ lớp biên trước API Gateway / web AI app.", "net", "Networking"],
+  ["Networking & Content Delivery", "AWS Direct Connect", "Đường truyền mạng cáp quang riêng từ on-premises vào AWS VPC, băng thông ổn định đẩy big data ML.", "net", "Networking"],
+  ["Networking & Content Delivery", "Amazon VPC", "Cô lập mạng riêng cho training/inference, dùng PrivateLink (Interface/Gateway Endpoints) không đi Internet.", "net", "Networking"],
+
+  // Security, Identity & Compliance (5)
+  ["Security, Identity & Compliance", "AWS IAM", "Quản lý định danh và phân quyền tối thiểu (Least Privilege) qua Execution Roles cho SageMaker/Bedrock/Lambda.", "sec", "Security"],
+  ["Security, Identity & Compliance", "Amazon Inspector", "Tự động quét lỗ hổng phần mềm (CVE) liên tục trên EC2, Lambda và container image trong Amazon ECR.", "sec", "Security"],
+  ["Security, Identity & Compliance", "AWS KMS", "Quản lý khóa mã hóa (CMK) bảo vệ dữ liệu nghỉ trên S3, EBS, SageMaker volume, Model & Knowledge Bases.", "sec", "Security"],
+  ["Security, Identity & Compliance", "Amazon Macie", "Dùng ML tự động quét và phát hiện dữ liệu nhạy cảm/PII nằm trong Amazon S3 trước khi đưa vào train/RAG.", "sec", "Security"],
+  ["Security, Identity & Compliance", "AWS Secrets Manager", "Lưu trữ, quản lý và tự động xoay vòng (rotate) mật khẩu DB, API key bên thứ ba một cách an toàn.", "sec", "Security"],
+
+  // Storage (6)
+  ["Storage", "Amazon EBS", "Ổ đĩa block gắn vào EC2 / SageMaker Notebook / Training instance để chứa dữ liệu tạm tốc độ cao.", "s3", "Storage"],
+  ["Storage", "Amazon EFS", "File system NFS dùng chung đồng thời giữa nhiều container/node EC2, tự co giãn dung lượng.", "s3", "Storage"],
+  ["Storage", "Amazon FSx", "File system hiệu năng siêu cao (nhất là FSx for Lustre nối S3) cho distributed GPU training tốc độ IOPS lớn.", "s3", "Storage"],
+  ["Storage", "Amazon S3", "Kho đối tượng trung tâm của Data Lake ML; hỗ trợ Amazon S3 Vectors làm kho vector RAG chi phí cực thấp.", "s3", "Storage"],
+  ["Storage", "Amazon S3 Glacier", "Kho lưu trữ archive siêu rẻ cho dữ liệu thô cũ, bản snapshot model/audit ít khi cần truy xuất lại.", "s3", "Storage"],
+  ["Storage", "AWS Storage Gateway", "Thiết bị/VM cầu nối hệ thống file on-premises với Amazon S3 (cache cục bộ, đồng bộ lên cloud).", "s3", "Storage"]
+];
+
+const tbody = document.getElementById('glossaryBody');
+const searchInput = document.getElementById('searchInput');
+const catSelect = document.getElementById('catSelect');
+const countLabel = document.getElementById('glossaryCount');
+
+function renderGlossary() {
+  const q = searchInput.value.trim().toLowerCase();
+  const cat = catSelect.value;
+  tbody.innerHTML = '';
+  let shown = 0;
+  for (const [category, name, desc, nodeId, nodeLabel] of SERVICES) {
+    if (cat !== 'all' && category !== cat) continue;
+    const hay = (category + ' ' + name + ' ' + desc + ' ' + nodeLabel).toLowerCase();
+    if (q && !hay.includes(q)) continue;
+    shown++;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><strong>${category}</strong></td>
+      <td><code>${name}</code></td>
+      <td>${desc}</td>
+      <td><a href="#note-${nodeId}" class="pill-group" data-jump="${nodeId}">${nodeLabel} &rarr;</a></td>
+    `;
+    tbody.appendChild(tr);
+  }
+  countLabel.textContent = `Hiển thị ${shown} / ${SERVICES.length} services`;
+}
+searchInput.addEventListener('input', renderGlossary);
+catSelect.addEventListener('change', renderGlossary);
+renderGlossary();
+
+tbody.addEventListener('click', (e) => {
+  const link = e.target.closest('[data-jump]');
+  if (!link) return;
+  e.preventDefault();
+  selectNode(link.dataset.jump, true);
+});
+
+// Theme toggle synced with Study Hub localStorage key 'mla_theme'
+const root = document.documentElement;
+const themeBtn = document.getElementById('themeBtn');
+function applyTheme(t) {
+  root.setAttribute('data-theme', t);
+  themeBtn.textContent = t === 'dark' ? 'Light Mode' : 'Dark Mode';
+  try { localStorage.setItem('mla_theme', t); } catch (e) {}
+}
+applyTheme((() => { try { return localStorage.getItem('mla_theme') || 'light'; } catch(e) { return 'light'; } })());
+themeBtn.addEventListener('click', () => {
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+
+// Flow filter buttons
+const filterBtns = document.querySelectorAll('.filter-bar .btn');
+const nodes = document.querySelectorAll('#archSvg .node');
+const arrows = document.querySelectorAll('#archSvg .arrow');
+const cards = document.querySelectorAll('.note-card');
+
+function setFlow(flow) {
+  filterBtns.forEach(b => b.classList.toggle('active', b.dataset.flow === flow));
+  nodes.forEach(n => {
+    const ok = flow === 'all' || n.dataset.flows.split(',').includes(flow);
+    n.classList.toggle('dimmed', !ok);
+    n.classList.remove('selected');
+  });
+  arrows.forEach(a => {
+    const ok = flow === 'all' || a.dataset.flows.split(',').includes(flow);
+    a.classList.toggle('dimmed', !ok);
+    a.classList.remove('hi');
+    a.setAttribute('marker-end', 'url(#arr)');
+  });
+  cards.forEach(c => c.classList.remove('active-card'));
+}
+filterBtns.forEach(b => b.addEventListener('click', () => setFlow(b.dataset.flow)));
+
+// Two-way highlight between diagram nodes & note cards
+function selectNode(id, scrollToCard) {
+  nodes.forEach(n => {
+    n.classList.remove('dimmed');
+    n.classList.toggle('selected', n.dataset.id === id);
+  });
+  arrows.forEach(a => {
+    const rel = (a.dataset.rel || '').split(',');
+    const match = rel.includes(id);
+    a.classList.toggle('hi', match);
+    a.classList.toggle('dimmed', !match);
+    a.setAttribute('marker-end', match ? 'url(#arrHi)' : 'url(#arr)');
+  });
+  cards.forEach(c => c.classList.toggle('active-card', c.dataset.id === id));
+  const target = document.getElementById('note-' + id);
+  if (target && scrollToCard) {
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+nodes.forEach(n => n.addEventListener('click', () => selectNode(n.dataset.id, true)));
+cards.forEach(c => c.addEventListener('click', () => {
+  selectNode(c.dataset.id, false);
+  document.querySelector('.diagram-wrap').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}));
+
+// Comparison table category filter
+const cmpBtns = document.querySelectorAll('.cmp-filter .btn');
+const cmpCards = document.querySelectorAll('.cmp-card[data-cat]');
+cmpBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const cat = btn.dataset.cmp;
+    cmpBtns.forEach(b => b.classList.toggle('active', b === btn));
+    cmpCards.forEach(c => c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat));
+  });
+});
+
+// Client-side Hash Sub-route + Sidebar TOC Sync + Mobile Drawer
+const viewArch = document.getElementById('view-architecture');
+const viewAlgo = document.getElementById('view-algorithms');
+const routeTabs = document.querySelectorAll('.route-tab');
+const tocSidebar = document.getElementById('tocSidebar');
+const tocToggleBtn = document.getElementById('tocToggleBtn');
+const tocLinks = document.querySelectorAll('.toc-link');
+const ALGO_HASHES = new Set(['#/algorithms', '#algorithms', '#algo-list', '#hyperparams', '#eval-metrics', '#clarify-bias']);
+
+function setActiveToc(hash) {
+  let matched = false;
+  tocLinks.forEach(a => {
+    const ok = a.getAttribute('href') === hash;
+    a.classList.toggle('active', ok);
+    if (ok) matched = true;
+  });
+  if (!matched && (hash === '#/' || hash === '#')) {
+    const first = document.querySelector('.toc-link[href="#sec-overview"]');
+    if (first) first.classList.add('active');
+  }
+}
+
+function handleRoute() {
+  const hash = window.location.hash || '#/';
+  const isAlgo = ALGO_HASHES.has(hash);
+  viewArch.classList.toggle('hidden', isAlgo);
+  viewAlgo.classList.toggle('hidden', !isAlgo);
+  routeTabs.forEach(tab => {
+    tab.classList.toggle('active', isAlgo ? tab.dataset.route === 'algorithms' : tab.dataset.route === 'arch');
+  });
+  setActiveToc(isAlgo && (hash === '#/algorithms' || hash === '#algorithms') ? '#algo-list' : hash);
+
+  if (hash === '#/' || hash === '#' || hash === '#/algorithms' || hash === '#algorithms') {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    return;
+  }
+  const target = document.getElementById(hash.slice(1));
+  if (target) {
+    setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 20);
+  }
+}
+window.addEventListener('hashchange', handleRoute);
+handleRoute();
+
+if (tocToggleBtn && tocSidebar) {
+  tocToggleBtn.addEventListener('click', () => tocSidebar.classList.toggle('open'));
+  tocLinks.forEach(a => a.addEventListener('click', () => tocSidebar.classList.remove('open')));
+}
+
+// Lightweight Scroll-Spy for active TOC item
+const spyIds = Array.from(tocLinks).map(a => a.getAttribute('href').slice(1));
+const spyEls = spyIds.map(id => document.getElementById(id)).filter(Boolean);
+if ('IntersectionObserver' in window && spyEls.length) {
+  const obs = new IntersectionObserver((entries) => {
+    for (const ent of entries) {
+      if (ent.isIntersecting) {
+        setActiveToc('#' + ent.target.id);
+        break;
+      }
+    }
+  }, { rootMargin: '-85px 0px -70% 0px', threshold: 0 });
+  spyEls.forEach(el => obs.observe(el));
+}
+
+// Algorithms Sub-route Search & Category Filter
+const algoSearch = document.getElementById('algoSearch');
+const algoFilterBtns = document.querySelectorAll('.algo-filter');
+const algoCards = document.querySelectorAll('#algoGrid .algo-card');
+const algoCount = document.getElementById('algoCount');
+let activeAlgoCat = 'all';
+
+function filterAlgos() {
+  const q = algoSearch.value.trim().toLowerCase();
+  let shown = 0;
+  algoCards.forEach(card => {
+    const matchCat = activeAlgoCat === 'all' || card.dataset.cat === activeAlgoCat;
+    const matchText = !q || card.textContent.toLowerCase().includes(q);
+    const ok = matchCat && matchText;
+    card.classList.toggle('hidden', !ok);
+    if (ok) shown++;
+  });
+  algoCount.textContent = `Hiển thị ${shown} / ${algoCards.length} mục`;
+}
+
+algoFilterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeAlgoCat = btn.dataset.acat;
+    algoFilterBtns.forEach(b => b.classList.toggle('active', b === btn));
+    filterAlgos();
+  });
+});
+algoSearch.addEventListener('input', filterAlgos);
+</script>
+</body>
+</html>

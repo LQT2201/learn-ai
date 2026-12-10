@@ -1,0 +1,992 @@
+[
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 4,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "A healthcare company is building an AI application to predict patient readmission rates using Amazon SageMaker. The application must minimize training startup latency.",
+    "explanation_snippet": "Enable SageMaker Warm Pools to reuse training instances between jobs. Amazon SageMaker Warm Pools allow reuse of ML compute infrastructure between consecutive training jobs.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q37-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 5,
+    "domain": "ML Model and Foundation Model (FM) Development",
+    "question_snippet": "You are a Data Scientist working for an e-commerce company developing a machine learning model to predict customer purchase behavior.",
+    "explanation_snippet": "Evaluate the model using the confusion matrix (TP, FP, TN, FN) allowing calculation of precision, recall, F1, and additional classification metrics.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q13-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 5,
+    "domain": "ML Model and Foundation Model (FM) Development",
+    "question_snippet": "You are a Data Scientist working for an e-commerce company developing a machine learning model to predict customer purchase behavior.",
+    "explanation_snippet": "Evaluate the model using the confusion matrix (TP, FP, TN, FN) allowing calculation of precision, recall, F1, and additional classification metrics.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q13-i2.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 7,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "You are working as a machine learning engineer for a startup that provides image recognition services with intermittent spikes.",
+    "explanation_snippet": "Use Amazon SageMaker Serverless Inference that minimizes costs during low-traffic periods while managing infrequent spikes of requests efficiently.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q3-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 7,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "You are working as a machine learning engineer for a startup that provides image recognition services with intermittent spikes.",
+    "explanation_snippet": "Use Amazon SageMaker Serverless Inference that minimizes costs during low-traffic periods while managing infrequent spikes of requests efficiently.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q3-i2.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 9,
+    "domain": "ML Model and Foundation Model (FM) Development",
+    "question_snippet": "You are a data scientist at an insurance company developing a machine learning model to predict the likelihood of claims being approved/fraudulent.",
+    "explanation_snippet": "Conditional Demographic Disparity (CDD) evaluates disparity in positive prediction rates across demographic groups conditioned on a feature like income.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q15-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 14,
+    "domain": "Data Preparation for ML and AI",
+    "question_snippet": "A healthcare company is building a predictive model to identify high-risk patients for hospital readmission with imbalanced classes.",
+    "explanation_snippet": "Use Amazon SageMaker Data Wrangler's 'balance data' operation (oversample minority class / SMOTE) to resolve class imbalance.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q49-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 18,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "You are a data scientist at a retail company responsible for deploying a machine learning model predicting customer purchase behavior in real time.",
+    "explanation_snippet": "Deploy using Amazon SageMaker real-time hosting with an auto-scaling endpoint to automatically adjust instance count based on traffic demand.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q20-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 21,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "You are an ML engineer at an e-commerce company tasked with automating provisioning of an automated recommendation system across stacks.",
+    "explanation_snippet": "Use AWS CloudFormation with nested stacks to automate provisioning of SageMaker, EC2, and RDS resources with cross-stack outputs/inputs.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q28-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 22,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "You are an ML Engineer working for a healthcare company using a machine learning model to recommend personalized treatment plans.",
+    "explanation_snippet": "Use Amazon SageMaker versioning and deploy the new model version in a canary release redirecting a small percentage of traffic initially.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q17-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 24,
+    "domain": "Operating, Monitoring, and Securing ML and AI Solutions",
+    "question_snippet": "A retail company deployed an ML model using Amazon SageMaker to forecast product demand and needs API invocation threshold alerts.",
+    "explanation_snippet": "Use Amazon CloudWatch to monitor API call metrics for the SageMaker endpoint and configure alarms to send notifications via Amazon SNS.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q62-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 30,
+    "domain": "Operating, Monitoring, and Securing ML and AI Solutions",
+    "question_snippet": "You are an ML engineer tasked with training a deep learning model on a large, computationally intensive dataset while lowering cost.",
+    "explanation_snippet": "Use Amazon SageMaker Managed Spot Training to dynamically allocate Spot Instances, automatically resuming interrupted jobs via S3 checkpoints.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q27-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 32,
+    "domain": "ML Model and Foundation Model (FM) Development",
+    "question_snippet": "You are an ML engineer at a telecommunications company developing a predictive maintenance model on unlabeled sensor streams.",
+    "explanation_snippet": "Use Random Cut Forest (RCF) unsupervised algorithm to detect anomalies in sensor data indicating impending equipment failures.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q5-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 35,
+    "domain": "Data Preparation for ML and AI",
+    "question_snippet": "You are a data scientist at a healthcare startup starting an ML project to predict likelihood of patient readmission.",
+    "explanation_snippet": "Conduct exploratory data analysis (EDA) to understand distributions, missing values, and class imbalance before determining ML feasibility.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q7-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 37,
+    "domain": "Data Preparation for ML and AI",
+    "question_snippet": "A marketing analytics company is building a customer segmentation model requiring encoding and standardization.",
+    "explanation_snippet": "Use Amazon SageMaker Data Wrangler to preprocess data: one-hot encoding categorical features and standardizing numerical features.",
+    "img_url": "https://d1.awsstatic.com/products/sagemaker/data-wrangler/Amazon-SageMaker-DataWrangler-HIW.97c729aac37d67b1c97fe6231ab67e39bc9e9dea.png",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 37,
+    "domain": "Data Preparation for ML and AI",
+    "question_snippet": "A marketing analytics company is building a customer segmentation model requiring encoding and standardization.",
+    "explanation_snippet": "Use Amazon SageMaker Data Wrangler to inspect data quality insights report and preprocess features visually.",
+    "img_url": "https://d1.awsstatic.com/products/sagemaker/data-wrangler/DQIreport.1b1bc55174c3dff6fd919a6640c508aa6525351b.PNG",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 38,
+    "domain": "Data Preparation for ML and AI",
+    "question_snippet": "A manufacturing company is building an anomaly detection system to identify defective products on production lines.",
+    "explanation_snippet": "Use Amazon SageMaker Data Wrangler to aggregate, clean, and prepare data while generating visual data quality insights.",
+    "img_url": "https://d1.awsstatic.com/products/sagemaker/data-wrangler/Amazon-SageMaker-DataWrangler-HIW.97c729aac37d67b1c97fe6231ab67e39bc9e9dea.png",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 39,
+    "domain": "ML Model and Foundation Model (FM) Development",
+    "question_snippet": "You are a data scientist at a credit risk company needing both local per-instance and global model explainability.",
+    "explanation_snippet": "Shapley values provide local explanation quantifying each feature's contribution for a specific instance, while PDP provides global explanation.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q36-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 40,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "You are an ML engineer responsible for developing and deploying an end-to-end automated ML workflow on SageMaker.",
+    "explanation_snippet": "Implement the entire ML workflow using Amazon SageMaker Pipelines for integrated orchestration of processing, training, tuning, and deployment.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q19-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 45,
+    "domain": "Data Preparation for ML and AI",
+    "question_snippet": "A retail company trained an ML model on SageMaker to detect damaged products from warehouse surveillance images under varying quality.",
+    "explanation_snippet": "Use SageMaker Data Wrangler's corrupt image transform to preprocess training data by simulating image quality variations for robustness.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q58-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 46,
+    "domain": "Operating, Monitoring, and Securing ML and AI Solutions",
+    "question_snippet": "You are a data scientist at a financial institution monitoring a deployed loan default model for distribution shifts.",
+    "explanation_snippet": "Implement continuous monitoring of input features and predictions with statistical tests (SageMaker Model Monitor) to trigger alerts on drift.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q30-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 48,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "A healthcare company developed multiple ML models that need centralized versioning and cross-account sharing.",
+    "explanation_snippet": "Use SageMaker Model Registry to create model package groups and configure cross-account access via resource-based IAM policies.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q59-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 49,
+    "domain": "ML Model and Foundation Model (FM) Development",
+    "question_snippet": "You are a data scientist combining predictions from logistic regression, decision trees, and SVM for credit risk.",
+    "explanation_snippet": "Apply Stacking ensemble, feeding base models' predictions as inputs to a meta-model (e.g., Random Forest) for the final prediction.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q9-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 63,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "You are an ML Engineer at a large retail company deploying real-time product recommendations.",
+    "explanation_snippet": "Deploy using Amazon SageMaker Real-Time Inference endpoints for low-latency, high-availability managed infrastructure.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q23-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 64,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "You are an ML engineer scaling a SageMaker real-time recommendation endpoint based on traffic.",
+    "explanation_snippet": "Use a Target Tracking scaling policy adjusting endpoint instance count automatically based on InvocationsPerInstance or CPU utilization.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q25-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 69,
+    "domain": "Data Preparation for ML and AI",
+    "question_snippet": "A financial services company builds a churn model needing centralized governance across S3 and on-premises PostgreSQL.",
+    "explanation_snippet": "Use AWS Lake Formation to centrally aggregate, govern, and manage fine-grained access to data lake tables.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q46-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 71,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "You are an ML engineer at a startup developing an e-commerce recommendation engine with periodic training and dynamic traffic.",
+    "explanation_snippet": "Use on-demand instances for flexible training and provisioned auto-scaling inference instances to handle varying traffic while controlling cost.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q24-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 72,
+    "domain": "Operating, Monitoring, and Securing ML and AI Solutions",
+    "question_snippet": "A pharmaceutical company uses SageMaker for drug discovery and needs DAG visualization plus full audit lineage.",
+    "explanation_snippet": "Use SageMaker Pipelines for DAG orchestration combined with SageMaker ML Lineage Tracking for compliance auditing.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q57-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 73,
+    "domain": "ML Model and Foundation Model (FM) Development",
+    "question_snippet": "A global e-commerce company trained a custom Amazon Comprehend sentiment model in Account A and needs it in Account B.",
+    "explanation_snippet": "Use Amazon Comprehend ImportModel API in Account B with a resource-based IAM policy configured in Account A.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q64-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 76,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "You are an ML Engineer at a logistics company serving multiple route-optimization models cost-effectively in real time.",
+    "explanation_snippet": "Use Amazon SageMaker Multi-Model Endpoints (MME) to host multiple models on shared instances and reduce inference cost.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q21-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 77,
+    "domain": "ML Model and Foundation Model (FM) Development",
+    "question_snippet": "A logistics company is building a continuous delivery-time prediction model requiring a robust regression metric.",
+    "explanation_snippet": "Use Mean Absolute Error (MAE) to measure average absolute prediction error for continuous regression targets.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q53-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 79,
+    "domain": "ML Model and Foundation Model (FM) Development",
+    "question_snippet": "You are building a customer lifetime value (CLV) model on SageMaker and need smarter hyperparameter search.",
+    "explanation_snippet": "Switch from Random Search to Bayesian Optimization in SageMaker HPO and narrow critical hyperparameter ranges.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q2-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 80,
+    "domain": "Operating, Monitoring, and Securing ML and AI Solutions",
+    "question_snippet": "A financial institution deployed a credit card fraud model on SageMaker whose accuracy degraded as customer behavior shifted.",
+    "explanation_snippet": "Concept drift occurred: the relationship between input features and target labels changed over time.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q51-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 1",
+    "quiz_id": "6502003",
+    "question_num": 83,
+    "domain": "ML Model and Foundation Model (FM) Development",
+    "question_snippet": "You are working on a medical image classification deep learning model showing overfitting on training data.",
+    "explanation_snippet": "Combine data augmentation, early stopping to prevent overfitting, and model ensembling to improve generalization.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt1-q11-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 2,
+    "domain": "ML Model and Foundation Model (FM) Development",
+    "question_snippet": "You are training a deep learning model and need to tune batch size and epochs to fix training stability/overfitting.",
+    "explanation_snippet": "Increase the batch size and decrease the number of epochs to stabilize updates and control training iterations.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q1-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 2,
+    "domain": "ML Model and Foundation Model (FM) Development",
+    "question_snippet": "You are training a deep learning model and need to tune batch size and epochs to fix training stability/overfitting.",
+    "explanation_snippet": "Increase the batch size and decrease the number of epochs to stabilize updates and control training iterations.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q1-i2.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 4,
+    "domain": "Data Preparation for ML and AI",
+    "question_snippet": "You are preparing a dataset using SageMaker Data Wrangler and need to isolate specific rows by categorical value.",
+    "explanation_snippet": "Use the Filter transform in SageMaker Data Wrangler to filter rows matching specific column values (e.g., male/female).",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q48-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 5,
+    "domain": "Operating, Monitoring, and Securing ML and AI Solutions",
+    "question_snippet": "You are an MLOps Engineer running multiple ML workloads on AWS and want to lower HPO compute cost.",
+    "explanation_snippet": "Use Managed Spot Instances for hyperparameter tuning jobs where interruptions can be tolerated to save up to 90% cost.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q24-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 10,
+    "domain": "ML Model and Foundation Model (FM) Development",
+    "question_snippet": "You are building a deep learning recommendation model using TensorFlow and want minimal infrastructure management on SageMaker.",
+    "explanation_snippet": "Use SageMaker Script Mode with the pre-built TensorFlow container and upload your training script to S3.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q8-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 14,
+    "domain": "Operating, Monitoring, and Securing ML and AI Solutions",
+    "question_snippet": "You are a DevOps engineer troubleshooting end-to-end latency in a serverless ML application (API Gateway + Lambda + SageMaker).",
+    "explanation_snippet": "Use AWS X-Ray for distributed tracing across services combined with Amazon CloudWatch Lambda Insights to pinpoint latency bottlenecks.",
+    "img_url": "https://docs.aws.amazon.com/images/xray/latest/devguide/images/xray-get-started.png",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 14,
+    "domain": "Operating, Monitoring, and Securing ML and AI Solutions",
+    "question_snippet": "You are a DevOps engineer troubleshooting end-to-end latency in a serverless ML application (API Gateway + Lambda + SageMaker).",
+    "explanation_snippet": "Use AWS X-Ray for distributed tracing across services combined with Amazon CloudWatch Lambda Insights to pinpoint latency bottlenecks.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q35-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 19,
+    "domain": "Operating, Monitoring, and Securing ML and AI Solutions",
+    "question_snippet": "You are managing a fraud detection model on SageMaker and must audit API calls and alert on unauthorized endpoint changes.",
+    "explanation_snippet": "Enable AWS CloudTrail to log SageMaker API calls (CreateTrainingJob, UpdateEndpoint) and use CloudWatch Alarms for unauthorized activity.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q36-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 20,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "You are an ML engineer at a logistics company serving route, maintenance, and demand models together at lower cost.",
+    "explanation_snippet": "Use a Multi-Model Endpoint (MME) on SageMaker to dynamically load and serve multiple models on shared instances.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q22-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 21,
+    "domain": "Operating, Monitoring, and Securing ML and AI Solutions",
+    "question_snippet": "You are responsible for optimizing instance type, cost, and latency for a SageMaker endpoint.",
+    "explanation_snippet": "Use SageMaker Inference Recommender to run load tests across instance types and select the best cost-performance configuration.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q41-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 21,
+    "domain": "Operating, Monitoring, and Securing ML and AI Solutions",
+    "question_snippet": "You are responsible for optimizing instance type, cost, and latency for a SageMaker endpoint.",
+    "explanation_snippet": "Use SageMaker Inference Recommender to run load tests across instance types and select the best cost-performance configuration.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q41-i2.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 22,
+    "domain": "Operating, Monitoring, and Securing ML and AI Solutions",
+    "question_snippet": "You are a senior project manager tracking and attributing AWS spend across multiple ML projects.",
+    "explanation_snippet": "Implement cost allocation resource tagging across SageMaker, S3, and Lambda and filter/analyze spend using AWS Cost Explorer.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q38-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 24,
+    "domain": "ML Model and Foundation Model (FM) Development",
+    "question_snippet": "You are building a large-scale deep learning image classifier for autonomous vehicles requiring faster training.",
+    "explanation_snippet": "Implement Distributed Training across multiple GPU instances to parallelize data/model training and cut total training time.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q6-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 28,
+    "domain": "Data Preparation for ML and AI",
+    "question_snippet": "You are developing a credit card fraud model and need a disciplined dataset splitting workflow without leakage.",
+    "explanation_snippet": "Split data into three distinct sets: Training set, Validation set (for hyperparameter tuning), and Test set (unseen final evaluation).",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q16-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 29,
+    "domain": "ML Model and Foundation Model (FM) Development",
+    "question_snippet": "Compare techniques for improving Foundation Model (FM) performance (Fine-tuning vs RAG).",
+    "explanation_snippet": "Fine-tuning updates FM weights, whereas Retrieval-Augmented Generation (RAG) retrieves external context without changing FM weights.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q51-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 29,
+    "domain": "ML Model and Foundation Model (FM) Development",
+    "question_snippet": "Compare techniques for improving Foundation Model (FM) performance (Fine-tuning vs RAG).",
+    "explanation_snippet": "Fine-tuning updates FM weights, whereas Retrieval-Augmented Generation (RAG) retrieves external context without changing FM weights.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q51-i2.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 34,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "A fintech company fine-tuned an open-source LLM externally and wants serverless invocation via Bedrock APIs.",
+    "explanation_snippet": "Use Amazon Bedrock Custom Model Import with On-Demand inference so applications invoke the imported custom weights via Bedrock APIs.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q56-i2.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 34,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "A fintech company fine-tuned an open-source LLM externally and wants serverless invocation via Bedrock APIs.",
+    "explanation_snippet": "Use Amazon Bedrock Custom Model Import with On-Demand inference so applications invoke the imported custom weights via Bedrock APIs.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q56-i3.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 35,
+    "domain": "Operating, Monitoring, and Securing ML and AI Solutions",
+    "question_snippet": "You are a Cloud Financial Manager analyzing historical AWS ML spending and forecasting future budget.",
+    "explanation_snippet": "Use AWS Cost Explorer to inspect historical cost patterns, spot trends, and forecast future AWS ML expenditure.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q37-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 42,
+    "domain": "ML Model and Foundation Model (FM) Development",
+    "question_snippet": "You are building personalized e-commerce product recommendations on sparse user-item interactions.",
+    "explanation_snippet": "Use Factorization Machines (FM) algorithm to capture pairwise feature interactions for collaborative filtering on sparse matrices.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q4-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 43,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "You are deploying a new customer churn model version into production with zero downtime and instant rollback.",
+    "explanation_snippet": "Use Blue/Green deployment with traffic shifting to test the new variant in parallel and roll back safely if errors occur.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q18-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 52,
+    "domain": "Operating, Monitoring, and Securing ML and AI Solutions",
+    "question_snippet": "You are comparing two recommendation model variants in production using live user engagement.",
+    "explanation_snippet": "Run A/B testing via production variants, splitting live user traffic and aggregating CTR/engagement metrics in CloudWatch.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q33-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 57,
+    "domain": "ML Model and Foundation Model (FM) Development",
+    "question_snippet": "You are updating a product recommendation model to handle overfitting, catastrophic forgetting, and sparse features.",
+    "explanation_snippet": "Combine Early Stopping, incremental Transfer Learning to preserve prior knowledge, and L1 Regularization for sparsity.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q9-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 57,
+    "domain": "ML Model and Foundation Model (FM) Development",
+    "question_snippet": "You are updating a product recommendation model to handle overfitting, catastrophic forgetting, and sparse features.",
+    "explanation_snippet": "Combine Early Stopping, incremental Transfer Learning to preserve prior knowledge, and L1 Regularization for sparsity.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q9-i2.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 65,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "You are deploying containerized healthcare ML models at scale with automated CI/CD updates.",
+    "explanation_snippet": "Store container images in Amazon ECR, orchestrate inference workloads on Amazon EKS, and automate releases with AWS CodePipeline.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q28-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 69,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "You are deploying a real-time SageMaker application that must scale instances automatically with traffic.",
+    "explanation_snippet": "Configure SageMaker Endpoint Auto Scaling with target tracking policies (and MME diagram reference where applicable).",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q2-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 69,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "You are deploying a real-time SageMaker application that must scale instances automatically with traffic.",
+    "explanation_snippet": "Multi-Model Endpoints (MME) architecture reference for dynamic model caching and instance sharing on SageMaker.",
+    "img_url": "https://docs.aws.amazon.com/images/sagemaker/latest/dg/images/multi-model-endpoints-diagram.png",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 71,
+    "domain": "ML Model and Foundation Model (FM) Development",
+    "question_snippet": "You are working on an imbalanced binary classification healthcare model balancing FP and FN.",
+    "explanation_snippet": "Use F1 Score (harmonic mean of Precision and Recall) to balance false positives and false negatives.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q13-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 71,
+    "domain": "ML Model and Foundation Model (FM) Development",
+    "question_snippet": "You are working on an imbalanced binary classification healthcare model balancing FP and FN.",
+    "explanation_snippet": "Use F1 Score (harmonic mean of Precision and Recall) to balance false positives and false negatives.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q13-i2.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 75,
+    "domain": "ML Model and Foundation Model (FM) Development",
+    "question_snippet": "You are building a tabular disease-diagnosis model needing strong accuracy and feature importance interpretability.",
+    "explanation_snippet": "Use XGBoost tree-based gradient boosting for high tabular accuracy paired with built-in feature importance.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q3-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 81,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "You are deploying a lightweight ML model that scales automatically to zero with serverless API access.",
+    "explanation_snippet": "Package the lightweight model in AWS Lambda behind Amazon API Gateway for automatic scaling and real-time predictions.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q27-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 2",
+    "quiz_id": "6502005",
+    "question_num": 84,
+    "domain": "Data Preparation for ML and AI",
+    "question_snippet": "Business analysts without coding background need to prepare and featurize data visually on AWS.",
+    "explanation_snippet": "Use Amazon SageMaker Data Wrangler inside Amazon SageMaker Canvas for no-code visual data preparation and feature engineering.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt2-q57-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 3,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "Generate text descriptions for large uploaded customer product images with intermittent traffic.",
+    "explanation_snippet": "Create an Amazon SageMaker Asynchronous Inference endpoint + scaling policy triggered by AWS Lambda upon S3 upload.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q44-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 5,
+    "domain": "Operating, Monitoring, and Securing ML and AI Solutions",
+    "question_snippet": "Read KMS-encrypted genomic datasets in S3 from a SageMaker notebook instance.",
+    "explanation_snippet": "Attach an IAM role to the SageMaker notebook instance with s3:GetObject for S3 and kms:Decrypt permissions for the KMS key.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q34-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 8,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "Predict effectiveness of new drug compounds by automating preprocessing, transforms, and model training.",
+    "explanation_snippet": "Use Amazon SageMaker Pipelines to define and automate the entire end-to-end ML workflow.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q15-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 10,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "Deploy a daily sales forecasting ML model with predictable bursts and strict concurrency budget.",
+    "explanation_snippet": "Use Amazon SageMaker Serverless Inference endpoint with MaxConcurrency set to 1.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q36-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 10,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "Deploy a daily sales forecasting ML model with predictable bursts and strict concurrency budget.",
+    "explanation_snippet": "Use Amazon SageMaker Serverless Inference endpoint with MaxConcurrency set to 1.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q36-i2.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 12,
+    "domain": "Operating, Monitoring, and Securing ML and AI Solutions",
+    "question_snippet": "Securely store external API tokens used for data enrichment and automate periodic rotation.",
+    "explanation_snippet": "Store API tokens in AWS Secrets Manager and configure an AWS Lambda function to perform token rotation.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q37-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 19,
+    "domain": "Data Preparation for ML and AI",
+    "question_snippet": "Aggregate real-time clickstream data from Kinesis Data Streams at 1-minute intervals with minimal ops.",
+    "explanation_snippet": "Use Amazon Managed Service for Apache Flink (or Firehose + Lambda 1-min buffer) to aggregate streams and write to S3.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q31-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 19,
+    "domain": "Data Preparation for ML and AI",
+    "question_snippet": "Aggregate real-time clickstream data from Kinesis Data Streams at 1-minute intervals with minimal ops.",
+    "explanation_snippet": "Use Amazon Managed Service for Apache Flink (or Firehose + Lambda 1-min buffer) to aggregate streams and write to S3.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q31-i2.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 21,
+    "domain": "ML Model and Foundation Model (FM) Development",
+    "question_snippet": "Use computer vision to verify authorized hospital staff entering/exiting secure operating rooms.",
+    "explanation_snippet": "Use Amazon Rekognition to create a face collection for authorized personnel and match incoming faces.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q32-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 23,
+    "domain": "Operating, Monitoring, and Securing ML and AI Solutions",
+    "question_snippet": "Safely test a new recommendation model variant on a fraction of live traffic before full rollout.",
+    "explanation_snippet": "Use SageMaker production variants (weight 0.2 for new variant) and monitor invocations/latency in CloudWatch.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q50-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 27,
+    "domain": "Data Preparation for ML and AI",
+    "question_snippet": "Detect and redact PII/sensitive data stored in Amazon S3 for a hybrid ML workflow.",
+    "explanation_snippet": "Use Amazon Macie to identify sensitive data in S3 and trigger an AWS Lambda function to remediate/remove PII.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q4-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 28,
+    "domain": "Data Preparation for ML and AI",
+    "question_snippet": "Allow analysts to query Amazon Redshift transactional tables while hiding sensitive PII columns.",
+    "explanation_snippet": "Implement Amazon Redshift Dynamic Data Masking (DDM) policies to obfuscate sensitive columns dynamically.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q20-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 28,
+    "domain": "Data Preparation for ML and AI",
+    "question_snippet": "Allow analysts to query Amazon Redshift transactional tables while hiding sensitive PII columns.",
+    "explanation_snippet": "Implement Amazon Redshift Dynamic Data Masking (DDM) policies to obfuscate sensitive columns dynamically.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q20-i2.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 31,
+    "domain": "ML Model and Foundation Model (FM) Development",
+    "question_snippet": "Make an Amazon Bedrock customer service LLM chatbot produce consistent, deterministic answers.",
+    "explanation_snippet": "Lower the Temperature and decrease Top-K parameters in Bedrock inference settings to constrain token randomness.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q10-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 32,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "Deploy a custom daily demand-forecasting model with predictable spikes while avoiding cold starts.",
+    "explanation_snippet": "Deploy using Amazon SageMaker Serverless Inference with Provisioned Concurrency.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q46-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 35,
+    "domain": "Operating, Monitoring, and Securing ML and AI Solutions",
+    "question_snippet": "Enforce scalable attribute-based fine-grained access control over media analytics tables in Data Lake.",
+    "explanation_snippet": "Use AWS Lake Formation tag-based access control (LF-TBAC) assigning tags to data and analyst IAM roles.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q17-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 38,
+    "domain": "Operating, Monitoring, and Securing ML and AI Solutions",
+    "question_snippet": "Track SageMaker Studio PoC spend per developer and alert when budget thresholds are breached.",
+    "explanation_snippet": "Tag SageMaker Domain user profiles and configure AWS Budgets alerts filtered by those cost allocation tags.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q62-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 38,
+    "domain": "Operating, Monitoring, and Securing ML and AI Solutions",
+    "question_snippet": "Track SageMaker Studio PoC spend per developer and alert when budget thresholds are breached.",
+    "explanation_snippet": "Tag SageMaker Domain user profiles and configure AWS Budgets alerts filtered by those cost allocation tags.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q62-i2.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 52,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "Define infrastructure in Python/TypeScript IaC and deploy containerized ML microservices on Kubernetes.",
+    "explanation_snippet": "Use AWS CDK for high-level programming IaC and deploy containerized microservices using Amazon EKS.",
+    "img_url": "https://docs.aws.amazon.com/images/cdk/v2/guide/images/AppStacks.png",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 52,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "Define infrastructure in Python/TypeScript IaC and deploy containerized ML microservices on Kubernetes.",
+    "explanation_snippet": "Use AWS CDK for high-level programming IaC and deploy containerized microservices using Amazon EKS.",
+    "img_url": "https://docs.aws.amazon.com/images/eks/latest/userguide/images/what-is-eks.png",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 57,
+    "domain": "Data Preparation for ML and AI",
+    "question_snippet": "Mask PII fields in tabular patient readmission datasets before preparing transformations.",
+    "explanation_snippet": "Use Amazon Comprehend (PII detection/redaction) integrated with Amazon SageMaker Data Wrangler.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q54-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 59,
+    "domain": "Data Preparation for ML and AI",
+    "question_snippet": "Optimize S3 streaming log storage for fast ML queries and lower archival cost over time.",
+    "explanation_snippet": "Partition S3 objects by year/month/day prefixes and configure S3 Lifecycle policies to transition older logs.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q59-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 62,
+    "domain": "Operating, Monitoring, and Securing ML and AI Solutions",
+    "question_snippet": "Right-size over-provisioned containerized ML compute instances based on historical utilization.",
+    "explanation_snippet": "Use AWS Compute Optimizer to analyze historical compute metrics and recommend optimal instance sizes.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q51-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 65,
+    "domain": "Data Preparation for ML and AI",
+    "question_snippet": "Apply identical z-score normalization from training data to real-time inference inputs without skew.",
+    "explanation_snippet": "Export the z-score normalization recipe from AWS Glue DataBrew and reuse the exact recipe during real-time inference.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q28-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 69,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "Migrate on-premises PyTorch training scripts to SageMaker with minimal code refactoring.",
+    "explanation_snippet": "Use Amazon SageMaker Script Mode with managed PyTorch containers to run existing scripts cleanly.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q27-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 75,
+    "domain": "Operating, Monitoring, and Securing ML and AI Solutions",
+    "question_snippet": "Explicitly block inbound traffic from a specific suspicious IP address to a SageMaker VPC subnet.",
+    "explanation_snippet": "Create/update a Network ACL (NACL) on the subnet with an explicit Deny rule for that IP address (Security Groups cannot deny).",
+    "img_url": "https://docs.aws.amazon.com/images/vpc/latest/userguide/images/network-acl.png",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 76,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "Minimize inter-node network latency during distributed deep learning training inside an Amazon VPC.",
+    "explanation_snippet": "Launch distributed training instances inside the same VPC subnet / placement to minimize network latency.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q25-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 76,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "Minimize inter-node network latency during distributed deep learning training inside an Amazon VPC.",
+    "explanation_snippet": "Launch distributed training instances inside the same VPC subnet / placement to minimize network latency.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q25-i2.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 78,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "Serve multiple scikit-learn disease-risk models cost-effectively behind a single inference endpoint.",
+    "explanation_snippet": "Use Amazon SageMaker Multi-Model Endpoints (MME) to host multiple scikit-learn models sharing one container/endpoint.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q33-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 78,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "Serve multiple scikit-learn disease-risk models cost-effectively behind a single inference endpoint.",
+    "explanation_snippet": "Use Amazon SageMaker Multi-Model Endpoints (MME) to host multiple scikit-learn models sharing one container/endpoint.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q33-i2.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 81,
+    "domain": "Data Preparation for ML and AI",
+    "question_snippet": "Merge multiple messy datasets, remove duplicates/nulls, and preprocess visually.",
+    "explanation_snippet": "Use Amazon SageMaker Data Wrangler to import, join/merge datasets, and apply cleaning transformations.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q38-i1.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 81,
+    "domain": "Data Preparation for ML and AI",
+    "question_snippet": "Merge multiple messy datasets, remove duplicates/nulls, and preprocess visually.",
+    "explanation_snippet": "Use Amazon SageMaker Data Wrangler to import, join/merge datasets, and apply cleaning transformations.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q38-i2.jpg",
+    "img_alt": ""
+  },
+  {
+    "test_name": "Practice Test 3",
+    "quiz_id": "6749283",
+    "question_num": 83,
+    "domain": "Deployment and Orchestration of ML and AI Workflows",
+    "question_snippet": "Automatically trigger a SageMaker Pipeline whenever a vendor uploads prepared training data to S3.",
+    "explanation_snippet": "Enable Amazon EventBridge notifications on the S3 bucket and target the SageMaker Pipeline via an EventBridge rule.",
+    "img_url": "https://assets-pt.media.datacumulus.com/aws-mla-pt/assets/pt3-q53-i1.jpg",
+    "img_alt": ""
+  }
+]

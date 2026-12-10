@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS MLA-C02 — Gallery Sơ đồ Kiến trúc Udemy (Offline)</title>
+<style>
+  :root {
+    --bg: #f8fafc; --surface: #ffffff; --surface2: #f1f5f9;
+    --text: #0f172a; --muted: #475569; --border: #e2e8f0;
+    --accent: #2563eb; --badge-bg: #dbeafe; --badge-tx: #1d4ed8;
+    --dom-bg: #ede9fe; --dom-tx: #6d28d9;
+    --shadow: 0 2px 10px rgba(15,23,42,0.07);
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120; --surface: #111827; --surface2: #1e293b;
+    --text: #f1f5f9; --muted: #94a3b8; --border: #334155;
+    --accent: #60a5fa; --badge-bg: #1e3a8a; --badge-tx: #93c5fd;
+    --dom-bg: #2e1065; --dom-tx: #c4b5fd;
+    --shadow: 0 4px 16px rgba(0,0,0,0.45);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 12px; box-shadow: var(--shadow);
+  }
+  .brand h1 { margin: 0; font-size: 1.15rem; }
+  .brand p { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .btn, .nav-link {
+    border: 1px solid var(--border); background: var(--surface2); color: var(--text);
+    padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
+    cursor: pointer; text-decoration: none; transition: all .15s;
+  }
+  .btn:hover, .nav-link:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .container { max-width: 1320px; margin: 0 auto; padding: 20px 24px 60px; }
+
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .search-input {
+    flex: 1 1 250px; padding: 8px 12px; border: 1px solid var(--border);
+    border-radius: 8px; background: var(--bg); color: var(--text); font-size: 0.88rem;
+  }
+  .dom-select {
+    padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text); font-size: 0.85rem; font-weight: 600;
+    max-width: 340px;
+  }
+  .count-label { font-size: 0.84rem; font-weight: 700; color: var(--muted); margin-left: auto; }
+
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px;
+  }
+  .g-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+    transition: transform .15s;
+  }
+  .g-card:hover { transform: translateY(-2px); }
+  .g-card.hidden { display: none; }
+  .thumb-wrap {
+    position: relative; background: #fff; border-bottom: 1px solid var(--border);
+    height: 220px; display: flex; align-items: center; justify-content: center;
+    cursor: zoom-in; overflow: hidden; padding: 8px;
+  }
+  .thumb-wrap img {
+    max-width: 100%; max-height: 100%; object-fit: contain; display: block;
+  }
+  .zoom-hint {
+    position: absolute; right: 8px; bottom: 8px; font-size: 0.72rem; font-weight: 700;
+    background: rgba(15,23,42,0.75); color: #fff; padding: 2px 8px; border-radius: 999px;
+    opacity: 0; transition: opacity .15s;
+  }
+  .thumb-wrap:hover .zoom-hint { opacity: 1; }
+  .g-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .g-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .badge-ref {
+    font-size: 0.76rem; font-weight: 800; padding: 2px 8px; border-radius: 6px;
+    background: var(--badge-bg); color: var(--badge-tx);
+  }
+  .badge-size { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+  .g-domain {
+    font-size: 0.74rem; font-weight: 700; color: var(--dom-tx); background: var(--dom-bg);
+    padding: 2px 8px; border-radius: 6px; width: fit-content;
+  }
+  .g-q, .g-exp { margin: 0; font-size: 0.83rem; }
+  .g-q { color: var(--muted); }
+
+  /* Lightbox Modal */
+  .modal {
+    position: fixed; inset: 0; z-index: 100; background: rgba(2,6,23,0.88);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal.open { display: flex; }
+  .modal-inner {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    max-width: 1120px; width: 100%; max-height: 92vh; display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-head {
+    padding: 10px 16px; border-bottom: 1px solid var(--border); display: flex;
+    justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .modal-img-box {
+    background: #fff; flex: 1; overflow: auto; display: flex; align-items: center;
+    justify-content: center; padding: 16px; min-height: 300px;
+  }
+  .modal-img-box img { max-width: 100%; max-height: 66vh; object-fit: contain; }
+  .modal-foot {
+    padding: 12px 16px; border-top: 1px solid var(--border); font-size: 0.86rem;
+    background: var(--surface2);
+  }
+  .modal-foot p { margin: 4px 0; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>AWS MLA-C02 — Gallery Sơ đồ Kiến trúc Udemy (100% Offline)</h1>
+    <p>98 sơ đồ duy nhất lưu cục bộ từ Practice Test #1, #2 &amp; #3 (Maarek) · Click ảnh để phóng to</p>
+  </div>
+  <div class="actions">
+    <a class="nav-link" href="MLA-C02_Services_Diagram.html">Sơ đồ Services</a>
+    <a class="nav-link" href="MLA-C02_Services_Diagram.html#/algorithms">Thuật toán &amp; Công thức</a>
+    <a class="nav-link" href="MLA-C02_Study_Hub.html">Study Hub</a>
+    <a class="nav-link" href="Official_Docs_Part1_ExamGuide_GenAI.html">Docs Part 1</a>
+    <a class="nav-link" href="Official_Docs_Part2_SageMaker_Data_SecOps.html">Docs Part 2</a>
+    <button class="btn" id="themeBtn" type="button">Dark Mode</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="controls">
+    <button class="btn filter-test active" data-test="all">Tất cả (98)</button><button class="btn filter-test" data-test="Practice Test 1">Practice Test 1 (33)</button><button class="btn filter-test" data-test="Practice Test 2">Practice Test 2 (32)</button><button class="btn filter-test" data-test="Practice Test 3">Practice Test 3 (33)</button>
+    <select id="domainSelect" class="dom-select">
+      <option value="all">Tất cả Domain (4)</option><option value="Data Preparation for ML and AI">Data Preparation for ML and AI</option><option value="Deployment and Orchestration of ML and AI Workflows">Deployment and Orchestration of ML and AI Workflows</option><option value="ML Model and Foundation Model (FM) Development">ML Model and Foundation Model (FM) Development</option><option value="Operating, Monitoring, and Securing ML and AI Solutions">Operating, Monitoring, and Securing ML and AI Solutions</option>
+    </select>
+    <input type="text" id="gallerySearch" class="search-input" placeholder="Tìm dịch vụ, thuật toán, từ khóa (VD: SageMaker, Spot, Flink, Bedrock, Canary...)">
+    <span class="count-label" id="countLabel">Hiển thị 98 / 98 sơ đồ</span>
+  </div>
+
+  <div class="grid" id="galleryGrid">
+    <article class="g-card" data-idx="0" data-tests="Practice Test 1" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q4">
+        <img src="Udemy_Diagrams/images/pt1_q04_01.png" alt="Test #1 Q4" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q4</span>
+          <span class="badge-size">326.4 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> A healthcare company is building an AI application to predict patient readmission rates using Amazon SageMaker. The application must minimize training startup latency.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Enable SageMaker Warm Pools to reuse training instances between jobs. Amazon SageMaker Warm Pools allow reuse of ML compute infrastructure between consecutive training jobs.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="1" data-tests="Practice Test 1" data-domain="ML Model and Foundation Model (FM) Development">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q5">
+        <img src="Udemy_Diagrams/images/pt1_q05_01.png" alt="Test #1 Q5" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q5</span>
+          <span class="badge-size">572.2 KB</span>
+        </div>
+        <div class="g-domain">ML Model and Foundation Model (FM) Development</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are a Data Scientist working for an e-commerce company developing a machine learning model to predict customer purchase behavior.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Evaluate the model using the confusion matrix (TP, FP, TN, FN) allowing calculation of precision, recall, F1, and additional classification metrics.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="2" data-tests="Practice Test 1" data-domain="ML Model and Foundation Model (FM) Development">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q5">
+        <img src="Udemy_Diagrams/images/pt1_q05_02.png" alt="Test #1 Q5" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q5</span>
+          <span class="badge-size">563.3 KB</span>
+        </div>
+        <div class="g-domain">ML Model and Foundation Model (FM) Development</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are a Data Scientist working for an e-commerce company developing a machine learning model to predict customer purchase behavior.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Evaluate the model using the confusion matrix (TP, FP, TN, FN) allowing calculation of precision, recall, F1, and additional classification metrics.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="3" data-tests="Practice Test 1" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q7">
+        <img src="Udemy_Diagrams/images/pt1_q07_01.png" alt="Test #1 Q7" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q7</span>
+          <span class="badge-size">373.8 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are working as a machine learning engineer for a startup that provides image recognition services with intermittent spikes.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon SageMaker Serverless Inference that minimizes costs during low-traffic periods while managing infrequent spikes of requests efficiently.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="4" data-tests="Practice Test 1" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q7">
+        <img src="Udemy_Diagrams/images/pt1_q07_02.png" alt="Test #1 Q7" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q7</span>
+          <span class="badge-size">394.3 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are working as a machine learning engineer for a startup that provides image recognition services with intermittent spikes.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon SageMaker Serverless Inference that minimizes costs during low-traffic periods while managing infrequent spikes of requests efficiently.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="5" data-tests="Practice Test 1" data-domain="ML Model and Foundation Model (FM) Development">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q9">
+        <img src="Udemy_Diagrams/images/pt1_q09_01.png" alt="Test #1 Q9" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q9</span>
+          <span class="badge-size">559.2 KB</span>
+        </div>
+        <div class="g-domain">ML Model and Foundation Model (FM) Development</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are a data scientist at an insurance company developing a machine learning model to predict the likelihood of claims being approved/fraudulent.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Conditional Demographic Disparity (CDD) evaluates disparity in positive prediction rates across demographic groups conditioned on a feature like income.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="6" data-tests="Practice Test 1" data-domain="Data Preparation for ML and AI">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q14">
+        <img src="Udemy_Diagrams/images/pt1_q14_01.png" alt="Test #1 Q14" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q14</span>
+          <span class="badge-size">359.1 KB</span>
+        </div>
+        <div class="g-domain">Data Preparation for ML and AI</div>
+        <p class="g-q"><strong>Tình huống:</strong> A healthcare company is building a predictive model to identify high-risk patients for hospital readmission with imbalanced classes.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon SageMaker Data Wrangler&#x27;s &#x27;balance data&#x27; operation (oversample minority class / SMOTE) to resolve class imbalance.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="7" data-tests="Practice Test 1" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q18">
+        <img src="Udemy_Diagrams/images/pt1_q18_01.png" alt="Test #1 Q18" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q18</span>
+          <span class="badge-size">406.2 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are a data scientist at a retail company responsible for deploying a machine learning model predicting customer purchase behavior in real time.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Deploy using Amazon SageMaker real-time hosting with an auto-scaling endpoint to automatically adjust instance count based on traffic demand.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="8" data-tests="Practice Test 1" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q21">
+        <img src="Udemy_Diagrams/images/pt1_q21_01.png" alt="Test #1 Q21" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q21</span>
+          <span class="badge-size">302.1 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are an ML engineer at an e-commerce company tasked with automating provisioning of an automated recommendation system across stacks.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use AWS CloudFormation with nested stacks to automate provisioning of SageMaker, EC2, and RDS resources with cross-stack outputs/inputs.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="9" data-tests="Practice Test 1" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q22">
+        <img src="Udemy_Diagrams/images/pt1_q22_01.png" alt="Test #1 Q22" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q22</span>
+          <span class="badge-size">555.1 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are an ML Engineer working for a healthcare company using a machine learning model to recommend personalized treatment plans.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon SageMaker versioning and deploy the new model version in a canary release redirecting a small percentage of traffic initially.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="10" data-tests="Practice Test 1" data-domain="Operating, Monitoring, and Securing ML and AI Solutions">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q24">
+        <img src="Udemy_Diagrams/images/pt1_q24_01.png" alt="Test #1 Q24" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q24</span>
+          <span class="badge-size">432.8 KB</span>
+        </div>
+        <div class="g-domain">Operating, Monitoring, and Securing ML and AI Solutions</div>
+        <p class="g-q"><strong>Tình huống:</strong> A retail company deployed an ML model using Amazon SageMaker to forecast product demand and needs API invocation threshold alerts.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon CloudWatch to monitor API call metrics for the SageMaker endpoint and configure alarms to send notifications via Amazon SNS.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="11" data-tests="Practice Test 1" data-domain="Operating, Monitoring, and Securing ML and AI Solutions">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q30">
+        <img src="Udemy_Diagrams/images/pt1_q30_01.png" alt="Test #1 Q30" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q30</span>
+          <span class="badge-size">383.3 KB</span>
+        </div>
+        <div class="g-domain">Operating, Monitoring, and Securing ML and AI Solutions</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are an ML engineer tasked with training a deep learning model on a large, computationally intensive dataset while lowering cost.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon SageMaker Managed Spot Training to dynamically allocate Spot Instances, automatically resuming interrupted jobs via S3 checkpoints.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="12" data-tests="Practice Test 1" data-domain="ML Model and Foundation Model (FM) Development">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q32">
+        <img src="Udemy_Diagrams/images/pt1_q32_01.png" alt="Test #1 Q32" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q32</span>
+          <span class="badge-size">744.4 KB</span>
+        </div>
+        <div class="g-domain">ML Model and Foundation Model (FM) Development</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are an ML engineer at a telecommunications company developing a predictive maintenance model on unlabeled sensor streams.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Random Cut Forest (RCF) unsupervised algorithm to detect anomalies in sensor data indicating impending equipment failures.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="13" data-tests="Practice Test 1" data-domain="Data Preparation for ML and AI">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q35">
+        <img src="Udemy_Diagrams/images/pt1_q35_01.png" alt="Test #1 Q35" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q35</span>
+          <span class="badge-size">836.1 KB</span>
+        </div>
+        <div class="g-domain">Data Preparation for ML and AI</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are a data scientist at a healthcare startup starting an ML project to predict likelihood of patient readmission.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Conduct exploratory data analysis (EDA) to understand distributions, missing values, and class imbalance before determining ML feasibility.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="14" data-tests="Practice Test 1" data-domain="Data Preparation for ML and AI">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q37 · Test #1 Q38">
+        <img src="Udemy_Diagrams/images/pt1_q37_01.png" alt="Test #1 Q37 · Test #1 Q38" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q37 · Test #1 Q38</span>
+          <span class="badge-size">57.2 KB</span>
+        </div>
+        <div class="g-domain">Data Preparation for ML and AI</div>
+        <p class="g-q"><strong>Tình huống:</strong> A marketing analytics company is building a customer segmentation model requiring encoding and standardization.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon SageMaker Data Wrangler to preprocess data: one-hot encoding categorical features and standardizing numerical features.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="15" data-tests="Practice Test 1" data-domain="Data Preparation for ML and AI">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q37">
+        <img src="Udemy_Diagrams/images/pt1_q37_02.png" alt="Test #1 Q37" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q37</span>
+          <span class="badge-size">86.8 KB</span>
+        </div>
+        <div class="g-domain">Data Preparation for ML and AI</div>
+        <p class="g-q"><strong>Tình huống:</strong> A marketing analytics company is building a customer segmentation model requiring encoding and standardization.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon SageMaker Data Wrangler to inspect data quality insights report and preprocess features visually.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="16" data-tests="Practice Test 1" data-domain="ML Model and Foundation Model (FM) Development">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q39">
+        <img src="Udemy_Diagrams/images/pt1_q39_01.png" alt="Test #1 Q39" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q39</span>
+          <span class="badge-size">601.0 KB</span>
+        </div>
+        <div class="g-domain">ML Model and Foundation Model (FM) Development</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are a data scientist at a credit risk company needing both local per-instance and global model explainability.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Shapley values provide local explanation quantifying each feature&#x27;s contribution for a specific instance, while PDP provides global explanation.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="17" data-tests="Practice Test 1" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q40">
+        <img src="Udemy_Diagrams/images/pt1_q40_01.png" alt="Test #1 Q40" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q40</span>
+          <span class="badge-size">810.2 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are an ML engineer responsible for developing and deploying an end-to-end automated ML workflow on SageMaker.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Implement the entire ML workflow using Amazon SageMaker Pipelines for integrated orchestration of processing, training, tuning, and deployment.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="18" data-tests="Practice Test 1" data-domain="Data Preparation for ML and AI">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q45">
+        <img src="Udemy_Diagrams/images/pt1_q45_01.png" alt="Test #1 Q45" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q45</span>
+          <span class="badge-size">1380.6 KB</span>
+        </div>
+        <div class="g-domain">Data Preparation for ML and AI</div>
+        <p class="g-q"><strong>Tình huống:</strong> A retail company trained an ML model on SageMaker to detect damaged products from warehouse surveillance images under varying quality.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use SageMaker Data Wrangler&#x27;s corrupt image transform to preprocess training data by simulating image quality variations for robustness.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="19" data-tests="Practice Test 1" data-domain="Operating, Monitoring, and Securing ML and AI Solutions">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q46">
+        <img src="Udemy_Diagrams/images/pt1_q46_01.png" alt="Test #1 Q46" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q46</span>
+          <span class="badge-size">686.1 KB</span>
+        </div>
+        <div class="g-domain">Operating, Monitoring, and Securing ML and AI Solutions</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are a data scientist at a financial institution monitoring a deployed loan default model for distribution shifts.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Implement continuous monitoring of input features and predictions with statistical tests (SageMaker Model Monitor) to trigger alerts on drift.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="20" data-tests="Practice Test 1" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q48">
+        <img src="Udemy_Diagrams/images/pt1_q48_01.png" alt="Test #1 Q48" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q48</span>
+          <span class="badge-size">275.7 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> A healthcare company developed multiple ML models that need centralized versioning and cross-account sharing.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use SageMaker Model Registry to create model package groups and configure cross-account access via resource-based IAM policies.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="21" data-tests="Practice Test 1" data-domain="ML Model and Foundation Model (FM) Development">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q49">
+        <img src="Udemy_Diagrams/images/pt1_q49_01.png" alt="Test #1 Q49" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q49</span>
+          <span class="badge-size">416.4 KB</span>
+        </div>
+        <div class="g-domain">ML Model and Foundation Model (FM) Development</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are a data scientist combining predictions from logistic regression, decision trees, and SVM for credit risk.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Apply Stacking ensemble, feeding base models&#x27; predictions as inputs to a meta-model (e.g., Random Forest) for the final prediction.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="22" data-tests="Practice Test 1" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q63">
+        <img src="Udemy_Diagrams/images/pt1_q63_01.png" alt="Test #1 Q63" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q63</span>
+          <span class="badge-size">532.9 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are an ML Engineer at a large retail company deploying real-time product recommendations.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Deploy using Amazon SageMaker Real-Time Inference endpoints for low-latency, high-availability managed infrastructure.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="23" data-tests="Practice Test 1" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q64">
+        <img src="Udemy_Diagrams/images/pt1_q64_01.png" alt="Test #1 Q64" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q64</span>
+          <span class="badge-size">442.6 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are an ML engineer scaling a SageMaker real-time recommendation endpoint based on traffic.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use a Target Tracking scaling policy adjusting endpoint instance count automatically based on InvocationsPerInstance or CPU utilization.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="24" data-tests="Practice Test 1" data-domain="Data Preparation for ML and AI">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q69">
+        <img src="Udemy_Diagrams/images/pt1_q69_01.png" alt="Test #1 Q69" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q69</span>
+          <span class="badge-size">357.0 KB</span>
+        </div>
+        <div class="g-domain">Data Preparation for ML and AI</div>
+        <p class="g-q"><strong>Tình huống:</strong> A financial services company builds a churn model needing centralized governance across S3 and on-premises PostgreSQL.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use AWS Lake Formation to centrally aggregate, govern, and manage fine-grained access to data lake tables.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="25" data-tests="Practice Test 1" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q71">
+        <img src="Udemy_Diagrams/images/pt1_q71_01.png" alt="Test #1 Q71" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q71</span>
+          <span class="badge-size">292.0 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are an ML engineer at a startup developing an e-commerce recommendation engine with periodic training and dynamic traffic.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use on-demand instances for flexible training and provisioned auto-scaling inference instances to handle varying traffic while controlling cost.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="26" data-tests="Practice Test 1" data-domain="Operating, Monitoring, and Securing ML and AI Solutions">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q72">
+        <img src="Udemy_Diagrams/images/pt1_q72_01.png" alt="Test #1 Q72" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q72</span>
+          <span class="badge-size">269.3 KB</span>
+        </div>
+        <div class="g-domain">Operating, Monitoring, and Securing ML and AI Solutions</div>
+        <p class="g-q"><strong>Tình huống:</strong> A pharmaceutical company uses SageMaker for drug discovery and needs DAG visualization plus full audit lineage.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use SageMaker Pipelines for DAG orchestration combined with SageMaker ML Lineage Tracking for compliance auditing.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="27" data-tests="Practice Test 1" data-domain="ML Model and Foundation Model (FM) Development">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q73">
+        <img src="Udemy_Diagrams/images/pt1_q73_01.png" alt="Test #1 Q73" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q73</span>
+          <span class="badge-size">363.0 KB</span>
+        </div>
+        <div class="g-domain">ML Model and Foundation Model (FM) Development</div>
+        <p class="g-q"><strong>Tình huống:</strong> A global e-commerce company trained a custom Amazon Comprehend sentiment model in Account A and needs it in Account B.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon Comprehend ImportModel API in Account B with a resource-based IAM policy configured in Account A.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="28" data-tests="Practice Test 1" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q76">
+        <img src="Udemy_Diagrams/images/pt1_q76_01.png" alt="Test #1 Q76" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q76</span>
+          <span class="badge-size">437.2 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are an ML Engineer at a logistics company serving multiple route-optimization models cost-effectively in real time.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon SageMaker Multi-Model Endpoints (MME) to host multiple models on shared instances and reduce inference cost.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="29" data-tests="Practice Test 1" data-domain="ML Model and Foundation Model (FM) Development">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q77">
+        <img src="Udemy_Diagrams/images/pt1_q77_01.png" alt="Test #1 Q77" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q77</span>
+          <span class="badge-size">419.8 KB</span>
+        </div>
+        <div class="g-domain">ML Model and Foundation Model (FM) Development</div>
+        <p class="g-q"><strong>Tình huống:</strong> A logistics company is building a continuous delivery-time prediction model requiring a robust regression metric.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Mean Absolute Error (MAE) to measure average absolute prediction error for continuous regression targets.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="30" data-tests="Practice Test 1" data-domain="ML Model and Foundation Model (FM) Development">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q79">
+        <img src="Udemy_Diagrams/images/pt1_q79_01.png" alt="Test #1 Q79" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q79</span>
+          <span class="badge-size">486.3 KB</span>
+        </div>
+        <div class="g-domain">ML Model and Foundation Model (FM) Development</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are building a customer lifetime value (CLV) model on SageMaker and need smarter hyperparameter search.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Switch from Random Search to Bayesian Optimization in SageMaker HPO and narrow critical hyperparameter ranges.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="31" data-tests="Practice Test 1" data-domain="Operating, Monitoring, and Securing ML and AI Solutions">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q80">
+        <img src="Udemy_Diagrams/images/pt1_q80_01.png" alt="Test #1 Q80" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q80</span>
+          <span class="badge-size">718.3 KB</span>
+        </div>
+        <div class="g-domain">Operating, Monitoring, and Securing ML and AI Solutions</div>
+        <p class="g-q"><strong>Tình huống:</strong> A financial institution deployed a credit card fraud model on SageMaker whose accuracy degraded as customer behavior shifted.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Concept drift occurred: the relationship between input features and target labels changed over time.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="32" data-tests="Practice Test 1" data-domain="ML Model and Foundation Model (FM) Development">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #1 Q83">
+        <img src="Udemy_Diagrams/images/pt1_q83_01.png" alt="Test #1 Q83" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #1 Q83</span>
+          <span class="badge-size">402.4 KB</span>
+        </div>
+        <div class="g-domain">ML Model and Foundation Model (FM) Development</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are working on a medical image classification deep learning model showing overfitting on training data.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Combine data augmentation, early stopping to prevent overfitting, and model ensembling to improve generalization.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="33" data-tests="Practice Test 2" data-domain="ML Model and Foundation Model (FM) Development">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q2">
+        <img src="Udemy_Diagrams/images/pt2_q02_01.png" alt="Test #2 Q2" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q2</span>
+          <span class="badge-size">155.0 KB</span>
+        </div>
+        <div class="g-domain">ML Model and Foundation Model (FM) Development</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are training a deep learning model and need to tune batch size and epochs to fix training stability/overfitting.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Increase the batch size and decrease the number of epochs to stabilize updates and control training iterations.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="34" data-tests="Practice Test 2" data-domain="ML Model and Foundation Model (FM) Development">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q2">
+        <img src="Udemy_Diagrams/images/pt2_q02_02.png" alt="Test #2 Q2" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q2</span>
+          <span class="badge-size">271.9 KB</span>
+        </div>
+        <div class="g-domain">ML Model and Foundation Model (FM) Development</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are training a deep learning model and need to tune batch size and epochs to fix training stability/overfitting.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Increase the batch size and decrease the number of epochs to stabilize updates and control training iterations.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="35" data-tests="Practice Test 2" data-domain="Data Preparation for ML and AI">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q4">
+        <img src="Udemy_Diagrams/images/pt2_q04_01.jpg" alt="Test #2 Q4" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q4</span>
+          <span class="badge-size">123.7 KB</span>
+        </div>
+        <div class="g-domain">Data Preparation for ML and AI</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are preparing a dataset using SageMaker Data Wrangler and need to isolate specific rows by categorical value.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use the Filter transform in SageMaker Data Wrangler to filter rows matching specific column values (e.g., male/female).</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="36" data-tests="Practice Test 2" data-domain="Operating, Monitoring, and Securing ML and AI Solutions">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q5">
+        <img src="Udemy_Diagrams/images/pt2_q05_01.png" alt="Test #2 Q5" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q5</span>
+          <span class="badge-size">292.0 KB</span>
+        </div>
+        <div class="g-domain">Operating, Monitoring, and Securing ML and AI Solutions</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are an MLOps Engineer running multiple ML workloads on AWS and want to lower HPO compute cost.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Managed Spot Instances for hyperparameter tuning jobs where interruptions can be tolerated to save up to 90% cost.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="37" data-tests="Practice Test 2" data-domain="ML Model and Foundation Model (FM) Development">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q10">
+        <img src="Udemy_Diagrams/images/pt2_q10_01.png" alt="Test #2 Q10" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q10</span>
+          <span class="badge-size">840.5 KB</span>
+        </div>
+        <div class="g-domain">ML Model and Foundation Model (FM) Development</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are building a deep learning recommendation model using TensorFlow and want minimal infrastructure management on SageMaker.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use SageMaker Script Mode with the pre-built TensorFlow container and upload your training script to S3.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="38" data-tests="Practice Test 2" data-domain="Operating, Monitoring, and Securing ML and AI Solutions">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q14">
+        <img src="Udemy_Diagrams/images/pt2_q14_01.png" alt="Test #2 Q14" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q14</span>
+          <span class="badge-size">31.4 KB</span>
+        </div>
+        <div class="g-domain">Operating, Monitoring, and Securing ML and AI Solutions</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are a DevOps engineer troubleshooting end-to-end latency in a serverless ML application (API Gateway + Lambda + SageMaker).</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use AWS X-Ray for distributed tracing across services combined with Amazon CloudWatch Lambda Insights to pinpoint latency bottlenecks.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="39" data-tests="Practice Test 2" data-domain="Operating, Monitoring, and Securing ML and AI Solutions">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q14">
+        <img src="Udemy_Diagrams/images/pt2_q14_02.png" alt="Test #2 Q14" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q14</span>
+          <span class="badge-size">181.9 KB</span>
+        </div>
+        <div class="g-domain">Operating, Monitoring, and Securing ML and AI Solutions</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are a DevOps engineer troubleshooting end-to-end latency in a serverless ML application (API Gateway + Lambda + SageMaker).</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use AWS X-Ray for distributed tracing across services combined with Amazon CloudWatch Lambda Insights to pinpoint latency bottlenecks.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="40" data-tests="Practice Test 2" data-domain="Operating, Monitoring, and Securing ML and AI Solutions">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q19">
+        <img src="Udemy_Diagrams/images/pt2_q19_01.png" alt="Test #2 Q19" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q19</span>
+          <span class="badge-size">520.4 KB</span>
+        </div>
+        <div class="g-domain">Operating, Monitoring, and Securing ML and AI Solutions</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are managing a fraud detection model on SageMaker and must audit API calls and alert on unauthorized endpoint changes.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Enable AWS CloudTrail to log SageMaker API calls (CreateTrainingJob, UpdateEndpoint) and use CloudWatch Alarms for unauthorized activity.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="41" data-tests="Practice Test 2" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q20">
+        <img src="Udemy_Diagrams/images/pt2_q20_01.png" alt="Test #2 Q20" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q20</span>
+          <span class="badge-size">392.1 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are an ML engineer at a logistics company serving route, maintenance, and demand models together at lower cost.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use a Multi-Model Endpoint (MME) on SageMaker to dynamically load and serve multiple models on shared instances.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="42" data-tests="Practice Test 2" data-domain="Operating, Monitoring, and Securing ML and AI Solutions">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q21">
+        <img src="Udemy_Diagrams/images/pt2_q21_01.png" alt="Test #2 Q21" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q21</span>
+          <span class="badge-size">469.2 KB</span>
+        </div>
+        <div class="g-domain">Operating, Monitoring, and Securing ML and AI Solutions</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are responsible for optimizing instance type, cost, and latency for a SageMaker endpoint.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use SageMaker Inference Recommender to run load tests across instance types and select the best cost-performance configuration.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="43" data-tests="Practice Test 2" data-domain="Operating, Monitoring, and Securing ML and AI Solutions">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q21">
+        <img src="Udemy_Diagrams/images/pt2_q21_02.png" alt="Test #2 Q21" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q21</span>
+          <span class="badge-size">419.0 KB</span>
+        </div>
+        <div class="g-domain">Operating, Monitoring, and Securing ML and AI Solutions</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are responsible for optimizing instance type, cost, and latency for a SageMaker endpoint.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use SageMaker Inference Recommender to run load tests across instance types and select the best cost-performance configuration.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="44" data-tests="Practice Test 2" data-domain="Operating, Monitoring, and Securing ML and AI Solutions">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q22">
+        <img src="Udemy_Diagrams/images/pt2_q22_01.png" alt="Test #2 Q22" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q22</span>
+          <span class="badge-size">622.7 KB</span>
+        </div>
+        <div class="g-domain">Operating, Monitoring, and Securing ML and AI Solutions</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are a senior project manager tracking and attributing AWS spend across multiple ML projects.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Implement cost allocation resource tagging across SageMaker, S3, and Lambda and filter/analyze spend using AWS Cost Explorer.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="45" data-tests="Practice Test 2" data-domain="ML Model and Foundation Model (FM) Development">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q24">
+        <img src="Udemy_Diagrams/images/pt2_q24_01.png" alt="Test #2 Q24" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q24</span>
+          <span class="badge-size">704.5 KB</span>
+        </div>
+        <div class="g-domain">ML Model and Foundation Model (FM) Development</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are building a large-scale deep learning image classifier for autonomous vehicles requiring faster training.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Implement Distributed Training across multiple GPU instances to parallelize data/model training and cut total training time.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="46" data-tests="Practice Test 2" data-domain="Data Preparation for ML and AI">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q28">
+        <img src="Udemy_Diagrams/images/pt2_q28_01.png" alt="Test #2 Q28" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q28</span>
+          <span class="badge-size">493.1 KB</span>
+        </div>
+        <div class="g-domain">Data Preparation for ML and AI</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are developing a credit card fraud model and need a disciplined dataset splitting workflow without leakage.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Split data into three distinct sets: Training set, Validation set (for hyperparameter tuning), and Test set (unseen final evaluation).</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="47" data-tests="Practice Test 2" data-domain="ML Model and Foundation Model (FM) Development">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q29">
+        <img src="Udemy_Diagrams/images/pt2_q29_01.png" alt="Test #2 Q29" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q29</span>
+          <span class="badge-size">498.9 KB</span>
+        </div>
+        <div class="g-domain">ML Model and Foundation Model (FM) Development</div>
+        <p class="g-q"><strong>Tình huống:</strong> Compare techniques for improving Foundation Model (FM) performance (Fine-tuning vs RAG).</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Fine-tuning updates FM weights, whereas Retrieval-Augmented Generation (RAG) retrieves external context without changing FM weights.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="48" data-tests="Practice Test 2" data-domain="ML Model and Foundation Model (FM) Development">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q29">
+        <img src="Udemy_Diagrams/images/pt2_q29_02.png" alt="Test #2 Q29" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q29</span>
+          <span class="badge-size">214.7 KB</span>
+        </div>
+        <div class="g-domain">ML Model and Foundation Model (FM) Development</div>
+        <p class="g-q"><strong>Tình huống:</strong> Compare techniques for improving Foundation Model (FM) performance (Fine-tuning vs RAG).</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Fine-tuning updates FM weights, whereas Retrieval-Augmented Generation (RAG) retrieves external context without changing FM weights.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="49" data-tests="Practice Test 2" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q34">
+        <img src="Udemy_Diagrams/images/pt2_q34_01.png" alt="Test #2 Q34" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q34</span>
+          <span class="badge-size">321.0 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> A fintech company fine-tuned an open-source LLM externally and wants serverless invocation via Bedrock APIs.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon Bedrock Custom Model Import with On-Demand inference so applications invoke the imported custom weights via Bedrock APIs.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="50" data-tests="Practice Test 2" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q34">
+        <img src="Udemy_Diagrams/images/pt2_q34_02.png" alt="Test #2 Q34" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q34</span>
+          <span class="badge-size">348.5 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> A fintech company fine-tuned an open-source LLM externally and wants serverless invocation via Bedrock APIs.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon Bedrock Custom Model Import with On-Demand inference so applications invoke the imported custom weights via Bedrock APIs.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="51" data-tests="Practice Test 2" data-domain="Operating, Monitoring, and Securing ML and AI Solutions">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q35">
+        <img src="Udemy_Diagrams/images/pt2_q35_01.png" alt="Test #2 Q35" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q35</span>
+          <span class="badge-size">539.8 KB</span>
+        </div>
+        <div class="g-domain">Operating, Monitoring, and Securing ML and AI Solutions</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are a Cloud Financial Manager analyzing historical AWS ML spending and forecasting future budget.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use AWS Cost Explorer to inspect historical cost patterns, spot trends, and forecast future AWS ML expenditure.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="52" data-tests="Practice Test 2" data-domain="ML Model and Foundation Model (FM) Development">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q42">
+        <img src="Udemy_Diagrams/images/pt2_q42_01.png" alt="Test #2 Q42" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q42</span>
+          <span class="badge-size">744.4 KB</span>
+        </div>
+        <div class="g-domain">ML Model and Foundation Model (FM) Development</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are building personalized e-commerce product recommendations on sparse user-item interactions.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Factorization Machines (FM) algorithm to capture pairwise feature interactions for collaborative filtering on sparse matrices.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="53" data-tests="Practice Test 2" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q43">
+        <img src="Udemy_Diagrams/images/pt2_q43_01.png" alt="Test #2 Q43" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q43</span>
+          <span class="badge-size">555.1 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are deploying a new customer churn model version into production with zero downtime and instant rollback.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Blue/Green deployment with traffic shifting to test the new variant in parallel and roll back safely if errors occur.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="54" data-tests="Practice Test 2" data-domain="Operating, Monitoring, and Securing ML and AI Solutions">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q52">
+        <img src="Udemy_Diagrams/images/pt2_q52_01.png" alt="Test #2 Q52" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q52</span>
+          <span class="badge-size">528.1 KB</span>
+        </div>
+        <div class="g-domain">Operating, Monitoring, and Securing ML and AI Solutions</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are comparing two recommendation model variants in production using live user engagement.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Run A/B testing via production variants, splitting live user traffic and aggregating CTR/engagement metrics in CloudWatch.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="55" data-tests="Practice Test 2" data-domain="ML Model and Foundation Model (FM) Development">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q57">
+        <img src="Udemy_Diagrams/images/pt2_q57_01.png" alt="Test #2 Q57" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q57</span>
+          <span class="badge-size">171.1 KB</span>
+        </div>
+        <div class="g-domain">ML Model and Foundation Model (FM) Development</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are updating a product recommendation model to handle overfitting, catastrophic forgetting, and sparse features.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Combine Early Stopping, incremental Transfer Learning to preserve prior knowledge, and L1 Regularization for sparsity.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="56" data-tests="Practice Test 2" data-domain="ML Model and Foundation Model (FM) Development">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q57">
+        <img src="Udemy_Diagrams/images/pt2_q57_02.png" alt="Test #2 Q57" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q57</span>
+          <span class="badge-size">233.9 KB</span>
+        </div>
+        <div class="g-domain">ML Model and Foundation Model (FM) Development</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are updating a product recommendation model to handle overfitting, catastrophic forgetting, and sparse features.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Combine Early Stopping, incremental Transfer Learning to preserve prior knowledge, and L1 Regularization for sparsity.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="57" data-tests="Practice Test 2" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q65">
+        <img src="Udemy_Diagrams/images/pt2_q65_01.png" alt="Test #2 Q65" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q65</span>
+          <span class="badge-size">622.5 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are deploying containerized healthcare ML models at scale with automated CI/CD updates.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Store container images in Amazon ECR, orchestrate inference workloads on Amazon EKS, and automate releases with AWS CodePipeline.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="58" data-tests="Practice Test 2" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q69">
+        <img src="Udemy_Diagrams/images/pt2_q69_01.png" alt="Test #2 Q69" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q69</span>
+          <span class="badge-size">442.5 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are deploying a real-time SageMaker application that must scale instances automatically with traffic.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Configure SageMaker Endpoint Auto Scaling with target tracking policies (and MME diagram reference where applicable).</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="59" data-tests="Practice Test 2" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q69">
+        <img src="Udemy_Diagrams/images/pt2_q69_02.png" alt="Test #2 Q69" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q69</span>
+          <span class="badge-size">114.4 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are deploying a real-time SageMaker application that must scale instances automatically with traffic.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Multi-Model Endpoints (MME) architecture reference for dynamic model caching and instance sharing on SageMaker.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="60" data-tests="Practice Test 2" data-domain="ML Model and Foundation Model (FM) Development">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q71">
+        <img src="Udemy_Diagrams/images/pt2_q71_01.png" alt="Test #2 Q71" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q71</span>
+          <span class="badge-size">572.2 KB</span>
+        </div>
+        <div class="g-domain">ML Model and Foundation Model (FM) Development</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are working on an imbalanced binary classification healthcare model balancing FP and FN.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use F1 Score (harmonic mean of Precision and Recall) to balance false positives and false negatives.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="61" data-tests="Practice Test 2" data-domain="ML Model and Foundation Model (FM) Development">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q71">
+        <img src="Udemy_Diagrams/images/pt2_q71_02.png" alt="Test #2 Q71" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q71</span>
+          <span class="badge-size">563.3 KB</span>
+        </div>
+        <div class="g-domain">ML Model and Foundation Model (FM) Development</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are working on an imbalanced binary classification healthcare model balancing FP and FN.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use F1 Score (harmonic mean of Precision and Recall) to balance false positives and false negatives.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="62" data-tests="Practice Test 2" data-domain="ML Model and Foundation Model (FM) Development">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q75">
+        <img src="Udemy_Diagrams/images/pt2_q75_01.png" alt="Test #2 Q75" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q75</span>
+          <span class="badge-size">470.8 KB</span>
+        </div>
+        <div class="g-domain">ML Model and Foundation Model (FM) Development</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are building a tabular disease-diagnosis model needing strong accuracy and feature importance interpretability.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use XGBoost tree-based gradient boosting for high tabular accuracy paired with built-in feature importance.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="63" data-tests="Practice Test 2" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q81">
+        <img src="Udemy_Diagrams/images/pt2_q81_01.png" alt="Test #2 Q81" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q81</span>
+          <span class="badge-size">466.0 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> You are deploying a lightweight ML model that scales automatically to zero with serverless API access.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Package the lightweight model in AWS Lambda behind Amazon API Gateway for automatic scaling and real-time predictions.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="64" data-tests="Practice Test 2" data-domain="Data Preparation for ML and AI">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #2 Q84">
+        <img src="Udemy_Diagrams/images/pt2_q84_01.jpg" alt="Test #2 Q84" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #2 Q84</span>
+          <span class="badge-size">122.6 KB</span>
+        </div>
+        <div class="g-domain">Data Preparation for ML and AI</div>
+        <p class="g-q"><strong>Tình huống:</strong> Business analysts without coding background need to prepare and featurize data visually on AWS.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon SageMaker Data Wrangler inside Amazon SageMaker Canvas for no-code visual data preparation and feature engineering.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="65" data-tests="Practice Test 3" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q3">
+        <img src="Udemy_Diagrams/images/pt3_q03_01.jpg" alt="Test #3 Q3" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q3</span>
+          <span class="badge-size">418.4 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> Generate text descriptions for large uploaded customer product images with intermittent traffic.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Create an Amazon SageMaker Asynchronous Inference endpoint + scaling policy triggered by AWS Lambda upon S3 upload.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="66" data-tests="Practice Test 3" data-domain="Operating, Monitoring, and Securing ML and AI Solutions">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q5">
+        <img src="Udemy_Diagrams/images/pt3_q05_01.png" alt="Test #3 Q5" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q5</span>
+          <span class="badge-size">385.7 KB</span>
+        </div>
+        <div class="g-domain">Operating, Monitoring, and Securing ML and AI Solutions</div>
+        <p class="g-q"><strong>Tình huống:</strong> Read KMS-encrypted genomic datasets in S3 from a SageMaker notebook instance.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Attach an IAM role to the SageMaker notebook instance with s3:GetObject for S3 and kms:Decrypt permissions for the KMS key.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="67" data-tests="Practice Test 3" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q8">
+        <img src="Udemy_Diagrams/images/pt3_q08_01.png" alt="Test #3 Q8" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q8</span>
+          <span class="badge-size">790.5 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> Predict effectiveness of new drug compounds by automating preprocessing, transforms, and model training.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon SageMaker Pipelines to define and automate the entire end-to-end ML workflow.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="68" data-tests="Practice Test 3" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q10">
+        <img src="Udemy_Diagrams/images/pt3_q10_01.jpg" alt="Test #3 Q10" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q10</span>
+          <span class="badge-size">368.6 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> Deploy a daily sales forecasting ML model with predictable bursts and strict concurrency budget.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon SageMaker Serverless Inference endpoint with MaxConcurrency set to 1.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="69" data-tests="Practice Test 3" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q10">
+        <img src="Udemy_Diagrams/images/pt3_q10_02.png" alt="Test #3 Q10" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q10</span>
+          <span class="badge-size">387.4 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> Deploy a daily sales forecasting ML model with predictable bursts and strict concurrency budget.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon SageMaker Serverless Inference endpoint with MaxConcurrency set to 1.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="70" data-tests="Practice Test 3" data-domain="Operating, Monitoring, and Securing ML and AI Solutions">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q12">
+        <img src="Udemy_Diagrams/images/pt3_q12_01.jpg" alt="Test #3 Q12" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q12</span>
+          <span class="badge-size">496.1 KB</span>
+        </div>
+        <div class="g-domain">Operating, Monitoring, and Securing ML and AI Solutions</div>
+        <p class="g-q"><strong>Tình huống:</strong> Securely store external API tokens used for data enrichment and automate periodic rotation.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Store API tokens in AWS Secrets Manager and configure an AWS Lambda function to perform token rotation.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="71" data-tests="Practice Test 3" data-domain="Data Preparation for ML and AI">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q19">
+        <img src="Udemy_Diagrams/images/pt3_q19_01.png" alt="Test #3 Q19" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q19</span>
+          <span class="badge-size">674.3 KB</span>
+        </div>
+        <div class="g-domain">Data Preparation for ML and AI</div>
+        <p class="g-q"><strong>Tình huống:</strong> Aggregate real-time clickstream data from Kinesis Data Streams at 1-minute intervals with minimal ops.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon Managed Service for Apache Flink (or Firehose + Lambda 1-min buffer) to aggregate streams and write to S3.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="72" data-tests="Practice Test 3" data-domain="Data Preparation for ML and AI">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q19">
+        <img src="Udemy_Diagrams/images/pt3_q19_02.png" alt="Test #3 Q19" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q19</span>
+          <span class="badge-size">517.9 KB</span>
+        </div>
+        <div class="g-domain">Data Preparation for ML and AI</div>
+        <p class="g-q"><strong>Tình huống:</strong> Aggregate real-time clickstream data from Kinesis Data Streams at 1-minute intervals with minimal ops.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon Managed Service for Apache Flink (or Firehose + Lambda 1-min buffer) to aggregate streams and write to S3.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="73" data-tests="Practice Test 3" data-domain="ML Model and Foundation Model (FM) Development">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q21">
+        <img src="Udemy_Diagrams/images/pt3_q21_01.png" alt="Test #3 Q21" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q21</span>
+          <span class="badge-size">454.4 KB</span>
+        </div>
+        <div class="g-domain">ML Model and Foundation Model (FM) Development</div>
+        <p class="g-q"><strong>Tình huống:</strong> Use computer vision to verify authorized hospital staff entering/exiting secure operating rooms.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon Rekognition to create a face collection for authorized personnel and match incoming faces.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="74" data-tests="Practice Test 3" data-domain="Operating, Monitoring, and Securing ML and AI Solutions">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q23">
+        <img src="Udemy_Diagrams/images/pt3_q23_01.jpg" alt="Test #3 Q23" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q23</span>
+          <span class="badge-size">328.5 KB</span>
+        </div>
+        <div class="g-domain">Operating, Monitoring, and Securing ML and AI Solutions</div>
+        <p class="g-q"><strong>Tình huống:</strong> Safely test a new recommendation model variant on a fraction of live traffic before full rollout.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use SageMaker production variants (weight 0.2 for new variant) and monitor invocations/latency in CloudWatch.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="75" data-tests="Practice Test 3" data-domain="Data Preparation for ML and AI">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q27">
+        <img src="Udemy_Diagrams/images/pt3_q27_01.png" alt="Test #3 Q27" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q27</span>
+          <span class="badge-size">446.2 KB</span>
+        </div>
+        <div class="g-domain">Data Preparation for ML and AI</div>
+        <p class="g-q"><strong>Tình huống:</strong> Detect and redact PII/sensitive data stored in Amazon S3 for a hybrid ML workflow.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon Macie to identify sensitive data in S3 and trigger an AWS Lambda function to remediate/remove PII.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="76" data-tests="Practice Test 3" data-domain="Data Preparation for ML and AI">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q28">
+        <img src="Udemy_Diagrams/images/pt3_q28_01.png" alt="Test #3 Q28" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q28</span>
+          <span class="badge-size">338.3 KB</span>
+        </div>
+        <div class="g-domain">Data Preparation for ML and AI</div>
+        <p class="g-q"><strong>Tình huống:</strong> Allow analysts to query Amazon Redshift transactional tables while hiding sensitive PII columns.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Implement Amazon Redshift Dynamic Data Masking (DDM) policies to obfuscate sensitive columns dynamically.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="77" data-tests="Practice Test 3" data-domain="Data Preparation for ML and AI">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q28">
+        <img src="Udemy_Diagrams/images/pt3_q28_02.png" alt="Test #3 Q28" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q28</span>
+          <span class="badge-size">396.7 KB</span>
+        </div>
+        <div class="g-domain">Data Preparation for ML and AI</div>
+        <p class="g-q"><strong>Tình huống:</strong> Allow analysts to query Amazon Redshift transactional tables while hiding sensitive PII columns.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Implement Amazon Redshift Dynamic Data Masking (DDM) policies to obfuscate sensitive columns dynamically.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="78" data-tests="Practice Test 3" data-domain="ML Model and Foundation Model (FM) Development">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q31">
+        <img src="Udemy_Diagrams/images/pt3_q31_01.png" alt="Test #3 Q31" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q31</span>
+          <span class="badge-size">451.5 KB</span>
+        </div>
+        <div class="g-domain">ML Model and Foundation Model (FM) Development</div>
+        <p class="g-q"><strong>Tình huống:</strong> Make an Amazon Bedrock customer service LLM chatbot produce consistent, deterministic answers.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Lower the Temperature and decrease Top-K parameters in Bedrock inference settings to constrain token randomness.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="79" data-tests="Practice Test 3" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q32">
+        <img src="Udemy_Diagrams/images/pt3_q32_01.jpg" alt="Test #3 Q32" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q32</span>
+          <span class="badge-size">352.7 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> Deploy a custom daily demand-forecasting model with predictable spikes while avoiding cold starts.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Deploy using Amazon SageMaker Serverless Inference with Provisioned Concurrency.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="80" data-tests="Practice Test 3" data-domain="Operating, Monitoring, and Securing ML and AI Solutions">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q35">
+        <img src="Udemy_Diagrams/images/pt3_q35_01.png" alt="Test #3 Q35" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q35</span>
+          <span class="badge-size">244.4 KB</span>
+        </div>
+        <div class="g-domain">Operating, Monitoring, and Securing ML and AI Solutions</div>
+        <p class="g-q"><strong>Tình huống:</strong> Enforce scalable attribute-based fine-grained access control over media analytics tables in Data Lake.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use AWS Lake Formation tag-based access control (LF-TBAC) assigning tags to data and analyst IAM roles.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="81" data-tests="Practice Test 3" data-domain="Operating, Monitoring, and Securing ML and AI Solutions">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q38">
+        <img src="Udemy_Diagrams/images/pt3_q38_01.jpg" alt="Test #3 Q38" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q38</span>
+          <span class="badge-size">421.8 KB</span>
+        </div>
+        <div class="g-domain">Operating, Monitoring, and Securing ML and AI Solutions</div>
+        <p class="g-q"><strong>Tình huống:</strong> Track SageMaker Studio PoC spend per developer and alert when budget thresholds are breached.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Tag SageMaker Domain user profiles and configure AWS Budgets alerts filtered by those cost allocation tags.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="82" data-tests="Practice Test 3" data-domain="Operating, Monitoring, and Securing ML and AI Solutions">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q38">
+        <img src="Udemy_Diagrams/images/pt3_q38_02.jpg" alt="Test #3 Q38" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q38</span>
+          <span class="badge-size">393.8 KB</span>
+        </div>
+        <div class="g-domain">Operating, Monitoring, and Securing ML and AI Solutions</div>
+        <p class="g-q"><strong>Tình huống:</strong> Track SageMaker Studio PoC spend per developer and alert when budget thresholds are breached.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Tag SageMaker Domain user profiles and configure AWS Budgets alerts filtered by those cost allocation tags.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="83" data-tests="Practice Test 3" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q52">
+        <img src="Udemy_Diagrams/images/pt3_q52_01.png" alt="Test #3 Q52" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q52</span>
+          <span class="badge-size">23.1 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> Define infrastructure in Python/TypeScript IaC and deploy containerized ML microservices on Kubernetes.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use AWS CDK for high-level programming IaC and deploy containerized microservices using Amazon EKS.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="84" data-tests="Practice Test 3" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q52">
+        <img src="Udemy_Diagrams/images/pt3_q52_02.png" alt="Test #3 Q52" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q52</span>
+          <span class="badge-size">63.7 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> Define infrastructure in Python/TypeScript IaC and deploy containerized ML microservices on Kubernetes.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use AWS CDK for high-level programming IaC and deploy containerized microservices using Amazon EKS.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="85" data-tests="Practice Test 3" data-domain="Data Preparation for ML and AI">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q57">
+        <img src="Udemy_Diagrams/images/pt3_q57_01.jpg" alt="Test #3 Q57" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q57</span>
+          <span class="badge-size">304.4 KB</span>
+        </div>
+        <div class="g-domain">Data Preparation for ML and AI</div>
+        <p class="g-q"><strong>Tình huống:</strong> Mask PII fields in tabular patient readmission datasets before preparing transformations.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon Comprehend (PII detection/redaction) integrated with Amazon SageMaker Data Wrangler.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="86" data-tests="Practice Test 3" data-domain="Data Preparation for ML and AI">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q59">
+        <img src="Udemy_Diagrams/images/pt3_q59_01.png" alt="Test #3 Q59" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q59</span>
+          <span class="badge-size">511.8 KB</span>
+        </div>
+        <div class="g-domain">Data Preparation for ML and AI</div>
+        <p class="g-q"><strong>Tình huống:</strong> Optimize S3 streaming log storage for fast ML queries and lower archival cost over time.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Partition S3 objects by year/month/day prefixes and configure S3 Lifecycle policies to transition older logs.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="87" data-tests="Practice Test 3" data-domain="Operating, Monitoring, and Securing ML and AI Solutions">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q62">
+        <img src="Udemy_Diagrams/images/pt3_q62_01.jpg" alt="Test #3 Q62" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q62</span>
+          <span class="badge-size">517.3 KB</span>
+        </div>
+        <div class="g-domain">Operating, Monitoring, and Securing ML and AI Solutions</div>
+        <p class="g-q"><strong>Tình huống:</strong> Right-size over-provisioned containerized ML compute instances based on historical utilization.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use AWS Compute Optimizer to analyze historical compute metrics and recommend optimal instance sizes.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="88" data-tests="Practice Test 3" data-domain="Data Preparation for ML and AI">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q65">
+        <img src="Udemy_Diagrams/images/pt3_q65_01.png" alt="Test #3 Q65" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q65</span>
+          <span class="badge-size">686.2 KB</span>
+        </div>
+        <div class="g-domain">Data Preparation for ML and AI</div>
+        <p class="g-q"><strong>Tình huống:</strong> Apply identical z-score normalization from training data to real-time inference inputs without skew.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Export the z-score normalization recipe from AWS Glue DataBrew and reuse the exact recipe during real-time inference.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="89" data-tests="Practice Test 3" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q69">
+        <img src="Udemy_Diagrams/images/pt3_q69_01.png" alt="Test #3 Q69" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q69</span>
+          <span class="badge-size">917.4 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> Migrate on-premises PyTorch training scripts to SageMaker with minimal code refactoring.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon SageMaker Script Mode with managed PyTorch containers to run existing scripts cleanly.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="90" data-tests="Practice Test 3" data-domain="Operating, Monitoring, and Securing ML and AI Solutions">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q75">
+        <img src="Udemy_Diagrams/images/pt3_q75_01.png" alt="Test #3 Q75" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q75</span>
+          <span class="badge-size">9.6 KB</span>
+        </div>
+        <div class="g-domain">Operating, Monitoring, and Securing ML and AI Solutions</div>
+        <p class="g-q"><strong>Tình huống:</strong> Explicitly block inbound traffic from a specific suspicious IP address to a SageMaker VPC subnet.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Create/update a Network ACL (NACL) on the subnet with an explicit Deny rule for that IP address (Security Groups cannot deny).</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="91" data-tests="Practice Test 3" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q76">
+        <img src="Udemy_Diagrams/images/pt3_q76_01.png" alt="Test #3 Q76" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q76</span>
+          <span class="badge-size">408.1 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> Minimize inter-node network latency during distributed deep learning training inside an Amazon VPC.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Launch distributed training instances inside the same VPC subnet / placement to minimize network latency.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="92" data-tests="Practice Test 3" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q76">
+        <img src="Udemy_Diagrams/images/pt3_q76_02.png" alt="Test #3 Q76" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q76</span>
+          <span class="badge-size">397.5 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> Minimize inter-node network latency during distributed deep learning training inside an Amazon VPC.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Launch distributed training instances inside the same VPC subnet / placement to minimize network latency.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="93" data-tests="Practice Test 3" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q78">
+        <img src="Udemy_Diagrams/images/pt3_q78_01.png" alt="Test #3 Q78" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q78</span>
+          <span class="badge-size">372.9 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> Serve multiple scikit-learn disease-risk models cost-effectively behind a single inference endpoint.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon SageMaker Multi-Model Endpoints (MME) to host multiple scikit-learn models sharing one container/endpoint.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="94" data-tests="Practice Test 3" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q78">
+        <img src="Udemy_Diagrams/images/pt3_q78_02.png" alt="Test #3 Q78" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q78</span>
+          <span class="badge-size">356.1 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> Serve multiple scikit-learn disease-risk models cost-effectively behind a single inference endpoint.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon SageMaker Multi-Model Endpoints (MME) to host multiple scikit-learn models sharing one container/endpoint.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="95" data-tests="Practice Test 3" data-domain="Data Preparation for ML and AI">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q81">
+        <img src="Udemy_Diagrams/images/pt3_q81_01.jpg" alt="Test #3 Q81" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q81</span>
+          <span class="badge-size">608.8 KB</span>
+        </div>
+        <div class="g-domain">Data Preparation for ML and AI</div>
+        <p class="g-q"><strong>Tình huống:</strong> Merge multiple messy datasets, remove duplicates/nulls, and preprocess visually.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon SageMaker Data Wrangler to import, join/merge datasets, and apply cleaning transformations.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="96" data-tests="Practice Test 3" data-domain="Data Preparation for ML and AI">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q81">
+        <img src="Udemy_Diagrams/images/pt3_q81_02.jpg" alt="Test #3 Q81" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q81</span>
+          <span class="badge-size">357.3 KB</span>
+        </div>
+        <div class="g-domain">Data Preparation for ML and AI</div>
+        <p class="g-q"><strong>Tình huống:</strong> Merge multiple messy datasets, remove duplicates/nulls, and preprocess visually.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Use Amazon SageMaker Data Wrangler to import, join/merge datasets, and apply cleaning transformations.</p>
+      </div>
+    </article>
+    <article class="g-card" data-idx="97" data-tests="Practice Test 3" data-domain="Deployment and Orchestration of ML and AI Workflows">
+      <div class="thumb-wrap" role="button" tabindex="0" aria-label="Phóng to sơ đồ Test #3 Q83">
+        <img src="Udemy_Diagrams/images/pt3_q83_01.png" alt="Test #3 Q83" loading="lazy">
+        <span class="zoom-hint">Click phóng to</span>
+      </div>
+      <div class="g-body">
+        <div class="g-meta">
+          <span class="badge-ref">Test #3 Q83</span>
+          <span class="badge-size">317.7 KB</span>
+        </div>
+        <div class="g-domain">Deployment and Orchestration of ML and AI Workflows</div>
+        <p class="g-q"><strong>Tình huống:</strong> Automatically trigger a SageMaker Pipeline whenever a vendor uploads prepared training data to S3.</p>
+        <p class="g-exp"><strong>Kiến trúc / Đáp án:</strong> Enable Amazon EventBridge notifications on the S3 bucket and target the SageMaker Pipeline via an EventBridge rule.</p>
+      </div>
+    </article>
+  </div>
+</div>
+
+<div class="modal" id="lightboxModal" role="dialog" aria-modal="true">
+  <div class="modal-inner">
+    <div class="modal-head">
+      <strong id="modalTitle">Sơ đồ AWS</strong>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="btn" id="prevBtn" type="button">&larr; Trước</button>
+        <button class="btn" id="nextBtn" type="button">Sau &rarr;</button>
+        <a class="btn" id="openRawBtn" href="#" target="_blank">Mở file gốc</a>
+        <button class="btn" id="closeBtn" type="button">Đóng (Esc)</button>
+      </div>
+    </div>
+    <div class="modal-img-box">
+      <img id="modalImg" src="" alt="">
+    </div>
+    <div class="modal-foot">
+      <p id="modalDomain"></p>
+      <p id="modalQ"></p>
+      <p id="modalExp"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+const root = document.documentElement;
+const themeBtn = document.getElementById('themeBtn');
+function applyTheme(t) {
+  root.setAttribute('data-theme', t);
+  themeBtn.textContent = t === 'dark' ? 'Light Mode' : 'Dark Mode';
+  try { localStorage.setItem('mla_theme', t); } catch(e) {}
+}
+applyTheme((() => { try { return localStorage.getItem('mla_theme') || 'light'; } catch(e) { return 'light'; } })());
+themeBtn.addEventListener('click', () => applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+const cards = Array.from(document.querySelectorAll('.g-card'));
+const testBtns = document.querySelectorAll('.filter-test');
+const domainSelect = document.getElementById('domainSelect');
+const searchInput = document.getElementById('gallerySearch');
+const countLabel = document.getElementById('countLabel');
+let activeTest = 'all';
+
+function filterGallery() {
+  const dom = domainSelect.value;
+  const q = searchInput.value.trim().toLowerCase();
+  let shown = 0;
+  cards.forEach(c => {
+    const okTest = activeTest === 'all' || c.dataset.tests.split(',').includes(activeTest);
+    const okDom = dom === 'all' || c.dataset.domain === dom;
+    const okText = !q || c.textContent.toLowerCase().includes(q);
+    const ok = okTest && okDom && okText;
+    c.classList.toggle('hidden', !ok);
+    if (ok) shown++;
+  });
+  countLabel.textContent = `Hiển thị ${shown} / ${cards.length} sơ đồ`;
+}
+
+testBtns.forEach(b => b.addEventListener('click', () => {
+  activeTest = b.dataset.test;
+  testBtns.forEach(x => x.classList.toggle('active', x === b));
+  filterGallery();
+}));
+domainSelect.addEventListener('change', filterGallery);
+searchInput.addEventListener('input', filterGallery);
+
+// Lightbox modal
+const modal = document.getElementById('lightboxModal');
+const modalImg = document.getElementById('modalImg');
+const modalTitle = document.getElementById('modalTitle');
+const modalDomain = document.getElementById('modalDomain');
+const modalQ = document.getElementById('modalQ');
+const modalExp = document.getElementById('modalExp');
+const openRawBtn = document.getElementById('openRawBtn');
+let currentVisibleIdx = 0;
+
+function visibleCards() {
+  return cards.filter(c => !c.classList.contains('hidden'));
+}
+function showModal(card) {
+  const vis = visibleCards();
+  currentVisibleIdx = Math.max(0, vis.indexOf(card));
+  const img = card.querySelector('.thumb-wrap img');
+  modalImg.src = img.getAttribute('src');
+  modalImg.alt = img.getAttribute('alt');
+  modalTitle.textContent = card.querySelector('.badge-ref').textContent;
+  modalDomain.innerHTML = '<strong>Domain:</strong> ' + card.querySelector('.g-domain').textContent;
+  modalQ.innerHTML = card.querySelector('.g-q').innerHTML;
+  modalExp.innerHTML = card.querySelector('.g-exp').innerHTML;
+  openRawBtn.href = img.getAttribute('src');
+  modal.classList.add('open');
+}
+function stepModal(delta) {
+  const vis = visibleCards();
+  if (!vis.length) return;
+  currentVisibleIdx = (currentVisibleIdx + delta + vis.length) % vis.length;
+  showModal(vis[currentVisibleIdx]);
+}
+
+cards.forEach(c => {
+  const tw = c.querySelector('.thumb-wrap');
+  tw.addEventListener('click', () => showModal(c));
+  tw.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showModal(c); } });
+});
+document.getElementById('closeBtn').addEventListener('click', () => modal.classList.remove('open'));
+document.getElementById('prevBtn').addEventListener('click', () => stepModal(-1));
+document.getElementById('nextBtn').addEventListener('click', () => stepModal(1));
+modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+document.addEventListener('keydown', e => {
+  if (!modal.classList.contains('open')) return;
+  if (e.key === 'Escape') modal.classList.remove('open');
+  if (e.key === 'ArrowLeft') stepModal(-1);
+  if (e.key === 'ArrowRight') stepModal(1);
+});
+</script>
+</body>
+</html>

@@ -8,3 +8,6 @@ __pycache__/
 *.pyo
 .DS_Store
 Thumbs.db
+
+# Local offline Udemy diagram images (~41.6 MB, kept locally only)
+Udemy_Diagrams/images/
